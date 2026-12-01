@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-Generador del PROYECTO SUB-16 (21 sep 2026 -> 21 mar 2027).
+Generador del bloque de 5K (21 sep 2026 -> 21 mar 2027).
 
 El calendario acumula los bloques en vez de sustituirlos: lo ya corrido no se
 reescribe nunca, porque analiza.py cruza plan contra ejecutado por fecha. De ahi que
@@ -24,8 +24,23 @@ CFG = json.load(open(os.path.join(BASE, 'zonas.json'), encoding='utf-8'))
 A, REG = CFG['anclas'], CFG['regresion_fc_ritmo']
 ZDEF = {z['z']: z for z in CFG['zonas']}
 
-RITMO_OBJ = 203       # s/km del objetivo de carrera en CDMX (3:23) = sub-16 a nivel del mar
-META = ("bajar de 17:00 en 5K a 2,240 m · carrera objetivo el 21-mar-2027 · el sub-16 en CDMX es el proyecto largo")
+# CAMBIO DE ENCUADRE DEL 30-NOV-2026, pedido por el atleta: "ya no quiero pensar tanto en
+# un objetivo de tiempo, sino en como va avanzando todo".
+#
+# RITMO_OBJ deja de ser un OBJETIVO y pasa a ser lo que siempre fue de verdad: el ritmo
+# que las anclas de hoy predicen para 5K en CDMX. Se queda porque hace falta un numero
+# para prescribir las sesiones especificas y de VO2 — ro(delta) cuelga de aqui — pero no
+# es una promesa ni una vara de medir. Se mueve cuando se mueven las anclas, y las anclas
+# las mueven los tests, no el plan.
+#
+# La medida de progreso de este proyecto es otra, y es la unica que no se puede discutir:
+# EL RITMO AJUSTADO POR PENDIENTE A FC IGUALADA. Si a FC 147 el rodaje sale a 5:21/km hoy
+# y a 5:10 en seis semanas, el motor mejoro, y eso es cierto aunque no haya una carrera
+# cerca y aunque el ritmo bruto diga otra cosa por el terreno. El tiempo de 5K es una
+# consecuencia que se mide el dia que se mide.
+RITMO_OBJ = 203       # s/km que las anclas de hoy predicen para 5K en CDMX (3:23)
+META = ("sacarle el maximo a cada sesion y medir el avance en el ritmo a FC igualada · "
+        "carrera el 21-mar-2027 · el tiempo lo dicen los tests, no el plan")
 
 
 # ---------------------------------------------------------------- zonas -> texto
@@ -312,11 +327,179 @@ def colocar_fuerza(spec):
         if d['pm'] in ('FA', 'FB'):
             d['pm'] = None
     jue, dom = spec[3], spec[6]
-    if not jue['pm'] and jue['t'] not in ('tt', 'test', 'maxi', 'off', 'carrera'):
+    # El fondo se mudo al jueves (ver carga_al_centro) y el gimnasio solo esta reservado
+    # jueves y domingo, asi que la maxima no se puede llevar a otro dia: o convive con el
+    # fondo o no hay. Convive mientras el fondo sea corto; a partir de 13 km, un fondo por
+    # la manana mas 45 min de maxima por la tarde es un dia que no va a salir completo, y
+    # la semana se queda con una sola pesa — que es lo que ya decia el docstring.
+    tope_fa = 13
+    if not jue['pm'] and jue['t'] not in ('tt', 'test', 'maxi', 'off', 'carrera') \
+            and not (jue['t'] == 'fondo' and km_txt(jue['v']) >= tope_fa):
         jue['pm'] = 'FA'
     if not dom['pm'] and dom['t'] in ('cuesta', 'rec', 'base'):
         dom['pm'] = 'FB'
     return spec
+
+
+# ---------------------------------------------------------------- carga al centro de semana
+# AJUSTE DEL 30-NOV-2026 (segundo). El dato de adherencia ya habia movido el fondo de la
+# semana 10 al jueves; lo que faltaba era saber POR QUE no salian los sabados, y lo dijo
+# el atleta: "ultimamente he estado un poco vago los dias viernes, he salido de fiesta".
+#
+# Eso cambia el diagnostico. El sabado no esta bloqueado por nada fijo: es la consecuencia
+# del viernes. Un sabado al 30 % no se arregla pidiendole el sabado otra vez, se arregla
+# no poniendo nada importante detras de su viernes. Pidio exactamente eso: "dar provecho
+# entre semana y que los fines de semana sean un poco mas suaves".
+#
+# La semana queda con TRES sesiones clave en los tres dias que si ocurren:
+#
+#   Lun  rodaje facil                         (67 % de adherencia)
+#   Mar  CALIDAD — umbral                     (67 %, el dia mas fiable lleva el umbral)
+#   Mie  rodaje base + rectas                 (50 %)
+#   Jue  FONDO, con final progresivo          (60 %, la sesion mas grande al centro)
+#   Vie  ajustable, y de hecho el dia libre   (40 %)
+#   Sab  rodaje corto, el prescindible        (30 %, disenado para poder faltar)
+#   Dom  CUESTAS                              (40 %, y ofrecio Chapultepec)
+#
+# Por que se FUSIONA la segunda sesion de calidad en el fondo en vez de reubicarla: de la
+# semana 13 en adelante el jueves ya llevaba umbral, asi que un intercambio simple
+# jueves<->sabado habria mandado la calidad al dia del 30 % — el mismo error al reves. Con
+# dos sesiones de umbral + fondo + cuestas la semana pide cuatro dias duros y el historico
+# dice que salen dos, y ademas salen dos CUALQUIERA: prescribir tres y que salgan tres da
+# mas estimulo que prescribir cuatro y sortear. El final progresivo del fondo es trabajo
+# de umbral de verdad, sobre piernas ya cansadas, que es un estimulo mas especifico para
+# un 5K que una segunda tanda de repeticiones.
+CARGA_CENTRO = '2026-12-07'
+
+NOTA_SAB = ("EL DIA PRESCINDIBLE, y esta aqui a proposito. Del 21-sep al 29-nov los sabados "
+            "salieron 3 de 10 — el peor dia del plan — y el sabado cargaba 124 de los 528 km: "
+            "88 km de agujero, mas que todas las sesiones de calidad perdidas juntas. Ya no. "
+            "Si este dia no sale, la semana sigue completa y no se recupera nada. Pero si sale, "
+            "son kilometros gratis en Z2.")
+
+NOTA_FONDO_JUE = ("LA SESION DE LA SEMANA, y va en jueves porque es el dia que si ocurre. Plano y "
+                  "por FC de principio a fin: el estimulo intenso de esta semana se corre el domingo "
+                  "en cuesta, asi que aqui no hay final rapido. Su trabajo es el tiempo en pie.")
+
+NOTA_FONDO_FUSION = ("LA SESION DE LA SEMANA, y va en jueves porque es el dia que si ocurre. Los ultimos "
+                     "{z3} km entran en Z3 por FC: eso es el trabajo de umbral que antes era una segunda "
+                     "sesion suelta, y hecho sobre piernas cansadas vale mas para un 5K que repetirlo "
+                     "fresco. El ritmo es la consecuencia, no el objetivo.")
+
+NOTA_DOM_VO2 = ("ESTA ES LA SESION DE VO2 DE LA SEMANA, y se corre en cuesta porque el jueves lo ocupa "
+                "el fondo. No es un recorte: 8 minutos a esfuerzo de 5K cuesta arriba a 2,240 m son "
+                "trabajo de VO2max de verdad, y mas especificos para un 5K que los mismos minutos en "
+                "llano, porque la cuesta carga el gemelo y el gluteo al ritmo al que vas a competir. "
+                "Esfuerzo de 5K, NO de 3K: si la octava no puede ser igual que la primera, saliste "
+                "fuerte. Hoy no hay pesa: la cuesta ya es el trabajo pliometrico.")
+
+NOTA_SAB_INTENSA = ("El jueves lleva el estimulo mas duro de la semana y eso no se mueve, asi que "
+                    "el que cede es el fondo: en esta fase el rodaje largo es mantenimiento de base, "
+                    "no lo que mueve el 5K. Kilometros faciles, y es el dia prescindible de la semana.")
+
+NOTA_SAB_TEST = ("Semana de test, asi que esto NO es un fondo. El jueves fue maximo y un rodaje largo "
+                 "48 h despues de una contrarreloj era mala sesion antes de mover nada: estaba en sabado "
+                 "por costumbre, no por diseno. Hoy son kilometros faciles, y si no salen no se recuperan.")
+
+
+def _renombra_dias(spec, saltar=()):
+    """Intercambia 'jueves' y 'sabado' en las notas de la semana.
+
+    Toda referencia a "la sesion del jueves" sigue siendo verdadera si se renombra el dia,
+    porque el contenido es lo que se movio: 42 notas de las semanas 11 a 25 nombran un dia
+    concreto, y reordenar sin tocarlas las convertiria en mentira. Solo se llama cuando de
+    verdad hubo intercambio entre jueves y sabado.
+    """
+    T = {'jueves': 'sábado', 'sábado': 'jueves', 'Jueves': 'Sábado', 'Sábado': 'Jueves',
+         'JUEVES': 'SÁBADO', 'SÁBADO': 'JUEVES'}
+    for i, d in enumerate(spec):
+        if i in saltar or not d.get('n'):
+            continue
+        d['n'] = re.sub('|'.join(T), lambda m: T[m.group(0)], d['n'])
+    return spec
+
+
+def _encoge_sabado(spec, factor, nota):
+    """El sabado baja a rodaje y parte de sus km se van al miercoles, que ocurre el 50% de
+    las veces contra el 30% del sabado. Techo de 12 km en el miercoles: por encima deja de
+    ser dia facil y se convierte en un segundo fondo."""
+    km_f = km_txt(spec[5]['v'])
+    corto = max(7, round(km_f * factor))
+    spec[5] = base(corto, 4, None, nota)
+    sobra, mie = km_f - corto, spec[2]
+    if sobra > 0 and mie['t'] == 'base':
+        spec[2] = dict(mie, v=set_km(mie['v'], min(12, km_txt(mie['v']) + min(sobra, 2))))
+    return spec
+
+
+def carga_al_centro(spec):
+    """Mueve la sesion grande al jueves y deja el fin de semana blando.
+
+    Ver el bloque de arriba para el dato. Las cuatro ramas, en orden:
+
+    1. Un TEST en sabado se va al jueves si el jueves esta libre. Un test que no se corre no
+       cuesta una sesion, cuesta el bloque de datos que cuelga de el.
+    2. Semana de test: el test es la sesion de la semana y no hay segunda. El fondo del
+       sabado baja a rodaje — un largo 48 h despues de una contrarreloj era mala sesion
+       antes de mover nada, estaba ahi por costumbre.
+    3. El jueves lleva Z5/Z6 (VO2, reps a Z5): el fondo se va al jueves y el estimulo
+       intenso se corre EN CUESTA el domingo. No se borra y no se degrada a un final
+       progresivo: unas repeticiones en cuesta a esfuerzo de 5K son trabajo de VO2 de
+       verdad, y a 2,240 m sobre una cuesta son mas especificas para un 5K que unos 1000
+       en llano. Ademas el domingo es el dia que el atleta ofrecio (Chapultepec), asi que
+       el estimulo se muda al unico hueco del fin de semana que si ocurre. Lo que NO se
+       toca asi es la simulacion de 5K ni el trabajo especifico: esos son el ensayo de la
+       carrera y dependen del ritmo exacto en llano.
+    4. El jueves lleva umbral (Z3/Z4): se FUSIONA en el fondo como final progresivo. Ahi si
+       es el mismo estimulo, y hecho sobre piernas cansadas vale mas para un 5K.
+    """
+    jue, sab = spec[3], spec[5]
+
+    # 1) un test no puede ser el dia prescindible
+    if sab['t'] in ('test', 'tt', 'maxi') and jue['t'] in ('base', 'rec'):
+        spec[3], spec[5] = sab, jue
+        spec = _renombra_dias(spec)
+        spec[5]['n'] = NOTA_SAB
+        return spec
+
+    if sab['t'] != 'fondo':
+        return spec
+
+    # 2) semana de test: no hay segunda sesion grande
+    if jue['t'] in ('test', 'tt', 'maxi', 'carrera'):
+        return _encoge_sabado(spec, 0.55, NOTA_SAB_TEST)
+
+    if jue['t'] != 'cal':
+        # jueves facil: intercambio directo
+        spec[3], spec[5] = sab, jue
+        spec = _renombra_dias(spec)
+        spec[5]['n'] = ((spec[5]['n'] + ' ') if spec[5]['n'] else '') + NOTA_SAB
+        return spec
+
+    km_f = km_txt(sab['v'])
+    zj = re.match(r'Z(\d)', jue.get('z') or '')
+    intensa = bool(zj) and int(zj.group(1)) >= 5
+    especifica = any(k in (jue['s'] or '').upper()
+                     for k in ('SIMULACI', 'ESPECÍFICO', 'ESPECIFICO', 'AFILADO', 'ACTIVACI'))
+
+    # 3b) lo especifico se queda en llano y en jueves; cede el fondo
+    if intensa and especifica:
+        return _encoge_sabado(spec, 0.65, NOTA_SAB_INTENSA)
+
+    # 3) VO2 / Z5 -> el domingo, en cuesta; el fondo al jueves entero, en Z2 puro
+    if intensa:
+        spec[3] = fondo(km_f, 0, NOTA_FONDO_JUE)
+        spec[5] = base(min(9, max(6, round(km_txt(jue['v']) * 0.55))), 4, None, NOTA_SAB)
+        spec[6] = D('cuesta', 'CUESTAS de VO2 — Chapultepec', '8 km total',
+                    '8 x 60 s cuesta a esfuerzo de 5K', Z('N'), 'MOV',
+                    NOTA_DOM_VO2, DESC_CUESTA_60)
+        return _renombra_dias(spec, saltar=(3, 5, 6))
+
+    # 4) umbral -> final progresivo del fondo
+    z3 = 3 if km_f < 16 else 4
+    spec[3] = fondo(km_f, z3, NOTA_FONDO_FUSION.format(z3=z3))
+    spec[5] = base(min(8, max(5, round(km_txt(jue['v']) * 0.6))), 4, None, NOTA_SAB)
+    return _renombra_dias(spec, saltar=(3, 5))
 
 
 # ---------------------------------------------------------------- semana de 7 dias
@@ -606,7 +789,7 @@ W('2026-11-02', 'Semana 6 · Reconstrucción + LT1', F[2], [
     "ancho. Este test ES el fondo de la semana. Auto-lap cada 15 min o no hay cálculo.",
     None, 'B'),
   D('cuesta', 'CUESTAS cortas', '5 km total', '8 x 20 s cuesta fuerte', Z('N'), None,
-    "Suaves: ayer fueron 70 min clavados a una FC. Si las piernas pesan, 5 km Z1 y ya.",
+    "Suaves: el test de deriva fueron 70 min clavados a una FC. Si las piernas pesan, 5 km Z1 y ya.",
     DESC_CUESTA_20)])
 
 # ---- Fase 3 · umbral -------------------------------------------------------
@@ -816,8 +999,8 @@ W('2026-12-14', 'Semana 12 · Reconstrucción + TEST B', F['RC'], [
     "36 min en Z4, ya con las zonas del retest. El control es la deriva: si entre la rep 2 y la 6 la FC "
     "sube más de 3 lpm al mismo ritmo, salió fuerte y el sábado se recorta.", '1 min de trote.'),
   base(9, 6),
-  base(9, 4, None, "Jueves fácil: el sábado hay 70 min clavados a una FC y eso no se corre sobre un jueves "
-                   "duro. Rectas al final para no apagarse."),
+  base(9, 4, None, "Fácil a propósito: el test de deriva son 70 min clavados a una FC y no se corre sobre "
+                   "un día duro. Rectas al final para no apagarse."),
   OFF,
   D('test', 'TEST B — Deriva aeróbica (LT1 real)', '15 km total',
     f"10 min progresivos + 60 min clavado a {A['lt2'] - 18} lpm", f"FC fija {A['lt2'] - 18}", None,
@@ -828,7 +1011,7 @@ W('2026-12-14', 'Semana 12 · Reconstrucción + TEST B', F['RC'], [
     "el fondo de la semana. Auto-lap cada 15 min o no hay cálculo.",
     None, 'B'),
   D('cuesta', 'CUESTAS cortas', '5 km total', '8 x 20 s cuesta fuerte', Z('N'), None,
-    "Suaves: ayer fueron 70 min clavados a una FC. Si las piernas pesan, 5 km Z1 y ya.",
+    "Suaves: el test de deriva fueron 70 min clavados a una FC. Si las piernas pesan, 5 km Z1 y ya.",
     DESC_CUESTA_20)])
 
 W('2026-12-21', 'Semana 13 · Primera carga real', F['U'], [
@@ -912,7 +1095,7 @@ W('2027-01-25', 'Semana 18 · Entra el VO2', F['V'], [
   rec(8, "El VO2 entra esta semana y el pico de volumen es dentro de tres: dos estímulos nuevos no se "
          "meten en la misma semana."),
   D('cal', 'UMBRAL — reps largas', '12 km total', f"4 x 10 min a {RZ('Z4')}", Z('Z4'), None,
-    "40 min en Z4. Mismo trabajo que la semana 13, pero ahora con VO2 el jueves: la semana pesa más aunque "
+    "40 min en Z4. Mismo trabajo que la semana 13, pero esta semana entra el VO2: la semana pesa más aunque "
     "la sesión sea igual.", '2 min de trote.'),
   base(11, 6),
   D('cal', 'VO2max', '12 km total', f"5 x 1000 m a {ro(-8)}-{ro(-3)}", Z('Z6'), None,
@@ -922,7 +1105,7 @@ W('2027-01-25', 'Semana 18 · Entra el VO2', F['V'], [
   OFF,
   fondo(17, 4),
   D('cuesta', 'CUESTAS cortas', '6 km total', '8 x 20 s cuesta fuerte', Z('N'), None,
-    "Muy suave: esta semana el jueves fue nuevo.", DESC_CUESTA_20)])
+    "Muy suave: esta semana entró un estímulo nuevo.", DESC_CUESTA_20)])
 
 W('2027-02-01', 'Semana 19 · Carga alta', F['V'], [
   rec(8),
@@ -941,7 +1124,7 @@ W('2027-02-01', 'Semana 19 · Carga alta', F['V'], [
 W('2027-02-08', 'Semana 20 · PICO DE VOLUMEN', F['V'], [
   rec(8, "Semana más grande del bloque: 78 nominales, ~62 reales. Tu máximo histórico fue 66.1 y lo "
          "siguió un desplome del 78%, así que esta semana se pasa UNA vez y no se repite. Si algo molesta "
-         "hoy, se recorta HOY, no el jueves."),
+         "hoy, se recorta HOY, no el fondo."),
   D('cal', 'UMBRAL — bloques de 20', '13 km total', f"2 x 20 min a {RZ('Z4')}", Z('Z4'), None,
     "40 min en dos bloques de 20: el formato más parecido a lo que exige un 5K rápido. Si el segundo no se "
     "puede sostener en zona, se corta en 15 y se anota.", '4 min de trote.'),
@@ -1007,7 +1190,7 @@ W('2027-03-01', 'Semana 23 · Específico + marcador final', F['E'], [
 W('2027-03-08', 'Semana 24 · Afinado', F['E'], [
   rec(6),
   D('cal', 'ESPECÍFICO — ritmo de carrera', '11 km total', f"5 x 1000 m a {ro()}", Z('Z6'), None,
-    f"5000 m a ritmo de carrera partidos en cinco, con la banda que salió del 3000 del jueves pasado. Si "
+    f"5000 m a ritmo de carrera partidos en cinco, con la banda que salió del 3000 de la semana pasada. Si "
     f"{ro()}/km se siente imposible hoy, el objetivo del 21-mar es el que sale del test, no el que estaba "
     "escrito en noviembre.", '2 min de trote.'),
   base(9, 4),
@@ -1034,7 +1217,8 @@ W('2027-03-15', 'Semana 25 · TAPER y CARRERA', F['T'], [
   D('carrera', '🏁 CARRERA 5K — objetivo de marzo', '5 km', f"{ro()}/km de media · NO en parciales iguales",
     'máxima', None,
     f"Cuatro meses desde el parón de octubre. La banda sale del 3000 m del 4 de marzo, no de esta línea: "
-    f"{ro()}/km es el objetivo del proyecto, el del día lo dice el test. Los parciales NO deben ser "
+    f"{ro()}/km es lo que predicen las anclas de hoy, no un objetivo: el del día lo dice el test. "
+    f"Los parciales NO deben ser "
     f"iguales — el primer km nunca más rápido que {ro(6)}, y lo que sobre se gasta en el último. Si el "
     "circuito es el de Reforma, la ida sube ~25 m hasta el retorno del km 2.5 y la vuelta baja: sal 4-6 "
     "s/km MÁS LENTO que el objetivo en la primera mitad y recupéralos abajo.",
@@ -1071,6 +1255,7 @@ def resolver_pm(cod):
 
 
 REGLAS = [
+ "EL AVANCE SE MIDE EN RITMO A FC IGUALADA, NO EN UN TIEMPO. Pedido el 30-nov-2026: \"ya no quiero pensar tanto en un objetivo de tiempo, sino en como va avanzando todo\". La unica comparacion valida entre dos semanas con terreno distinto es el ritmo ajustado por pendiente a la misma FC. Un ritmo mas rapido con la FC por encima del techo no es progreso, es otra sesion; un ritmo mas lento con la FC en su banda no es un fallo. El tiempo de 5K es una consecuencia y se mide el dia del test.",
  "REGLA DEL TECHO — cada sesión tiene un techo de FC. Pasarlo más de 3 lpm durante más de 1 minuto "
  "INVALIDA la sesión, aunque el ritmo sea bueno. El bloque pasado se perdió por esto: 6x400 a 72.5 s "
  "cuando pedía 80-81, y 2x800 a 2:26.6 cuando pedía 2:39-2:42. Ir más rápido de lo prescrito no es disciplina: es cambiar de sesión.",
@@ -1108,7 +1293,12 @@ def construir():
     for n_sem, (lunes, etiqueta, fase, spec) in enumerate(S):
         # La semana 0 es reset post-carrera: ahi los descansos se convierten pero NO se
         # compensa, porque 34 km sigue estando muy por debajo de su media de 47.7.
-        spec = a_siete_dias([dict(x) for x in spec], compensar=(n_sem > 0 and lunes < REPLAN))
+        spec = [dict(x) for x in spec]
+        # La carga al centro va ANTES de convertir el viernes y de colocar la pesa, para
+        # que ambas vean la semana ya reordenada.
+        if lunes >= CARGA_CENTRO:
+            spec = carga_al_centro(spec)
+        spec = a_siete_dias(spec, compensar=(n_sem > 0 and lunes < REPLAN))
         if n_sem < len(S) - 1:          # en la semana de carrera no hay pesa
             spec = (colocar_fuerza if lunes >= REPLAN else colocar_fuerza_b1)(spec)
         d0 = datetime.date.fromisoformat(lunes)
@@ -1135,11 +1325,14 @@ def construir():
 
 
 def escribir(dias):
-    plan = {'meta': {'proyecto': 'SUB-16 en 5K', 'meta': META,
+    plan = {'meta': {'proyecto': 'Progresion en 5K', 'meta': META,
                      'carrera_objetivo': '2027-03-21',
                      'generado': datetime.datetime.now().isoformat(timespec='seconds'),
                      'anclas': {k: A[k] for k in ('lt1', 'lt2', 'fcmax', 'fecha', 'metodo', 'provisional')},
-                     'ritmo_objetivo_cdmx': f'{ro()}/km'},
+                     # El nombre se queda porque gen_web_plan.py lo lee, pero NO es un
+                     # objetivo: es lo que las anclas de hoy predicen. Ver RITMO_OBJ.
+                     'ritmo_objetivo_cdmx': f'{ro()}/km',
+                     'medida_de_progreso': 'ritmo ajustado por pendiente a FC igualada'},
             'dias': dias, 'reglas': REGLAS}
     json.dump(plan, open(os.path.join(BASE, 'plan_maestro.json'), 'w', encoding='utf-8'),
               ensure_ascii=False, indent=1)
@@ -1198,7 +1391,7 @@ def escribir(dias):
 if __name__ == '__main__':
     dias, resumen = construir()
     escribir(dias)
-    print(f"\nPROYECTO SUB-16 · {META}")
+    print(f"\nPROGRESION EN 5K · {META}")
     print(f"anclas: LT1 {A['lt1']} · LT2 {A['lt2']} · FCmax {A['fcmax']}"
           f"{'  ⚠ PROVISIONALES' if A.get('provisional') else ''}")
     print(f"ritmo objetivo de carrera en CDMX: {ro()}/km\n")

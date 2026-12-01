@@ -1,11 +1,11 @@
 {
  "_comment": "Lo único escrito a mano cada semana. analiza.py produce los números; esto los interpreta.",
- "pronostico": "111 días para el 5K del 21-mar-2027. La semana 9 fue la mejor desde el 12-18 de octubre: 28.96 km en 4 sesiones, un 66% más que la anterior, y sobre todo la primera con el motor otra vez donde estaba. A FC emparejada el rodaje del martes salió a 5:21/km ajustado por desnivel con FC 147 y 268 W; el del 14-oct, antes del parón de 21 días, fue 5:16 con FC 148 y 272 W. Cinco segundos por km. La re-entrada de octubre, a esa misma FC, iba a 5:58-6:10. No hay nada que reconstruir en el motor aeróbico: lo que falta son días, y el calendario dice exactamente qué días.",
+ "pronostico": "Desde esta semana este informe deja de medirse contra un tiempo. La vara es el ritmo ajustado por pendiente a FC igualada, y dice esto: el rodaje del martes salió a 5:21/km con FC 147 y 268 W, y el del 14-oct, antes del parón de 21 días, fue 5:16 con FC 148 y 272 W. Cinco segundos por kilómetro. La re-entrada de octubre, a esa misma FC, iba a 5:58-6:10. El motor está donde estaba, y eso es cierto sin necesidad de que haya una carrera cerca. El 5K del 21-mar-2027 sigue en el calendario; el tiempo lo dirán los tests, empezando por el Test A del 10-dic.",
  "banda_objetivo": [
   "3:23",
   "3:28"
  ],
- "nota_ritmo": "Esta escala va de 3:00 a 4:10/km y esta semana NO añadió ningún punto: desde el 27-oct no hay un solo esfuerzo por encima de Z2, así que el umbral sigue siendo el del Test A del 1-oct. El punto nuevo lo pone el retest del 10-dic, y la previsión del propio plan es que la FC no se mueva (183 sigue siendo 183) y el ritmo a esa FC salga en 3:55-4:05 en vez de 3:47.",
+ "nota_ritmo": "Esta escala va de 3:00 a 4:10/km y esta semana NO añadió ningún punto: desde el 27-oct no hay un solo esfuerzo por encima de Z2, así que el umbral sigue siendo el del Test A del 1-oct. La banda sombreada ya no es un objetivo — es lo que las anclas de hoy (LT2 183 @ 3:47) predicen para 5K en CDMX, y se va a mover cuando el Test A del 10-dic las mueva. A 183 lpm el ritmo real estará más cerca de 4:00 que de 3:47, y eso no es perder forma: es que la referencia se midió antes del parón.",
  "ritmos": [
   {
    "etiqueta": "6×400 m · 15 sep",
@@ -71,6 +71,11 @@
   }
  },
  "hallazgos": [
+  {
+   "marcador": "La semana cambió de forma",
+   "titulo": "El viernes explica el sábado, y el plan deja de pelearse con eso",
+   "cuerpo": "Faltaba saber por qué el sábado salía 3 de 10 siendo el día con más kilómetros del plan (124 de 528). La respuesta no estaba en los datos: los viernes hay salida. Un día al 30 % no se arregla pidiéndolo otra vez, así que desde el 7-dic la carga se va al centro de la semana. Martes la calidad, jueves el fondo —y el fondo sigue subiendo hasta 22 km el 11-feb—, domingo las cuestas en Chapultepec, y el sábado queda en un rodaje corto cuya ausencia no rompe nada. Tres sesiones clave en vez de cuatro: había cuatro días duros y tres días fiables, y con 50 % de adherencia salían dos cualesquiera. La sesión de VO2 no se borró, se mudó al domingo y se corre en cuesta: ocho minutos a esfuerzo de 5K cuesta arriba a 2 240 m son trabajo de VO2max de verdad, y más específicos para un 5K que los mismos minutos en llano."
+  },
   {
    "marcador": "El hallazgo del bloque",
    "titulo": "El plan tiene su sesión más grande en su peor día: el sábado se corre el 30% de las veces",

@@ -265,3 +265,95 @@ frases · la URL del informe.
 - Editar `plan_maestro.json` a mano.
 - Devolver la sesión grande al sábado o al domingo.
 - Contar como fallada una sesión que salió lenta con la FC en su banda.
+
+---
+
+# Añadido el 30-nov-2026 — la semana rediseñada y el encuadre nuevo
+
+## La forma de la semana
+
+El atleta dijo por qué no salían los sábados: **«últimamente he estado un poco vago los días
+viernes, he salido de fiesta»**. El sábado no está bloqueado por nada fijo — es la
+consecuencia del viernes. Un día al 30 % no se arregla pidiéndolo otra vez, se arregla no
+poniendo nada importante detrás de su viernes. Pidió exactamente eso: cargar entre semana y
+ablandar el fin de semana. La semana queda así, y lo hace `carga_al_centro()` en
+`gen_plan_v4.py`, no a mano:
+
+| día | qué lleva | adherencia medida |
+|---|---|---|
+| Lunes | rodaje fácil | 67 % |
+| **Martes** | **CALIDAD — umbral** | 67 % |
+| Miércoles | base + rectas | 50 % |
+| **Jueves** | **FONDO**, con final progresivo en semanas de carga | 60 % |
+| Viernes | ajustable, y de hecho el día libre | 40 % |
+| Sábado | rodaje corto, **el prescindible** | 30 % |
+| **Domingo** | **CUESTAS en Chapultepec** | 40 %, y lo ofreció él |
+
+**Tres sesiones clave, no cuatro.** Hay tres días fiables y había cuatro días duros: con
+50 % de adherencia salían dos, y dos *cualesquiera*. Prescribir tres y que salgan tres da
+más estímulo que prescribir cuatro y sortear.
+
+Cómo se reparte lo que había en jueves, por orden de prioridad:
+
+- **Umbral (Z3/Z4)** → se fusiona en el fondo como final progresivo. Ahí sí es el mismo
+  estímulo, y hecho sobre piernas cansadas vale más para un 5K.
+- **VO2 / reps a Z5** → se corre **en cuesta el domingo**. No se borra ni se degrada: 8 min
+  a esfuerzo de 5K cuesta arriba a 2 240 m son trabajo de VO2max de verdad, y más
+  específicos para un 5K que los mismos minutos en llano. Y caen en el día que él ofreció.
+- **Simulación de 5K y trabajo específico** → se quedan en jueves y en llano. Dependen del
+  ritmo exacto; son el ensayo de la carrera.
+- **Tests** → al jueves siempre. Un test que no se corre no cuesta una sesión, cuesta el
+  bloque de datos que cuelga de él. Si un test cae en sábado, muévelo.
+- **En semana de test no hay segunda sesión grande**: el fondo del sábado baja a rodaje. Un
+  largo 48 h después de una contrarreloj era mala sesión antes de mover nada.
+
+El fondo sigue subiendo: **15 → 16 → 15 → 17 → 19 → 22 km, todos en jueves**, con el pico el
+11-feb-2027. Esa es la dirección hacia la media maratón y no hay que tocarla.
+
+**No devuelvas nada de esto al fin de semana.** Si una semana futura pone una sesión clave en
+sábado, es un bug: dilo.
+
+## El objetivo ya no es un tiempo
+
+Pedido el mismo día: **«ya no quiero pensar tanto en un objetivo de tiempo, sino en cómo va
+avanzando todo»**. El encuadre cambió en `gen_plan_v4.py` y en el informe:
+
+- `RITMO_OBJ` (3:23/km) **no es un objetivo**: es lo que las anclas de hoy predicen para 5K
+  en CDMX. Se queda porque hace falta un número para prescribir las sesiones específicas y
+  de VO2, y se mueve cuando los tests mueven las anclas.
+- `banda_objetivo` de `narrativa.json` **dejó de ser una meta**. Es la banda que las anclas
+  actuales predicen, y así hay que describirla en `nota_ritmo`. No la presentes como algo
+  que haya que alcanzar.
+- **La medida de progreso es el RITMO AJUSTADO POR PENDIENTE A FC IGUALADA**, y es la única
+  que no se puede discutir: si a FC 147 el rodaje sale a 5:21/km hoy y a 5:10 en seis
+  semanas, el motor mejoró, y eso es cierto aunque no haya carrera cerca y aunque el ritmo
+  bruto diga otra cosa por el terreno.
+
+**Cada informe abre con esa comparación**: el ritmo ajustado a FC igualada de esta semana
+contra el de hace 4 semanas, con la FC y los vatios al lado. No con un pronóstico de tiempo.
+Si una semana no tiene un esfuerzo comparable, dilo en vez de rellenar. No proyectes un
+tiempo de 5K salvo que un test lo mida.
+
+## Cuando avisa de una salida
+
+Pidió poder avisar antes: **«me gustaría que antes de plantear una salida te lo pueda
+anunciar para que también puedas hacerme el llamado de atención o lo que se necesite»**. El
+protocolo, y la llamada de atención es la del dato, no la moral:
+
+1. **Mira qué sesión viene detrás**, porque el costo depende solo de eso:
+   - Noche del **viernes** → no hay nada que ajustar. La semana está construida para eso: el
+     viernes es el día libre y el sábado es el prescindible. Dilo así y no cobres nada.
+   - Noche del **miércoles** → pone en riesgo el fondo del jueves, la sesión de la semana.
+   - Noche del **lunes** → pone en riesgo la calidad del martes.
+   - Noche del **sábado** → pone en riesgo las cuestas del domingo.
+2. **Si la sesión en riesgo es clave, ofrece moverla** antes, no después: adelantar el fondo
+   al miércoles, o cambiarlo con el rodaje fácil. Decidirlo antes cuesta un día de orden;
+   decidirlo después cuesta la sesión.
+3. **Marca la sesión del día siguiente como NO COMPARABLE**, y esto es lo que de verdad
+   importa para este proyecto. El alcohol fragmenta la segunda mitad de la noche y suprime
+   REM, y es diurético: baja el volumen plasmático, así que al día siguiente **la misma FC
+   compra un ritmo más lento**. Eso no sólo empeora la sesión — contamina la única métrica
+   con la que estamos midiendo el avance. Una sesión así no es un fallo de forma física y no
+   se debe leer como tal: es un dato que no se puede usar. Déjalo escrito en el informe.
+4. **No moralices y no lo cuentes como incumplimiento.** Es información que dio él para que
+   el plan la use, y usarla bien es responderle qué cuesta y qué se mueve.
