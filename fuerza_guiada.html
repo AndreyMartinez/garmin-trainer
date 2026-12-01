@@ -8,7 +8,7 @@
 /* Layout: una columna. Lista de sesiones -> detalle -> modo guiado a pantalla completa
    de la columna. Mismos tokens que la bitácora del bloque, para que sea un solo sistema. */
 :root{
-  --ground:#F4F6F9; --surface:#FFFFFF; --surface-2:#EBEFF4; --surface-3:#E1E7EE;
+  --ground:#F4F6F9; --surface:#FFFFFF; --surface-2:#EBEFF4; --surface-3:#E1E7EE; --fig-bg:#E8EAE7;
   --ink:#11151C; --ink-2:#454F5F; --ink-3:#79838F;
   --line:#DCE2EA; --line-strong:#BFC8D4;
   --accent:#C1502E; --accent-ink:#A33F20; --accent-soft:#F7E6DF;
@@ -20,7 +20,7 @@
 }
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]){
-    --ground:#0E1116; --surface:#161B22; --surface-2:#1D242E; --surface-3:#252E3A;
+    --ground:#0E1116; --surface:#161B22; --surface-2:#1D242E; --surface-3:#252E3A; --fig-bg:#E8EAE7;
     --ink:#E8ECF2; --ink-2:#A9B4C2; --ink-3:#78828F;
     --line:#262E39; --line-strong:#3A4552;
     --accent:#E2734C; --accent-ink:#F08D69; --accent-soft:#31201A;
@@ -30,7 +30,7 @@
   }
 }
 :root[data-theme="dark"]{
-  --ground:#0E1116; --surface:#161B22; --surface-2:#1D242E; --surface-3:#252E3A;
+  --ground:#0E1116; --surface:#161B22; --surface-2:#1D242E; --surface-3:#252E3A; --fig-bg:#E8EAE7;
   --ink:#E8ECF2; --ink-2:#A9B4C2; --ink-3:#78828F;
   --line:#262E39; --line-strong:#3A4552;
   --accent:#E2734C; --accent-ink:#F08D69; --accent-soft:#31201A;
@@ -81,15 +81,13 @@ button:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--accent); o
 }
 .volver:hover{color:var(--accent-ink)}
 .bloque{background:var(--surface); border:1px solid var(--line); border-radius:3px; padding:16px 18px; display:flex; flex-direction:column; gap:12px}
-.ej{display:grid; grid-template-columns:auto 1fr; gap:14px; align-items:start}
+.ej{display:grid; grid-template-columns:212px 1fr; gap:14px; align-items:start}
+@media (max-width:560px){ .ej{grid-template-columns:1fr} }
 .ej + .ej{border-top:1px solid var(--line); padding-top:14px}
-.figs{display:flex; gap:4px}
-.fig{width:94px; height:98px; background:var(--surface-2); border-radius:2px; position:relative; flex:none}
-.fig svg{width:100%; height:100%; display:block; color:var(--ink-2)}
-/* Gris = donde empieza el movimiento, óxido = donde termina. Es la única cosa que el
-   color codifica en toda la página, para que se lea de un vistazo. */
-.fig:last-child svg{color:var(--accent)}
-.fig b{position:absolute; left:5px; top:4px; font-family:var(--f-mono); font-size:10px; color:var(--ink-3); font-weight:600}
+/* La ilustracion trae su propio fondo gris claro, asi que el marco usa ese mismo gris en
+   los dos temas: en oscuro queda como una lamina, no como una imagen pegada con borde. */
+.figim{width:100%; aspect-ratio:5/4; object-fit:contain; display:block;
+       background:var(--fig-bg); border-radius:3px}
 .ej-cuerpo{display:flex; flex-direction:column; gap:5px; min-width:0}
 .ej-n{font-weight:600; font-size:15px; line-height:1.3}
 .ej-pres{font-family:var(--f-mono); font-size:12.5px; color:var(--accent-ink); font-weight:500}
@@ -127,13 +125,8 @@ button:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--accent); o
 .g-pres{font-family:var(--f-mono); font-size:15px; color:var(--ink-2); font-weight:500}
 .g-mid{display:grid; grid-template-columns:1fr auto; gap:18px; align-items:center}
 @media (max-width:520px){ .g-mid{grid-template-columns:1fr; justify-items:center} }
-.g-fig{width:168px; height:176px; background:var(--surface-2); border-radius:3px; position:relative; flex:none}
-.g-fig svg{width:100%; height:100%; display:block; color:var(--ink-2); position:absolute; inset:0}
-.g-fig svg.b{animation:parpadeo 2.4s steps(1,end) infinite; color:var(--accent)}
-.g-fig svg.a{animation:parpadeo2 2.4s steps(1,end) infinite}
-@keyframes parpadeo{0%,50%{opacity:0} 50.01%,100%{opacity:1}}
-@keyframes parpadeo2{0%,50%{opacity:1} 50.01%,100%{opacity:0}}
-@media (prefers-reduced-motion:reduce){ .g-fig svg.a,.g-fig svg.b{animation:none} .g-fig svg.b{opacity:.35} }
+.g-fig{width:min(300px,78vw); aspect-ratio:5/4; background:var(--fig-bg); border-radius:3px; flex:none}
+.g-fig img{width:100%; height:100%; object-fit:contain; display:block}
 .g-reloj{display:flex; flex-direction:column; gap:4px}
 .g-reloj strong{font-family:var(--f-display); font-size:clamp(54px,15vw,86px); font-weight:700; line-height:.85; letter-spacing:-.04em; font-variant-numeric:tabular-nums}
 .g-reloj span{font-family:var(--f-mono); font-size:11px; letter-spacing:.11em; text-transform:uppercase; color:var(--ink-3); font-weight:600}
@@ -169,65 +162,20 @@ figcaption{font-size:12.5px; color:var(--ink-3); margin-top:6px}
       guardada en este dispositivo; a partir de ahí te la recuerda. Las repeticiones y los
       descansos sí los decido yo, igual que en las rectas y las cuestas: si una serie se
       degrada, se corta — no se completa por completarla.</div>
-    <div><b>Por qué hay figuras y no vídeo.</b> El visor bloquea vídeo y medios externos, así
-      que las posturas van dibujadas por código: pesan nada, se leen en claro y en oscuro y
-      funcionan sin conexión. La figura gris, <code>1</code>, es donde empieza el movimiento;
-      la de color, <code>2</code>, donde termina. En la sesión guiada las dos se alternan solas.</div>
+    <div><b>Por qué hay ilustraciones y no vídeo.</b> El visor bloquea vídeo y medios externos,
+      así que cada ejercicio va como una ilustración de 15 KB: carga al instante, se ve igual sin
+      conexión y no depende de ningún servicio. En cada una, la figura de la izquierda es donde
+      empieza el movimiento y la de la derecha donde termina; en un par de ejercicios van arriba
+      y abajo en vez de lado a lado. <b>Las claves de texto mandan sobre el dibujo:</b> la
+      ilustración sirve para reconocer el ejercicio y la posición general, pero el ángulo exacto
+      lo dice el texto. Si algo no cuadra entre los dos, haz lo que dice el texto.</div>
   </div>
 </div>
 
 <script>
 /* ============================================================================
-   FIGURAS — esqueleto paramétrico. Cada ejercicio son dos poses (inicio y fin)
-   y las poses son coordenadas de articulaciones, no path data a mano: así las 21
-   figuras son consistentes entre sí y se corrigen cambiando un número.
-   Vista de perfil, mirando a la derecha. viewBox 0 0 120 125, suelo en y=112.
-   ========================================================================= */
-const B = {
-  parado:     {ca:[58,20], cu:[58,30], ho:[58,35], co:[61,52], ma:[62,69], ci:[58,64], ro:[58,87], to:[58,110]},
-  sentadilla: {ca:[50,37], cu:[53,46], ho:[55,50], co:[47,57], ma:[51,47], ci:[65,78], ro:[49,92], to:[57,110]},
-  bisagra:    {ca:[36,45], cu:[43,47], ho:[46,48], co:[46,66], ma:[46,84], ci:[63,66], ro:[59,88], to:[58,110]},
-  plancha:    {ca:[29,74], cu:[38,77], ho:[43,78], co:[43,95], ma:[43,108], ci:[71,81], ro:[89,87], to:[105,93]},
-  supino:     {ca:[27,99], cu:[36,99], ho:[43,99], co:[43,87], ma:[43,75], ci:[71,99], ro:[87,92], to:[101,104]},
-  sentado:    {ca:[51,30], cu:[53,39], ho:[55,43], co:[55,60], ma:[55,75], ci:[57,74], ro:[77,77], to:[79,106]},
-  puente:     {ca:[27,99], cu:[36,97], ho:[43,96], co:[43,104], ma:[43,110], ci:[70,86], ro:[88,88], to:[90,110]},
-};
-const P = (base, over) => Object.assign({}, B[base], over || {});
-
-/* Dibuja un esqueleto más el material. `eq` es una lista de piezas:
-   ['mancuerna','ma'] | ['banda','ma',[x,y]] | ['cajon',[x,y,w,h]] | ['barra','ma'] */
-function svgPose(p, eq, etiqueta){
-  const L = (a,b) => `<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}"/>`;
-  let mat = '';
-  for (const pieza of (eq || [])){
-    const [tipo, ref, anc] = pieza;
-    const q = typeof ref === 'string' ? p[ref] : ref;
-    if (tipo === 'mancuerna')
-      mat += `<rect x="${q[0]-6}" y="${q[1]-2.6}" width="12" height="5.2" rx="1.4" fill="currentColor" stroke="none"/>`;
-    if (tipo === 'barra')
-      mat += `<line x1="${q[0]-16}" y1="${q[1]}" x2="${q[0]+16}" y2="${q[1]}" stroke-width="3.4"/>`;
-    if (tipo === 'banda')
-      mat += `<path d="M${anc[0]} ${anc[1]} Q ${(anc[0]+q[0])/2} ${(anc[1]+q[1])/2 - 7} ${q[0]} ${q[1]}" `
-           + `stroke-dasharray="4 3" stroke-width="1.8" fill="none"/>`
-           + `<circle cx="${anc[0]}" cy="${anc[1]}" r="2.4" fill="currentColor" stroke="none"/>`;
-    if (tipo === 'cajon')
-      mat += `<rect x="${ref[0]}" y="${ref[1]}" width="${ref[2]}" height="${ref[3]}" rx="1.5" `
-           + `fill="none" stroke-width="2"/>`;
-  }
-  return `<svg viewBox="0 0 120 125" role="img" aria-label="${etiqueta}" `
-    + `fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">`
-    + `<line x1="6" y1="112" x2="114" y2="112" stroke-width="1.4" opacity=".45"/>`
-    + `<circle cx="${p.ca[0]}" cy="${p.ca[1]}" r="7"/>`
-    + L(p.cu,p.ci) + L(p.ho,p.co) + L(p.co,p.ma)
-    + L(p.ci,p.ro) + L(p.ro,p.to)
-    + mat + `</svg>`;
-}
-
-/* ============================================================================
    LAS TRES SESIONES
    ========================================================================= */
-const BANDA_ALTA = [104, 30], BANDA_BAJA = [104, 104], BANDA_MEDIA = [104, 64];
-
 const SESIONES = {
   C: {
     nombre: 'FUERZA C — Tren superior',
@@ -241,52 +189,42 @@ const SESIONES = {
           'Flexiones fáciles x8, lentas, para despertar el pecho'],
     ejs: [
       { n:'Remo con banda', pres:'4 x 10-12', descanso:75, tempo:3.5,
-        poses:[P('sentado',{co:[62,58],ma:[76,56]}), P('sentado',{co:[44,56],ma:[33,50]})],
-        eq:[['banda','ma',BANDA_MEDIA]],
+        img:'c01-remo-banda',
         cues:['Lleva el codo hacia atrás, no la mano: el que trabaja es el omóplato.',
               'Aprieta 1 s arriba. Baja contando 3.',
               'Nada de encogerse de hombros hacia la oreja.'] },
       { n:'Press de pecho', pres:'3 x 10-12', descanso:75, tempo:3.5,
-        poses:[P('supino',{co:[43,89],ma:[43,79]}), P('supino',{co:[43,80],ma:[43,66]})],
-        eq:[['mancuerna','ma']],
+        img:'c02-press-pecho',
         cues:['Codos a 45°, no abiertos en cruz: protege el hombro.',
               'Baja contando 3 y sube en 1.',
               'Con banda: anclada a la espalda, mismo recorrido.'] },
       { n:'Press militar de pie', pres:'3 x 8-10', descanso:90, tempo:3.5,
-        poses:[P('parado',{co:[50,45],ma:[54,36]}), P('parado',{co:[56,30],ma:[57,16]})],
-        eq:[['mancuerna','ma']],
+        img:'c03-press-militar',
         cues:['Costillas abajo: si arqueas la espalda, baja el peso.',
               'Glúteo apretado. El press se hace de pie, no de espalda.',
               'Termina con el brazo junto a la oreja.'] },
       { n:'Flexiones con pies elevados', pres:'3 x hasta dejar 2 en el tanque', descanso:75, tempo:3.5,
-        poses:[P('plancha',{ho:[43,74],co:[46,90],ma:[43,106],ca:[29,70],to:[105,86],ro:[89,82]}),
-               P('plancha',{ho:[43,96],co:[32,100],ma:[43,108],ca:[29,92],to:[105,86],ro:[89,82]})],
-        eq:[['cajon',[98,86,18,26]]],
+        img:'c04-flexiones-pies-elevados',
         cues:['Pies en el cajón o el sofá: cuanto más alto, más pecho y hombro.',
               'Cuerpo en una línea. Si la cadera cae, se acabó la serie.',
               'Baja contando 3, sube en 1.'] },
       { n:'Face pull con banda', pres:'3 x 15', descanso:60, tempo:3,
-        poses:[P('parado',{co:[66,44],ma:[78,38]}), P('parado',{co:[44,38],ma:[50,26]})],
-        eq:[['banda','ma',BANDA_ALTA]],
+        img:'c05-face-pull',
         cues:['Tira hacia la frente y abre las manos al final.',
               'Este es el que te endereza. No lo saltes aunque sea el menos lucido.',
               'Despacio al volver: 3 segundos.'] },
       { n:'Curl de bíceps', pres:'3 x 12', descanso:60, tempo:3,
-        poses:[P('parado',{co:[61,52],ma:[62,69]}), P('parado',{co:[60,52],ma:[55,36]})],
-        eq:[['mancuerna','ma']],
+        img:'c06-curl-biceps',
         cues:['Codo pegado al costado, quieto.',
               'Sin balanceo de tronco: si lo necesitas, pesa demasiado.',
               'Baja contando 3.'] },
       { n:'Tríceps sobre la cabeza', pres:'3 x 12', descanso:60, tempo:3,
-        poses:[P('parado',{co:[57,32],ma:[48,44]}), P('parado',{co:[57,31],ma:[58,15]})],
-        eq:[['mancuerna','ma']],
+        img:'c07-triceps-sobre-cabeza',
         cues:['Codos apuntando al techo y quietos.',
               'Estira del todo arriba, sin bloquear de golpe.',
               'Con banda: pisada o anclada abajo.'] },
       { n:'Hollow hold', pres:'3 x 30 s', descanso:45, tiempo:30,
-        poses:[P('supino',{ro:[89,94],to:[106,90],co:[36,92],ma:[26,86],ci:[71,99]}),
-               P('supino',{ro:[88,88],to:[104,82],co:[36,86],ma:[26,78],ci:[71,97]})],
-        eq:null,
+        img:'c08-hollow-hold',
         cues:['Lumbar pegada al suelo. Eso es todo el ejercicio.',
               'Si la espalda se despega, sube las rodillas y acorta la palanca.',
               'Respira. No aguantes el aire.'] },
@@ -307,39 +245,31 @@ const SESIONES = {
           'Primera serie al 50 % para encontrar el gesto'],
     ejs: [
       { n:'Sentadilla trasera', pres:'4 x 5 @ 80-85 %', descanso:180, tempo:4,
-        poses:[P('parado',{co:[47,42],ma:[52,34]}), P('sentadilla')],
-        eq:[['barra','ho']],
+        img:'a01-sentadilla-trasera',
         cues:['Baja hasta que el muslo quede paralelo, no más si la espalda se redondea.',
               'Rodilla en línea con el pie, sin colapsar hacia dentro.',
               'Si la 4ª serie no puede ser igual que la 1ª, el peso era demasiado.'] },
       { n:'Peso muerto rumano', pres:'3 x 6 @ 75-80 %', descanso:150, tempo:4,
-        poses:[P('parado',{co:[61,52],ma:[62,69]}), P('bisagra')],
-        eq:[['barra','ma']],
+        img:'a02-peso-muerto-rumano',
         cues:['Es una bisagra de cadera, no una sentadilla: la cadera va atrás.',
               'Rodilla casi recta y espalda plana todo el recorrido.',
               'Para cuando notes el isquio tenso, no cuando la barra toque el suelo.'] },
       { n:'Zancada con mancuernas', pres:'3 x 8 por pierna', descanso:120, tempo:4,
-        poses:[P('parado',{co:[61,52],ma:[62,69]}),
-               P('parado',{ci:[58,76],ro:[76,90],to:[80,110],ca:[58,32],cu:[58,42],ho:[58,47],co:[61,64],ma:[62,80]})],
-        eq:[['mancuerna','ma']],
+        img:'a03-zancada-mancuernas',
         cues:['Tronco vertical. El que baja es el cuerpo, no el pecho hacia delante.',
               'La rodilla de atrás casi al suelo.',
               'Empuja con el talón de delante para subir.'] },
       { n:'Gemelo a una pierna', pres:'3 x 12', descanso:90, tempo:3,
-        poses:[P('parado',{to:[58,108],ro:[58,86]}), P('parado',{to:[58,100],ro:[58,80],ci:[58,56],ho:[58,27],cu:[58,22],ca:[58,12]})],
-        eq:[['mancuerna','ma']],
+        img:'a04-gemelo-una-pierna',
         cues:['Recorrido completo: abajo del todo, arriba del todo.',
               'Esto es tendón de Aquiles, y el tendón es lo que te devuelve energía.',
               'Lento al bajar: 3 segundos.'] },
       { n:'Plancha frontal', pres:'3 x 45 s', descanso:45, tiempo:45,
-        poses:[P('plancha'), P('plancha',{ci:[71,78]})],
-        eq:null,
+        img:'a05-plancha-frontal',
         cues:['Glúteo apretado y costillas abajo.',
               'Si la cadera sube o cae, se acabó: el tiempo no cuenta si la línea se rompe.'] },
       { n:'Dead bug', pres:'3 x 10 por lado', descanso:45, tempo:4,
-        poses:[P('supino',{ro:[84,80],to:[100,74],co:[43,84],ma:[43,70]}),
-               P('supino',{ro:[92,97],to:[108,101],co:[43,97],ma:[43,86]})],
-        eq:null,
+        img:'a06-dead-bug',
         cues:['Lumbar pegada al suelo todo el rato. Es el único criterio.',
               'Brazo y pierna contrarios, despacio.',
               'Exhala al estirar.'] },
@@ -359,48 +289,37 @@ const SESIONES = {
           'Saltos a la comba o en el sitio 30 s, suaves'],
     ejs: [
       { n:'Salto al cajón', pres:'4 x 5 (40-50 cm)', descanso:120, tempo:5,
-        poses:[P('sentadilla',{ci:[62,72],ro:[50,88]}),
-               P('parado',{ci:[58,56],ro:[58,78],to:[58,98],ca:[58,12],cu:[58,22],ho:[58,27],co:[64,42],ma:[70,52]})],
-        eq:[['cajon',[76,92,26,20]]],
+        img:'b01-salto-cajon',
         cues:['Sube saltando, BAJA CAMINANDO. La bajada no es parte del ejercicio.',
               'Aterriza suave y completo, no de puntillas y encogido.',
               'Si el salto baja de altura, la serie se acabó.'] },
       { n:'Salto con contramovimiento', pres:'3 x 6', descanso:120, tempo:4,
-        poses:[P('sentadilla',{ci:[62,74]}), P('parado',{to:[58,96],ro:[58,76],ci:[58,54],ca:[58,10],cu:[58,20],ho:[58,25],co:[62,14],ma:[64,4]})],
-        eq:null,
+        img:'b02-salto-contramovimiento',
         cues:['Baja rápido y sube más rápido: el rebote es el ejercicio.',
               'Brazos arriba, llega lo más alto que puedas.',
               'Cae y amortigua. No encadenes saltos.'] },
       { n:'Bounding / multisaltos', pres:'4 x 20 m', descanso:120, tempo:8,
-        poses:[P('parado',{ci:[58,64],ro:[74,76],to:[84,92],co:[46,46],ma:[38,36]}),
-               P('parado',{ci:[58,64],ro:[42,78],to:[32,94],co:[70,46],ma:[78,36]})],
-        eq:null,
+        img:'b03-bounding',
         cues:['Zancadas exageradas, buscando distancia en cada apoyo.',
               'Brazos amplios y coordinados.',
               'En césped o tierra si puedes.'] },
       { n:'Peso muerto a una pierna', pres:'3 x 8 por pierna', descanso:90, tempo:4,
-        poses:[P('parado',{co:[61,52],ma:[62,69]}),
-               P('bisagra',{ro:[80,72],to:[98,64]})],
-        eq:[['mancuerna','ma']],
+        img:'b04-peso-muerto-una-pierna',
         cues:['La pierna libre se estira atrás como un balancín.',
               'Cadera cerrada: no la abras hacia el techo.',
               'Esto es equilibrio y glúteo, no peso. Empieza sin carga.'] },
       { n:'Puente de glúteo a una pierna', pres:'3 x 12', descanso:60, tempo:3,
-        poses:[P('supino',{ci:[71,99]}), P('puente')],
-        eq:null,
+        img:'b05-puente-gluteo',
         cues:['Sube desde el glúteo, no desde la lumbar.',
               'Pausa 1 s arriba.',
               'La otra pierna estirada o la rodilla al pecho.'] },
       { n:'Pallof press', pres:'3 x 10 por lado', descanso:60, tempo:4,
-        poses:[P('parado',{co:[66,50],ma:[72,46]}), P('parado',{co:[62,50],ma:[76,50]})],
-        eq:[['banda','ma',BANDA_MEDIA]],
+        img:'b06-pallof-press',
         cues:['La banda tira de lado y tú no dejas que te gire. Eso es todo.',
               'Estira los brazos al frente despacio.',
               'Si el tronco rota, acércate al anclaje.'] },
       { n:'Plancha lateral', pres:'3 x 30 s por lado', descanso:45, tiempo:30,
-        poses:[P('plancha',{ho:[43,86],co:[43,98],ma:[43,108],ci:[71,94],ro:[89,100],to:[105,106]}),
-               P('plancha',{ho:[43,78],co:[43,95],ma:[43,108],ci:[71,84],ro:[89,91],to:[105,97]})],
-        eq:null,
+        img:'b07-plancha-lateral',
         cues:['Cadera arriba y en línea. Nada de caerse hacia atrás.',
               'Hombro justo encima del codo.'] },
     ],
@@ -511,10 +430,8 @@ function pintarSesion(k){
         <div class="sec-t">${s.ejs.length} ejercicios</div>
         ${s.ejs.map((e, i) => `
           <div class="ej">
-            <div class="figs">
-              <div class="fig">${svgPose(e.poses[0], e.eq, e.n + ', posición inicial')}<b>1</b></div>
-              <div class="fig">${svgPose(e.poses[1], e.eq, e.n + ', posición final')}<b>2</b></div>
-            </div>
+            <img class="figim" src="fuerza_img/${e.img}.webp" loading="lazy"
+                 alt="${esc(e.n)}: posición inicial y posición final">
             <div class="ej-cuerpo">
               <div class="ej-n">${esc(e.n)}</div>
               <div class="ej-pres">${esc(e.pres)} · descanso ${mmss(e.descanso)}</div>
@@ -639,8 +556,7 @@ function pintarGuia(){
         <span>${esc_ ? 'hasta la siguiente serie' : (p.cronometrado || guia.manos ? 'de trabajo' : 'cuenta libre')}</span>
       </div>
       <div class="g-fig">
-        ${svgPose(p.ej.poses[0], p.ej.eq, p.ej.n + ', inicio').replace('<svg ', '<svg class="a" ')}
-        ${svgPose(p.ej.poses[1], p.ej.eq, p.ej.n + ', final').replace('<svg ', '<svg class="b" ')}
+        <img src="fuerza_img/${p.ej.img}.webp" alt="${esc(p.ej.n)}: posición inicial y final">
       </div>
     </div>
     ${esc_ ? '' : `<ul class="g-cues">${p.ej.cues.map((c) => `<li>${esc(c)}</li>`).join('')}</ul>`}

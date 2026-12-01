@@ -391,6 +391,32 @@ La guía cronometrada y con voz de las tres está en
 <https://claude.ai/artifact/UmLDz8h6ZEegjWpuaj3XKW>. Las cargas las guarda el navegador de
 su dispositivo, no el repositorio.
 
+### Las ilustraciones de los ejercicios
+
+Las figuras de palotes dibujadas por código no se entendían (*«las imágenes no me quedan
+claras»*, 1-dic-2026), así que los 21 ejercicios llevan ahora una ilustración real en
+`fuerza_img/<id>.webp`, generada en Gemini con la cuenta del atleta. Cada archivo pesa
+10-21 KB y los 21 juntos 322 KB; el `id` vive en el campo `img` de cada ejercicio de
+`fuerza_guiada.html` y hay que publicarlos junto a la página (`files` en el publish).
+
+Tres cosas que costaron y conviene no volver a descubrir:
+
+- **No se pueden sacar las imágenes por descarga ni por red.** Chrome bloquea las descargas
+  de gemini.google.com después de la primera, la página no alcanza un servidor en
+  `127.0.0.1` (ni con `fetch`, ni `sendBeacon`, ni `<img>`), y el resultado de
+  `javascript_tool` se trunca a ~1 000 caracteres, así que tampoco sirve el base64. Lo que
+  **sí** funciona es el botón *Copiar imagen* de Gemini más
+  `osascript -e 'write (the clipboard as «class PNGf») to f'`, y luego `cwebp -q 82`.
+- **Los prompts largos y enfáticos cuelgan el generador.** Con mayúsculas de énfasis y
+  negaciones («NO es una sentadilla») Gemini se queda en *Creando tu imagen* y devuelve
+  *«No puedo ayudarte porque solo soy un modelo de lenguaje»*. El formato que no falla es
+  corto: estilo, «la misma figura dos veces lado a lado», izquierda y derecha.
+- **Hay que mirar cada imagen.** De 21, tres salieron mal y no por el estilo sino por la
+  técnica: la flexión con los pies elevados salió con las *manos* en el cajón, el pallof
+  press salió como otro puente de glúteo y la plancha lateral salió frontal dos veces. El
+  dibujo no manda: **las claves de texto de cada ejercicio son la referencia**, y así lo
+  dice el pie de la página.
+
 ## La escalera de las dobles
 
 Pidió pensar en *«empezar a sumar un día a doble jornada, 2 días, 3, a ver cómo nos llega a
