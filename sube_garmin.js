@@ -313,11 +313,19 @@ function construirPasos(d) {
     const kmCal = kmCalentamiento(d);
     let m;
 
+    // El descanso entre reps de umbral/VO2 va SIN objetivo de FC, a proposito. La
+    // duracion ES la prescripcion. Pedir FC <= techo de Z1 dos minutos despues de seis
+    // en Z3 es inalcanzable (la FC baja de ~172 a ~150, no a 140), asi que el reloj
+    // avisaria en cada repeticion por algo que no se puede cumplir, y una alarma
+    // imposible ensena a ignorar las alarmas: justo las que sostienen las rectas y las
+    // cuestas. Regla: el techo de Z1 solo va donde el descanso es CAMINANDO, porque ahi
+    // distingue caminar de trotar y se alcanza (71 s andando -> FC 126, Test F 11-oct).
+    // Donde el descanso es TROTE, basta la duracion.
     // 1) Reps por TIEMPO:  "5 x 6 min a 3:43-3:58"
     if ((m = /^(\d+)\s*x\s*(\d+)\s*min\s*a\s*(\d+:\d\d)(?:\s*[-–]\s*(\d+:\d\d))?/.exec(r))) {
         const grupo = repetir(+m[1], null);
         const hijos = [paso('interval', 'time', +m[2] * 60, { fc }, `${m[2]} min · ${m[3]}${m[4] ? '-' + m[4] : ''}`)];
-        if (rec) hijos.push(paso('recovery', 'time', rec, { fc: [90, techoZona('Z1')] }, d.descanso));
+        if (rec) hijos.push(paso('recovery', 'time', rec, null, d.descanso));
         return [...cal, conHijos(grupo, hijos), ...enfriar(d)];
     }
     // 2) Reps por DISTANCIA:  "4 x 2000 m a 3:30-3:41"  ·  "6 x 1000 m a 3:23"
@@ -328,7 +336,7 @@ function construirPasos(d) {
         const obj = porRitmo ? { ritmo } : { fc };
         const grupo = repetir(+m[1], null);
         const hijos = [paso('interval', 'distance', +m[2], obj, `${m[2]} m · ${m[3]}${m[4] ? '-' + m[4] : ''}`)];
-        if (rec) hijos.push(paso('recovery', 'time', rec, { fc: [90, techoZona('Z1')] }, d.descanso));
+        if (rec) hijos.push(paso('recovery', 'time', rec, null, d.descanso));
         return [...cal, conHijos(grupo, hijos), ...enfriar(d)];
     }
     // 3) Cuestas y rectas:  "10 x 20 s cuesta fuerte"  ·  "6 x 60 s cuesta"
@@ -384,7 +392,7 @@ function construirPasos(d) {
                 `${dist} m · ${ultimo && fin ? fin[1] : m[2]}`));
             if (i < tramos.length - 1) {
                 const rr = recs[i] ?? recs[recs.length - 1];
-                pasos.push(rr ? paso('recovery', 'time', rr, { fc: [90, techoZona('Z1')] },
+                pasos.push(rr ? paso('recovery', 'time', rr, null,
                                      `Trote ${Math.round(rr / 60)}' entre tramos`)
                               : paso('recovery', 'lap', null, null, 'Trote de recuperacion'));
             }

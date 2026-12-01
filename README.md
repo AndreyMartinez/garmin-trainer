@@ -24,6 +24,8 @@ Herramientas personales para entrenar hacia un **5K sub-16** desde CDMX (2,240 m
 | `run_garmin.sh` | Lanza la extracción de Garmin. |
 | `com.raphael.garmin.plist` | Agente launchd (macOS), **no instalado**: su ruta apunta a `Desktop/código` (con acento) y la carpeta real es `Desktop/codigo`. La automatización actual no lo usa. |
 | `*.csv`, `plan_maestro.json` | Datos del plan y de entrenamientos. |
+| `docs/rutina-semanal.md` | **El protocolo del cierre de semana.** Lo lee la rutina en la nube cada domingo; es la fuente de verdad del flujo, no una copia. |
+| `.github/workflows/` | `extraer-garmin.yml` (lee el reloj los domingos) y `subir-reloj.yml` (sube la semana los lunes). Son las dos piezas que llevan credenciales. |
 
 `entrenamientos_performance.csv` se **reconstruye completo desde `historial_entrenamientos.json`** en cada corrida. Garmin solo devuelve los últimos `DAYS_BACK` días, así que el histórico es lo que impide perder las semanas anteriores; la deduplicación va por `Activity_ID` (o por fecha-hora en los registros anteriores a ese campo).
 
@@ -102,18 +104,54 @@ lectura avisa si los pisos se han movido.
 
     npm start                      # extrae y fusiona en el histórico
     python3 analiza.py --dias 14   # -> analisis.json
-    python3 zonas.py --refit       # re-ajusta la regresión con lo ejecutado
+    # python3 zonas.py --refit     # OJO: NO hasta el Test A del 10-dic-2026, y siempre
+                                   # anclado al punto del test. Ver "Anclar las zonas".
     # (reescribir narrativa.json con la lectura de la semana)
     python3 informe.py             # -> informe_5k.html
 
-Corre solo los **domingos a las 20:00** mediante la tarea programada
-`Cierre de semana · bloque 5K`, que encadena los pasos, republica la página y deja la
-semana siguiente lista en el reloj:
+La página se republica siempre sobre la misma URL:
 <https://claude.ai/code/artifact/80f3285e-9613-4b80-b19a-87eb2f04cafd>
 
-Las tareas programadas corren mientras la app de Claude esté abierta; si estaba cerrada
-al vencer el disparo, corre al siguiente arranque. Por eso `DAYS_BACK` es **30** y no 9:
-aunque pasen dos o tres semanas sin abrirla, la extracción siguiente recupera todo.
+### 8. Automatización semanal, sin la computadora encendida
+
+El protocolo completo vive en **[`docs/rutina-semanal.md`](docs/rutina-semanal.md)**, en el
+repositorio y no dentro de una tarea: antes era una copia pegada en una tarea programada
+local y esa copia envejecía sola (siguió diciendo «Reforma 24 ene 2027» meses después de
+que esa carrera saliera del plan). Una sola fuente, versionada con el código que describe.
+
+Lo ejecutan tres piezas, y el reparto es deliberado — **lo que necesita la contraseña lo
+hace GitHub Actions con secretos cifrados; lo que necesita criterio lo hace Claude**:
+
+| pieza | cuándo | qué hace | credenciales |
+|---|---|---|---|
+| `.github/workflows/extraer-garmin.yml` | dom 19:10 CDMX | lee el reloj, commitea los datos | **sí** |
+| rutina en la nube `Informe 5K semanal` | dom 21:20 CDMX | analiza, decide, reescribe el plan | no |
+| `.github/workflows/subir-reloj.yml` | lun 01:10 CDMX | sube la semana al reloj | **sí** |
+
+Nada de esto necesita la Mac encendida, que es el motivo del cambio: la tarea local sólo
+corría con la app de Claude abierta.
+
+Puesta en marcha, una sola vez (la contraseña no pasa por el repositorio ni por el chat):
+
+    gh secret set GARMIN_USERNAME --repo AndreyMartinez/garmin-trainer
+    gh secret set GARMIN_PASSWORD --repo AndreyMartinez/garmin-trainer
+
+Comprobar a mano, sin esperar al domingo:
+
+    gh workflow run extraer-garmin.yml --ref main
+    gh workflow run subir-reloj.yml   --ref main
+    gh run list --limit 5
+
+`subir-reloj.yml` no se fía de nadie: antes de subir corre el ensayo y **falla** si
+aparece un descanso a golpe de botón fuera de las dos aproximaciones del calentamiento C4,
+o si el ensayo no produjo ninguna sesión. La regla del 30-nov-2026 quedó así convertida en
+un control automático y no en una buena intención.
+
+Los dos workflows calculan la semana con `date -d monday`, que devuelve el lunes siguiente
+o **hoy si hoy ya es lunes**. Por eso un retraso del cron de GitHub —que es habitual y
+puede ser de una hora— no se salta el lunes, como sí haría `--semana`, que significa
+«mañana». Ambos fijan `TZ=America/Mexico_City`: una carrera del domingo por la noche en
+CDMX ya es lunes en UTC y caería en la semana que el informe está cerrando.
 
 #### Distinción que el informe no debe romper
 
@@ -131,6 +169,14 @@ Mezclarlas convierte un hueco de extracción en un entrenamiento perdido que qui
   un `.env 2` con las credenciales dentro, que la regla exacta no tapaba y un `git add -A` se habría
   llevado. Por lo mismo se ignora el patrón `* [0-9].*`.
 - `node_modules/` tampoco se versiona; se reinstala con `npm install`.
+- **Los secretos de Actions y el repo público conviven porque ningún workflow se dispara
+  desde un PR.** `extraer-garmin.yml` y `subir-reloj.yml` sólo escuchan `schedule` y
+  `workflow_dispatch`, nunca `pull_request` ni `pull_request_target`: así los secretos sólo
+  los ve una ejecución de la rama por defecto lanzada por el calendario o por alguien con
+  permiso de escritura, y no un PR venido de un fork. Si alguna vez se añade un disparador
+  de PR a estos workflows, hay que mover la extracción fuera de Actions.
+- **La rutina en la nube no lleva conectores.** Se creó con `clear_mcp_connections`, porque
+  corre sin supervisión y lee páginas web: no tiene por qué alcanzar el correo ni el Drive.
 - **Este repo es público y los datos de entrenamiento van dentro a propósito** (decisión tomada):
   los CSV y `historial_entrenamientos.json` contienen frecuencias cardiacas, ritmos y los nombres
   de las alcaldías donde se corrió. No hay coordenadas. Quien clone el repo ve todo eso.
@@ -140,8 +186,15 @@ Mezclarlas convierte un hueco de extracción en un entrenamiento perdido que qui
 
 ## Contexto del atleta
 
-Objetivo de enero: **bajar de 17:00 en Reforma** (CDMX, 2,240 m), el mismo circuito donde
-corrió 17:47 el 20-sep-2026. El sub-16 es el proyecto largo.
+Carrera objetivo: **un 5K el 21-mar-2027** en CDMX (2,240 m). La referencia es el 17:47 de
+Reforma del 20-sep-2026; la Reforma del 24-ene salió del plan al replanificar el bloque el
+17-nov-2026, tras un parón de 21 días. El sub-16 es el proyecto largo.
+
+Dirección declarada el 30-nov-2026, más allá del 5K: **subir el kilometraje por sesión y
+apuntar a una media maratón en 2027**, después de marzo. No compite con el sub-16 — la base
+aeróbica de un 5K rápido es la misma — y el plan actual ya sube el fondo hasta **22 km** y
+el volumen semanal hasta **78 km** en la semana 20. La distancia ya está dentro del bloque;
+lo que falta es correrla.
 
 Anclas vigentes, medidas el 1-oct-2026 con banda de pecho (Test A, contrarreloj de 30 min):
 
