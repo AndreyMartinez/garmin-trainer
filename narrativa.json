@@ -1,146 +1,126 @@
 {
-  "_comment": "Lo único escrito a mano cada semana. analiza.py produce los números; esto los interpreta.",
-  "pronostico": "112 días para Reforma. El jueves fijó el número que faltaba —LT2 183 lpm a 3:47/km, validado por Daniels a 1 s/km de diferencia— y la semana lo sostuvo con cero excesos de techo de FC por segunda vez seguida y el fondo del sábado de regreso. Queda una pieza abierta: el Test C de hoy domingo, que debía fijar si el techo de FCmax son de verdad 194 o más, y no se corrió.",
-  "banda_objetivo": [
-    "3:23",
-    "3:28"
-  ],
-  "nota_ritmo": "Esta escala va de 3:00 a 4:10/km. Esta semana sí entró un punto propio: el umbral ya no es un estimado de la curva FC-ritmo, es el resultado medido de la contrarreloj del jueves —3:47/km a FC media 183. La banda sombreada es el objetivo de enero: 3:23/km es la meta (16:55, rompe 17:00) y 3:28/km la proyección conservadora (17:20); 17:00 exacto cae dentro, en 3:24/km. Entre ese umbral medido (3:47) y la banda objetivo quedan 19-24 s/km por cerrar en 112 días — es la distancia que tiene que recorrer el bloque.",
-  "ritmos": [
-    {
-      "etiqueta": "6×400 m · 15 sep",
-      "detalle": "72.5 s por vuelta · FC 179, máx 194 — el pico de FC del histórico",
-      "ritmo": "3:01",
-      "referencia": true
-    },
-    {
-      "etiqueta": "2×800 m · 17 sep",
-      "detalle": "2:26.6 por rep · FC 176",
-      "ritmo": "3:03",
-      "referencia": true
-    },
-    {
-      "etiqueta": "2×1592 m · 1 sep",
-      "detalle": "5:23 por rep · FC 174",
-      "ritmo": "3:23",
-      "referencia": true
-    },
-    {
-      "etiqueta": "Carrera 5K · 20 sep",
-      "detalle": "17:47 en 5.000 m · FC 174, máx 187 — el punto de partida del bloque",
-      "ritmo": "3:33",
-      "referencia": true
-    },
-    {
-      "etiqueta": "Umbral medido · TEST A · 1 oct",
-      "detalle": "Últimos 20 min de la contrarreloj de 30: 5291 m a 3:47/km con FC media 183 (máx 193) — define LT2. Primeros 10 min a 3:59/km con FC 170: negativo limpio. Daniels predice 3:48/km de umbral para su 17:47 de 5K: 1 s/km de diferencia con lo medido.",
-      "ritmo": "3:47",
-      "destaca": true
-    }
-  ],
-  "veredictos": {
-    "2026-10-03": {
-      "marca": "el fondo que faltó volvió",
-      "tipo": "cumple",
-      "texto": "13.05 km a 5:13/km (fase activa de 9.00 km a 5:05/km) con FC media 146, máxima 159 — dentro de la banda 4:40-5:06 y del techo 152 en todo momento. El sábado pasado se había omitido; este volvió completo y es el primer fondo corrido ya con LT2 confirmado por el Test A."
-    },
-    "2026-10-02": {
-      "marca": "día después del test",
-      "tipo": "cumple",
-      "texto": "5.20 km a 5:38/km con FC media 138, máxima 149, un día después del esfuerzo a tope del jueves. Z1 estricto, igual que el lunes posterior a la carrera del 20-sep."
-    },
-    "2026-10-01": {
-      "marca": "negativo limpio",
-      "tipo": "cumple",
-      "texto": "TEST A: 7805 m en 30 min. Primeros 10 min a 3:59/km con FC 170, últimos 20 min a 3:47/km con FC media 183 (máx 193) — exactamente el patrón que pedía el protocolo, sin salir pasado. Ese ritmo y esa FC son ahora LT2. Daniels predice 3:48/km de umbral para su 17:47 de 5K: 1 s/km de diferencia con lo medido."
-    },
-    "2026-09-30": {
-      "marca": "simple y clavado",
-      "tipo": "cumple",
-      "texto": "5.02 km a FC media 136, máxima 144, contra un techo de 140. Sin nada que comentar, que es lo que pedía."
-    },
-    "2026-09-29": {
-      "marca": "las rectas que no se separan",
-      "tipo": "cumple",
-      "texto": "9.06 km con FC media 149 y máxima 172, techo 152. Garmin fundió el rodaje continuo con las 6 rectas en un solo bloque de 7 repeticiones a 5:09/km: no se puede aislar el ritmo de cada recta. Pero los 6 trotes de recuperación entre ellas, a 10:12/km, muestran FC media 157 y máxima 172 — mucho para un trote: es el residuo del esfuerzo de la recta anterior, que no bajó a tiempo."
-    },
-    "2026-09-28": {
-      "marca": "estricto, sin prisa",
-      "tipo": "cumple",
-      "texto": "5.01 km a 6:05/km con FC media 138, máxima 150 — 2 lpm bajo el techo de 140."
-    },
-    "2026-09-27": {
-      "marca": "por FC, no por ritmo",
-      "tipo": "cumple",
-      "texto": "4.33 km a 7:36/km (7:14 ajustado por pendiente) con 102 m de desnivel positivo, FC media 129 contra un techo de 140. Por ritmo parece una caminata; por FC es exactamente el regenerativo prescrito. En Z1 el ritmo es la consecuencia, no el objetivo."
-    },
-    "2026-09-25": {
-      "marca": "regenerativo real",
-      "tipo": "cumple",
-      "texto": "4.01 km a 5:22/km, FC media 131 y máxima 142 — nunca tocó el techo de 140 de forma sostenida. El día ajustable se usó como día ajustable."
-    },
-    "2026-09-24": {
-      "marca": "el ejemplo del bloque",
-      "tipo": "cumple",
-      "texto": "7.40 km de fase activa a 4:53/km con FC 146, más 4 rectas. El ritmo global (5:10) queda fuera de la banda 4:24-4:59 prescrita, pero la FC está en mitad de Z2: la sesión se juzga por FC y está clavada. Es justo la sesión que el bloque anterior habría corrido 20 s/km más rápido."
-    },
-    "2026-09-23": {
-      "marca": "sin adornos",
-      "tipo": "cumple",
-      "texto": "4.01 km a 5:13/km, FC media 134, máxima 145. Cuatro kilómetros pedidos, cuatro kilómetros corridos."
-    },
-    "2026-09-22": {
-      "marca": "clavada",
-      "tipo": "cumple",
-      "texto": "8.01 km a 4:55/km con FC media 148 y máxima 156, dentro de la banda 4:24-4:59 y en el centro de Z2. Primer rodaje base del bloque nuevo y salió exacto, sin el sobregiro que marcó todo el bloque anterior."
-    },
-    "2026-09-21": {
-      "marca": "día después",
-      "tipo": "cumple",
-      "texto": "6.58 km a 5:19/km con FC 137, al día siguiente de la carrera. Z1 estricto, sin intentar probar nada."
-    },
-    "2026-09-20": {
-      "marca": "el punto de partida",
-      "tipo": "cumple",
-      "texto": "17:47 normalizados a 5.000 m, 3:33.4/km, FC media 174 y máxima 187. Quedó 46 s por encima de la Banda B, pero el modelo de velocidad crítica construido con sus propias repeticiones predecía 18:02: corrió 15 s mejor de lo que sus datos sostenían. La Banda B nunca estuvo respaldada."
-    }
+ "_comment": "Lo único escrito a mano cada semana. analiza.py produce los números; esto los interpreta.",
+ "pronostico": "Desde esta semana este informe deja de medirse contra un tiempo. La vara es el ritmo ajustado por pendiente a FC igualada, y dice esto: el rodaje del martes salió a 5:21/km con FC 147 y 268 W, y el del 14-oct, antes del parón de 21 días, fue 5:16 con FC 148 y 272 W. Cinco segundos por kilómetro. La re-entrada de octubre, a esa misma FC, iba a 5:58-6:10. El motor está donde estaba, y eso es cierto sin necesidad de que haya una carrera cerca. El 5K del 21-mar-2027 sigue en el calendario; el tiempo lo dirán los tests, empezando por el Test A del 10-dic.",
+ "banda_objetivo": [
+  "3:23",
+  "3:28"
+ ],
+ "nota_ritmo": "Esta escala va de 3:00 a 4:10/km y esta semana NO añadió ningún punto: desde el 27-oct no hay un solo esfuerzo por encima de Z2, así que el umbral sigue siendo el del Test A del 1-oct. La banda sombreada ya no es un objetivo — es lo que las anclas de hoy (LT2 183 @ 3:47) predicen para 5K en CDMX, y se va a mover cuando el Test A del 10-dic las mueva. A 183 lpm el ritmo real estará más cerca de 4:00 que de 3:47, y eso no es perder forma: es que la referencia se midió antes del parón.",
+ "ritmos": [
+  {
+   "etiqueta": "6×400 m · 15 sep",
+   "detalle": "72.5 s por vuelta · FC 179, máx 194 — el pico de FC del histórico",
+   "ritmo": "3:01",
+   "referencia": true
   },
-  "hallazgos": [
-    {
-      "marcador": "El número que faltaba",
-      "titulo": "Test A confirma LT2 = 183 lpm a 3:47/km — y valida el ancla vieja",
-      "cuerpo": "El jueves 1 de octubre, contrarreloj de 30 min con banda de pecho: 7805 m totales, primeros 10 min a 3:59/km con FC 170, últimos 20 min a 3:47/km con FC media <b>183</b> (máx 193) — negativo limpio, justo lo que pedía el protocolo. Ese valor y ese ritmo son ahora LT2. El LTHR=186 del bloque anterior quedó a solo 3 lpm del medido: el error de 25 s/km de entonces no estaba en el ancla de FC, estaba en la curva FC↔ritmo, que mapeaba 186 lpm a 3:13/km en vez de los 3:43 que le tocaban entonces. Validación independiente: para un 5K de 17:47 las tablas de Daniels predicen un ritmo de umbral de ~3:48/km; medido, 3:47/km — 1 s/km de diferencia."
-    },
-    {
-      "marcador": "Lo que no se separa",
-      "titulo": "El martes fundió el rodaje con las 6 rectas, pero la FC de la \"recuperación\" delata el esfuerzo",
-      "cuerpo": "Garmin agrupa por tipo de intervalo: el bloque activo del martes aparece como <b>7 repeticiones de 1229 m a 5:09/km</b>, mezclando el rodaje continuo con las 6 rectas sin forma de separarlas. Lo que sí se ve es la \"recuperación\" entre ellas: 6 tramos de 76 m a 10:12/km —un trote— con FC media <b>157 y máxima 172</b>, muy por encima del techo de Z2 (152) de la sesión. Un trote a ese ritmo no genera esa FC por sí solo: es el residuo de un esfuerzo que terminó segundos antes. No se puede comprobar el ritmo de cada recta, pero la FC que no baja a tiempo es la evidencia indirecta de que sí se corrieron."
-    },
-    {
-      "marcador": "Lo que sí funcionó",
-      "titulo": "Segunda semana seguida sin un solo exceso de techo de FC",
-      "cuerpo": "Los seis días con datos de esta semana cerraron por debajo de su techo de FC —otra vez cero infracciones, igual que la semana pasada. Es la primera racha de <b>dos semanas seguidas</b> del histórico. El fondo del sábado, que se había omitido la semana anterior (el tercero en cinco semanas), volvió completo: <b>13.05 km a 5:13/km con FC media 146</b>, dentro de la banda 4:40-5:06 y del techo 152 en todo momento."
-    },
-    {
-      "marcador": "Lo que sigue en el aire",
-      "titulo": "El Test C de hoy no se corrió: la FCmax real sigue sin medirse",
-      "cuerpo": "El domingo tocaba TEST C (cuestas, 3×2 min al 80/90/100%) para fijar la FCmax real. Al cierre de este informe no hay actividad registrada. Importa porque LT2/FCmax ya está en <b>94.3%</b>, fuera del rango normal (85-90%): o el umbral es excepcional o la FCmax real anda 10-15 lpm por encima de los 194 observados (183/0.88 ≈ 208). Sin el test, Z6 sigue prescrita por ritmo y no por FC, y el calendario no tiene otra fecha fija para este test — solo \"cada 12 semanas, o cuando aparezca una FC mayor en entrenamiento\"."
-    }
-  ],
-  "veredicto_titulo": "La semana cerró el número que faltaba y sostuvo la disciplina — dejó pendiente el Test C",
-  "veredicto_cuerpo": "49.4 km contra 56 planificados (88%), con el único hueco siendo el Test C de hoy domingo. El jueves fijó LT2 en 183 lpm a 3:47/km con un negativo limpio, validado por Daniels a 1 s/km de diferencia, y confirmó que el LTHR=186 del bloque anterior nunca estuvo mal: lo que fallaba era la curva FC↔ritmo. Los seis días con datos cerraron sin un solo exceso de techo de FC —segunda semana seguida, la primera racha así del histórico— y el fondo del sábado, omitido la semana pasada, volvió completo y dentro de banda. Lo que falta es lo de siempre: LT1 (153) sigue sin medirse hasta el Test B del 17 de octubre, y ahora se suma la FCmax real, que el Test C de hoy debía fijar y no se corrió.",
-  "a_favor": [
-    "Test A confirmó LT2 = 183 lpm a 3:47/km con negativo limpio (3:59/km los primeros 10 min, 3:47/km los últimos 20)",
-    "Validación externa: Daniels predice 3:48/km de umbral para el 17:47 del 20-sep; medido 3:47/km — 1 s/km de diferencia",
-    "El LTHR=186 del bloque anterior quedó a 3 lpm del valor medido: el ancla nunca estuvo mal, el error estaba en la curva FC-ritmo",
-    "Cero excesos de techo de FC en los seis días con datos — segunda semana seguida, la primera racha de dos semanas del histórico",
-    "El fondo del sábado volvió completo: 13.05 km a 5:13/km con FC media 146, dentro de banda y de techo todo el recorrido"
-  ],
-  "en_contra": [
-    "TEST C (FCmax real) programado para hoy sin actividad al cierre de este informe; el calendario no fija otra fecha",
-    "LT2/FCmax = 94.3%, fuera del rango normal 85-90%: posible indicio de que la FCmax real supera los 194 observados",
-    "LT1 (153 lpm) sigue siendo estimación, no medición — lo resuelve el Test B del 17 de octubre",
-    "49.4 km contra 56 planificados (88%): el único hueco es el Test C de hoy",
-    "El rodaje del martes volvió a fundir el bloque continuo con las 6 rectas en un solo tramo de Garmin; no se puede aislar el ritmo de cada recta"
-  ]
+  {
+   "etiqueta": "2×800 m · 17 sep",
+   "detalle": "2:26.6 por rep · FC 176",
+   "ritmo": "3:03",
+   "referencia": true
+  },
+  {
+   "etiqueta": "Carrera 5K · 20 sep",
+   "detalle": "17:47 en 5.000 m · FC 174, máx 187 — el punto de partida del bloque",
+   "ritmo": "3:33",
+   "referencia": true
+  },
+  {
+   "etiqueta": "Umbral medido · TEST A · 1 oct",
+   "detalle": "Últimos 20 min de la contrarreloj de 30: 5291 m a 3:47/km con FC media 183 (máx 193). Define LT2 y sigue siendo el ancla vigente: no se ha vuelto a medir.",
+   "ritmo": "3:47",
+   "destaca": true
+  },
+  {
+   "etiqueta": "Último umbral corrido · 27 oct",
+   "detalle": "8 reps de 3:08 a 3:57/km con FC media 174, máx 188. Hace 34 días. Fue la última sesión antes del parón de 21 días y la última vez que se tocó algo por encima de Z2.",
+   "ritmo": "3:57",
+   "referencia": true
+  }
+ ],
+ "veredictos": {
+  "2026-11-29": {
+   "marca": "las cuestas no ocurrieron",
+   "tipo": "corto",
+   "texto": "Pedía 8 x 20 s en cuesta fuerte. Salieron 5.60 km continuos a 5:43/km (5:19 ajustado por desnivel, así que la cuesta sí estaba) con FC media 143, máxima 165 y efecto anaeróbico 0. Una sola repetición en los parciales, sin recuperaciones. Con FCmax 194, un máximo de 165 significa que no hubo ni un esfuerzo neuromuscular: fueron 5.6 km de rodaje fácil sobre terreno ondulado. Segundo domingo seguido sin cuestas, y van 34 días sin nada por encima de Z2."
+  },
+  "2026-11-26": {
+   "marca": "la peor del día y de la hora",
+   "tipo": "corto",
+   "texto": "8.73 km a 5:44/km (5:20 ajustado) con FC media 151, máxima 184, a las 12:03 del mediodía. Comparado con el martes: mismo ritmo ajustado (5:21) pero con 4 lpm más, cuatro paradas a caminar con FC media 162 y efecto anaeróbico 2.1 en lo que debía ser un rodaje fácil. El rodaje del martes a las 6:35 salió limpio; este no. Tercer día seguido de carrera, mediodía, y la pesa después: la hora del día es la variable que más se movió."
+  },
+  "2026-11-25": {
+   "marca": "clavada y luego 1.3 km de más",
+   "tipo": "cumple",
+   "texto": "Los 5 km prescritos salieron exactos: 5:42/km con FC media 137 contra un techo de 140. Después siguieron 1.321 km más a 5:35/km con FC 145 y máxima 152, ya fuera del techo. El total quedó en 6.32 km con FC media 139. La sesión estaba bien corrida hasta que se acabó el paso: el techo de Z1 no se rompió por ir fuerte, se rompió por no parar."
+  },
+  "2026-11-24": {
+   "marca": "la sesión de la semana",
+   "tipo": "supera",
+   "texto": "8.31 km (7 prescritos) con el bloque activo a 5:10/km y FC media 152 — el techo exacto de Z2 y el extremo rápido de la banda prescrita, a las 6:35 de la mañana. Ajustado por desnivel, 5:21/km con FC 147 y 268 W. Primer rodaje en Z2 desde el 27-oct y la prueba de que el motor volvió: el 14-oct, antes del parón, fueron 5:16 con FC 148 y 272 W. Cinco segundos por km y 4 W después de tres semanas parado."
+  },
+  "2026-11-19": {
+   "marca": "re-entrada por tiempo",
+   "tipo": "cumple",
+   "texto": "36.2 min por 6.09 km a 5:57/km con FC media 129, máxima 144 — el techo era 140 y la media quedó 11 lpm por debajo. Prescrita por tiempo y corrida por tiempo."
+  },
+  "2026-11-18": {
+   "marca": "el primer día",
+   "tipo": "cumple",
+   "texto": "30.7 min por 5.36 km a 5:43/km (5:34 ajustado) con FC media 137, máxima 149. Primer día después de 21 sin correr y el objetivo eran los 30 minutos: salieron 30.7. Comparado con el primer día de la re-entrada de octubre (24-oct: 5:58 ajustado con FC 137), 24 s/km más rápido a la misma FC."
+  }
+ },
+ "hallazgos": [
+  {
+   "marcador": "La semana cambió de forma",
+   "titulo": "El viernes explica el sábado, y el plan deja de pelearse con eso",
+   "cuerpo": "Faltaba saber por qué el sábado salía 3 de 10 siendo el día con más kilómetros del plan (124 de 528). La respuesta no estaba en los datos: los viernes hay salida. Un día al 30 % no se arregla pidiéndolo otra vez, así que desde el 7-dic la carga se va al centro de la semana. Martes la calidad, jueves el fondo —y el fondo sigue subiendo hasta 22 km el 11-feb—, domingo las cuestas en Chapultepec, y el sábado queda en un rodaje corto cuya ausencia no rompe nada. Tres sesiones clave en vez de cuatro: había cuatro días duros y tres días fiables, y con 50 % de adherencia salían dos cualesquiera. La sesión de VO2 no se borró, se mudó al domingo y se corre en cuesta: ocho minutos a esfuerzo de 5K cuesta arriba a 2 240 m son trabajo de VO2max de verdad, y más específicos para un 5K que los mismos minutos en llano."
+  },
+  {
+   "marcador": "El hallazgo del bloque",
+   "titulo": "El plan tiene su sesión más grande en su peor día: el sábado se corre el 30% de las veces",
+   "cuerpo": "Adherencia medida del 21-sep al 29-nov, excluyendo los dos días marcados como parón: <b>68 sesiones prescritas, 34 corridas</b>. Por día de la semana: martes 67%, lunes 67%, jueves 60%, miércoles 50%, viernes 40%, domingo 40% y <b>sábado 30%</b> — 3 de 10, y solo 1 de los últimos 6. El sábado es además el día que más kilómetros carga del plan: <b>124 de los 528</b>, más que ningún otro, y se corrieron 36. Ese agujero de 88 km es el mayor del bloque, mucho más grande que cualquier sesión de calidad perdida, y el fondo se ha perdido las dos últimas semanas seguidas. El último rodaje de 11 km o más fue el 10-oct: hace 50 días. La lectura no es de disciplina, es de diseño: pedir el sábado por tercera vez no lo convierte en un día disponible. <b>El fondo se muda al jueves</b>, que va al 60% y es el día que sí aparece, y el sábado se queda con un rodaje base cuya ausencia no rompe la semana. En las dos últimas semanas activas, martes, miércoles y jueves salieron 6 de 6."
+  },
+  {
+   "marcador": "Lo que costaban las rectas",
+   "titulo": "Las rectas estaban convirtiendo los días fáciles en días con carga anaeróbica — y el culpable era el descanso",
+   "cuerpo": "Los días fáciles <b>sin</b> rectas puntuaron efecto anaeróbico <b>0.0 en 19 de 20 casos</b> (la única excepción, el 27-sep, fue un rodaje con 102 m de desnivel). Los días <b>con</b> rectas puntuaron <b>1.5, 1.8, 2.1 y 2.5</b>, siempre. Y el mecanismo está en el descanso: entre recta y recta tomaba <b>47-57 s trotando</b>, con la FC del propio descanso en <b>148-166 lpm</b> — por encima de LT1 (153), en sesiones cuyo techo era 152. Cada recta arrancaba ya cargada. Hay dosis-respuesta limpia: cuando la FC del descanso sube (148 → 157 → 165 → 166), el efecto anaeróbico sube con ella (1.8 → 1.5 → 2.5 → 2.1). La única recuperación del histórico en la que la FC sí bajó fue la del Test F del 11-oct: 71 s andando y FC 126. Así que el descanso deja de ser una decisión suya y pasa a ser un <b>paso cronometrado</b>: <b>90 s caminando</b> con techo de Z1 entre las rectas de 100 m, <b>60 s</b> entre las de 80 m del calentamiento (ahí la FC no debe bajar: la recta es submáxima y existe para llegar caliente) y <b>2 min caminando</b> entre las cuestas de 20 s. Hay un efecto secundario que importa igual: con cada repetición en su propio paso, Garmin devuelve parciales separados. Pulsar vuelta a mano fue lo que fundió las 6 rectas del 24-nov dentro del bloque continuo y dejó la sesión sin repeticiones que comprobar."
+  },
+  {
+   "marcador": "La sesión que nunca se corrió",
+   "titulo": "Cuatro sesiones de umbral prescritas en Z4 y cuatro corridas en Z3, con las reps partidas a la mitad",
+   "cuerpo": "Todas las sesiones de umbral del bloque se prescribieron en <b>Z4 (175-182)</b> y todas salieron con FC media <b>172-174</b>, nunca dentro de la zona. El 6-oct pedía 5 x 5 min y salieron <b>9 reps de 2:53</b> a 3:39/km; el 13-oct pedía 6 x 6 y salieron <b>10 de 2:30</b> a 3:51; el 15-oct pedía 2 x 12 y salieron <b>6 de 3:34</b> a 4:05; el 27-oct pedía 4 x 6 y salieron <b>8 de 3:08</b> a 3:57. El tiempo total de trabajo salió bien (21-26 min), la estructura no. Y la física lo explica: una repetición de 2:30-3:10 no alcanza FC estable —los primeros 90 s son la subida—, así que la media se queda <i>por debajo</i> de la zona mientras la FC máxima se va a <b>186-188, por encima de LT2</b>, con recuperaciones de 52-66 s en las que la FC solo bajaba a 146-158. El efecto anaeróbico de 2.8-3.1 lo confirma: lo que se corrió fue trabajo interválico, no umbral. Prescribir Z4 una quinta vez sería repetir el error cuatro veces medido. El martes 1-dic la sesión se prescribe en <b>Z3 (153-174)</b>, que es exactamente donde cae solo, con 8 reps de 3 min y la recuperación subida a 90 s. Y la progresión de aquí en adelante alarga la repetición al mismo techo —3 min, 6 min, 10 min— en vez de subir la FC."
+  },
+  {
+   "marcador": "La buena noticia",
+   "titulo": "A FC emparejada, el motor está donde estaba antes del parón — y 30 s/km mejor que en la re-entrada de octubre",
+   "cuerpo": "Comparando ritmo ajustado por desnivel a la misma FC, que es la única comparación que vale: <b>en Z2</b>, el 24-nov fueron 5:21/km con FC 147 y 268 W contra 5:16 con FC 148 y 272 W el 14-oct — <b>5 s/km y 4 W</b> después de 21 días parado. <b>En Z1</b>, el 25-nov fueron 5:38 con FC 139 contra 5:34 con FC 138 el 12-oct: 4 s/km. Y el contraste que importa: en la re-entrada del 24-26 de octubre, a FC 135-137, los ritmos ajustados eran <b>5:58, 6:05 y 6:10</b>. Esta re-entrada va 30-35 s/km mejor que aquella a la misma frecuencia cardiaca. El 100% de los kilómetros de la semana fueron en Z1-Z2 (51% / 49%), que es exactamente lo que pedía una re-entrada, y los cuatro días corridos salieron más largos que lo prescrito. El problema de esta semana no fue ninguna sesión: fueron los tres días que no existieron."
+  },
+  {
+   "marcador": "Lo que no se toca",
+   "titulo": "La regresión FC↔ritmo NO se re-ajusta con estos datos, y por eso las zonas siguen siendo las del 1-oct",
+   "cuerpo": "La tentación con dos semanas de datos nuevos es correr <code>zonas.py --refit</code>. No se hace, y está escrito en <code>zonas.json</code>: los datos de una re-entrada son FC inflada para el ritmo —volumen plasmático bajo— y meterlos acuesta la pendiente justo donde se prescribe el umbral. Es el mismo mecanismo de error que costó el bloque anterior. Las anclas siguen intactas (LT2 183, LT1 153 estimado, FCmax 194 observada) y la recta se re-ajusta el 10-dic con el Test A. Lo que sí cambió en la nota de ese test es la condición de entrada: decía «hoy se cumplen 23 días de correr seguido» y eso ya no es cierto —del 17 al 29 de noviembre hubo 7 carreras en 13 días—, así que ahora el test exige 5 de 7 días esta semana y 4 de 7 la pasada, y si no se cumplen se mueve al 17-dic. Un retest corrido sobre días que faltaron mide los días, no al atleta."
+  }
+ ],
+ "veredicto_titulo": "El motor volvió; lo que falta son días, y el calendario dice qué día exactamente",
+ "veredicto_cuerpo": "28.96 km en 4 de 7 sesiones (46.43 km y 7 sesiones en la ventana de 14 días), la mejor semana desde el 12-18 de octubre y un 66% por encima de la anterior. Lo bueno es grande y es fisiológico: a FC emparejada el motor está a 5 s/km de donde estaba antes del parón de 21 días, y 30-35 s/km por delante de la re-entrada de octubre. Lo malo no es ninguna sesión —los cuatro días corridos salieron más largos que lo prescrito y el 100% en Z1-Z2— sino los tres que no existieron, entre ellos el fondo del sábado por segunda semana seguida. Y ahí el dato de diez semanas es contundente: el sábado se corre el 30% de las veces y carga 124 de los 528 km del plan. Esta semana el fondo se muda al jueves (60%), el sábado pasa a un rodaje base que puede faltar sin romper nada, y la sesión de calidad del martes baja a Z3 porque Z4 se prescribió cuatro veces y se corrió cero. Y el descanso de las rectas deja de ser tuyo: iba en 47-57 s de trote con la FC en 148-166, que es lo que metía efecto anaeróbico 1.5-2.5 en días que debían puntuar 0; ahora son 90 s caminando y los cierra el reloj. El 10-dic hay retest, y por primera vez tiene condición de entrada.",
+ "a_favor": [
+  "A FC emparejada el motor está donde estaba antes del parón: 5:21/km ajustado con FC 147 y 268 W el 24-nov contra 5:16 con FC 148 y 272 W el 14-oct",
+  "Esta re-entrada va 30-35 s/km mejor que la de octubre a la misma FC (5:21-5:38 contra 5:58-6:10)",
+  "28.96 km en 4 sesiones: la mejor semana desde el 12-18 de octubre, un 66% por encima de la anterior",
+  "Los cuatro días corridos salieron más largos que lo prescrito (+1.3, +0.9, +0.7 y +0.6 km): no hay problema de volumen por sesión",
+  "100% de los kilómetros en Z1-Z2 (51% / 49%) y cero Z3+: exactamente la distribución que pedía una re-entrada",
+  "Martes, miércoles y jueves salieron 6 de 6 en las dos últimas semanas activas: hay tres días fiables sobre los que construir",
+  "Las rectas y las cuestas ya no dependen de una decisión a mitad de sesión: 41 de las 47 recuperaciones del plan bajan al reloj como paso cronometrado"
+ ],
+ "en_contra": [
+  "El fondo del sábado se perdió por segunda semana seguida; el último rodaje de 11+ km fue el 10-oct, hace 50 días",
+  "Sábado al 30% de adherencia en diez semanas (3 de 10, 1 de los últimos 6) cargando 124 de los 528 km del plan: 88 km de agujero",
+  "Las cuestas del domingo no se corrieron por segunda semana: FC máxima 165 y efecto anaeróbico 0 en lo que pedía 8 x 20 s",
+  "34 días sin un solo esfuerzo por encima de Z2 — lo neuromuscular es lo primero que se apaga",
+  "El descanso de las rectas (47-57 s de trote con FC 148-166) metía efecto anaeróbico 1.5-2.5 en días que debían puntuar 0: corregido para esta semana, pero son 5 sesiones del histórico en las que el día fácil no fue fácil",
+  "El jueves a las 12:03 salió 25 s/km más lento que el martes a la misma FC, con cuatro paradas a caminar a FC 162",
+  "El miércoles rompió el techo de Z1 en 1.3 km de propina después de cerrar los 5 km prescritos clavados",
+  "El retest del 10-dic llegará con ~11-13 carreras en el cuerpo, no con las tres semanas seguidas que su nota original suponía"
+ ]
 }

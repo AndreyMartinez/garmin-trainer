@@ -167,9 +167,16 @@ function conHijos(grupo, hijos) {
 // son una lista de control que hay que cerrar, no un cronometro.
 
 const GATE = (txt) => paso('warmup', 'lap', null, null, txt);
-const rectas = (n, dist, nota) => repetir(n, [
+// Las rectas del CALENTAMIENTO llevan 60 s, no los 90 s de las rectas del final de un
+// rodaje, y la diferencia es de proposito: aqui la recta es submaxima y existe para llegar
+// caliente, asi que la FC NO debe bajar — 60 s es lo que tarda en volver andando los 80 m y
+// nada mas. La del final de un rodaje si es estimulo neuromuscular en un dia que tiene que
+// seguir siendo aerobico, y ahi el descanso tiene que bajar la FC: 90 s con techo de Z1.
+// Por eso estas no llevan objetivo de FC y aquellas si. Lo que NO cambia es que ninguna se
+// deja a golpe de boton.
+const rectas = (n, dist, nota, seg = 60) => repetir(n, [
     paso('interval', 'distance', dist, null, nota),
-    paso('recovery', 'lap', null, null, 'Vuelta caminando — recuperacion completa')
+    paso('recovery', 'time', seg, null, `Volver CAMINANDO los ${dist} m · ${seg} s, los cierra el reloj`)
 ]);
 
 const CAL = {
@@ -207,10 +214,17 @@ const CAL = {
             `Trote 15 min en Z1 (<= ${techoZona('Z1')}) — llega a la cuesta caliente`),
         GATE('Drills 4 min'),
         rectas(3, 80, 'Recta progresiva de 80 m en llano'),
+        // Los dos unicos pasos del plan que siguen a golpe de boton, y a proposito: su
+        // frontera es un SITIO (la cuesta, el pie de la cuesta), no una duracion, y un
+        // cronometro corto dejaria la siguiente aproximacion arrancando a media ladera.
+        // Lo que si se quita es el juicio: se pulsa al llegar, no cuando uno se sienta listo.
         repetir(2, [
             paso('interval', 'lap', null, null,
-                'Subida de aproximacion: la 1a al 70%, la 2a al 85%. Nunca a maximo en frio.'),
-            paso('recovery', 'lap', null, null, 'Bajada trotando')
+                'Subida de aproximacion: la 1a al 70%, la 2a al 85%. Nunca a maximo en frio. '
+                + 'Pulsa VUELTA ARRIBA, al coronar.'),
+            paso('recovery', 'lap', null, null,
+                'Bajada trotando. Pulsa VUELTA ABAJO, al llegar al pie — no cuando te sientas '
+                + 'listo: esto es calentamiento y no hay nada que recuperar todavia.')
         ]),
     ],
     // Tests: el protocolo es el test. Doce minutos en Z1 y seis subiendo a Z2 NO son
@@ -299,11 +313,19 @@ function construirPasos(d) {
     const kmCal = kmCalentamiento(d);
     let m;
 
+    // El descanso entre reps de umbral/VO2 va SIN objetivo de FC, a proposito. La
+    // duracion ES la prescripcion. Pedir FC <= techo de Z1 dos minutos despues de seis
+    // en Z3 es inalcanzable (la FC baja de ~172 a ~150, no a 140), asi que el reloj
+    // avisaria en cada repeticion por algo que no se puede cumplir, y una alarma
+    // imposible ensena a ignorar las alarmas: justo las que sostienen las rectas y las
+    // cuestas. Regla: el techo de Z1 solo va donde el descanso es CAMINANDO, porque ahi
+    // distingue caminar de trotar y se alcanza (71 s andando -> FC 126, Test F 11-oct).
+    // Donde el descanso es TROTE, basta la duracion.
     // 1) Reps por TIEMPO:  "5 x 6 min a 3:43-3:58"
     if ((m = /^(\d+)\s*x\s*(\d+)\s*min\s*a\s*(\d+:\d\d)(?:\s*[-–]\s*(\d+:\d\d))?/.exec(r))) {
         const grupo = repetir(+m[1], null);
         const hijos = [paso('interval', 'time', +m[2] * 60, { fc }, `${m[2]} min · ${m[3]}${m[4] ? '-' + m[4] : ''}`)];
-        if (rec) hijos.push(paso('recovery', 'time', rec, { fc: [90, techoZona('Z1')] }, d.descanso));
+        if (rec) hijos.push(paso('recovery', 'time', rec, null, d.descanso));
         return [...cal, conHijos(grupo, hijos), ...enfriar(d)];
     }
     // 2) Reps por DISTANCIA:  "4 x 2000 m a 3:30-3:41"  ·  "6 x 1000 m a 3:23"
@@ -314,14 +336,21 @@ function construirPasos(d) {
         const obj = porRitmo ? { ritmo } : { fc };
         const grupo = repetir(+m[1], null);
         const hijos = [paso('interval', 'distance', +m[2], obj, `${m[2]} m · ${m[3]}${m[4] ? '-' + m[4] : ''}`)];
-        if (rec) hijos.push(paso('recovery', 'time', rec, { fc: [90, techoZona('Z1')] }, d.descanso));
+        if (rec) hijos.push(paso('recovery', 'time', rec, null, d.descanso));
         return [...cal, conHijos(grupo, hijos), ...enfriar(d)];
     }
     // 3) Cuestas y rectas:  "10 x 20 s cuesta fuerte"  ·  "6 x 60 s cuesta"
+    //    El descanso va CRONOMETRADO si el plan trae un numero, y solo cae al boton si no
+    //    lo trae. Un paso a golpe de boton deja la decision de cuando arrancar la siguiente
+    //    repeticion al atleta cansado, que es exactamente lo que el dato dice que sale mal:
+    //    47-57 s de trote con la FC en 148-166 convirtieron sesiones Z1/Z2 en dias con
+    //    efecto anaerobico 1.5-2.5. El techo de Z1 en el objetivo es lo que distingue
+    //    "caminar" de "trotar": con la FC fuera de banda el reloj avisa.
     if ((m = /^(\d+)\s*x\s*(\d+)\s*s\b/.exec(r))) {
         const grupo = repetir(+m[1], null);
         const hijos = [paso('interval', 'time', +m[2], null, r),
-                       paso('recovery', 'lap', null, null, d.descanso || 'Recuperacion completa')];
+                       rec ? paso('recovery', 'time', rec, { fc: [90, techoZona('Z1')] }, d.descanso)
+                           : paso('recovery', 'lap', null, null, d.descanso || 'Recuperacion completa')];
         return [...cal, conHijos(grupo, hijos), ...enfriar(d)];
     }
     // 3b) Reps por TIEMPO sin ritmo (cuestas y maximos): "3 x 2 min en cuesta: 80% · 90% · todo"
@@ -363,7 +392,7 @@ function construirPasos(d) {
                 `${dist} m · ${ultimo && fin ? fin[1] : m[2]}`));
             if (i < tramos.length - 1) {
                 const rr = recs[i] ?? recs[recs.length - 1];
-                pasos.push(rr ? paso('recovery', 'time', rr, { fc: [90, techoZona('Z1')] },
+                pasos.push(rr ? paso('recovery', 'time', rr, null,
                                      `Trote ${Math.round(rr / 60)}' entre tramos`)
                               : paso('recovery', 'lap', null, null, 'Trote de recuperacion'));
             }
@@ -403,9 +432,14 @@ function construirPasos(d) {
             const n = /(\d+)\s*rectas/.exec(d.sesion);
             if (n) {
                 const grupo = repetir(+n[1], null);
+                // Mismo criterio que la rama 3: el descanso entre rectas lo cierra el reloj.
+                // Ademas, al ir cada recta en su propio paso, quedan 'n' vueltas separadas en
+                // Garmin: pulsar vuelta a mano fundio las 6 rectas del 24-nov dentro del
+                // bloque continuo y dejo la sesion sin parciales que comprobar.
                 pasos.push(conHijos(grupo, [
                     paso('interval', 'distance', 100, null, 'Recta de 100 m en progresion'),
-                    paso('recovery', 'lap', null, null, 'Vuelta caminando')
+                    rec ? paso('recovery', 'time', rec, { fc: [90, techoZona('Z1')] }, d.descanso)
+                        : paso('recovery', 'lap', null, null, 'Vuelta caminando')
                 ]));
             }
             return [...pasos, ...enfriar(d)];

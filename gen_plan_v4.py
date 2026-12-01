@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-Generador del PROYECTO SUB-16 (21 sep 2026 -> 21 mar 2027).
+Generador del bloque de 5K (21 sep 2026 -> 21 mar 2027).
 
 El calendario acumula los bloques en vez de sustituirlos: lo ya corrido no se
 reescribe nunca, porque analiza.py cruza plan contra ejecutado por fecha. De ahi que
@@ -24,8 +24,23 @@ CFG = json.load(open(os.path.join(BASE, 'zonas.json'), encoding='utf-8'))
 A, REG = CFG['anclas'], CFG['regresion_fc_ritmo']
 ZDEF = {z['z']: z for z in CFG['zonas']}
 
-RITMO_OBJ = 203       # s/km del objetivo de carrera en CDMX (3:23) = sub-16 a nivel del mar
-META = ("bajar de 17:00 en 5K a 2,240 m · carrera objetivo el 21-mar-2027 · el sub-16 en CDMX es el proyecto largo")
+# CAMBIO DE ENCUADRE DEL 30-NOV-2026, pedido por el atleta: "ya no quiero pensar tanto en
+# un objetivo de tiempo, sino en como va avanzando todo".
+#
+# RITMO_OBJ deja de ser un OBJETIVO y pasa a ser lo que siempre fue de verdad: el ritmo
+# que las anclas de hoy predicen para 5K en CDMX. Se queda porque hace falta un numero
+# para prescribir las sesiones especificas y de VO2 — ro(delta) cuelga de aqui — pero no
+# es una promesa ni una vara de medir. Se mueve cuando se mueven las anclas, y las anclas
+# las mueven los tests, no el plan.
+#
+# La medida de progreso de este proyecto es otra, y es la unica que no se puede discutir:
+# EL RITMO AJUSTADO POR PENDIENTE A FC IGUALADA. Si a FC 147 el rodaje sale a 5:21/km hoy
+# y a 5:10 en seis semanas, el motor mejoro, y eso es cierto aunque no haya una carrera
+# cerca y aunque el ritmo bruto diga otra cosa por el terreno. El tiempo de 5K es una
+# consecuencia que se mide el dia que se mide.
+RITMO_OBJ = 203       # s/km que las anclas de hoy predicen para 5K en CDMX (3:23)
+META = ("sacarle el maximo a cada sesion y medir el avance en el ritmo a FC igualada · "
+        "carrera el 21-mar-2027 · el tiempo lo dicen los tests, no el plan")
 
 
 # ---------------------------------------------------------------- zonas -> texto
@@ -160,6 +175,33 @@ PM = {
          "Plancha lateral 3 x 30 s por lado",
          "→ PLAN B sin gimnasio: todo esto sale en un parque, sin material.",
          "→ bici o caminar 5 min + estiramiento 5 min + proteína en 30 min"]),
+  # FUERZA C — anadida el 30-nov-2026 a peticion suya: "si hay dias que quiero subir como
+ # fuerza, un poquito para marcarme, para ponerme un poquito mas grande y tambien tener
+ # potencia". Es la UNICA sesion del bloque que busca tamano, y por eso es solo tren
+ # superior y tronco.
+ #
+ # El razonamiento: masa en las piernas se carga 5 km el dia de la carrera y no compra
+ # economia; masa en espalda, pecho y hombro casi no cuesta y sostiene la postura cuando
+ # llega el cansancio. Ademas "marcarse" es sobre todo composicion corporal, no hipertrofia:
+ # a su volumen de carrera la definicion sale del lado de la grasa, no del musculo. Asi que
+ # lo que quiere marcar se entrena aqui y no toca nada de lo que decide el 5K.
+ #
+ # Va en LUNES por la tarde, y eso contradice en apariencia la regla de "nunca lunes,
+ # miercoles ni viernes" escrita arriba. No la contradice: esa regla existe porque la fuerza
+ # de PIERNA cerca de un dia de calidad se la come. Esta sesion no toca las piernas, asi que
+ # el martes amanece intacto. En casa, ademas, no depende del gimnasio.
+ 'FC': ("FUERZA C — Tren superior e hipertrofia (40 min) · en casa",
+        ["Bandas y mini gym. Guia cronometrada y con voz: https://claude.ai/artifact/UmLDz8h6ZEegjWpuaj3XKW",
+         "Es la unica sesion que busca TAMANO, y por eso es solo tren superior: nada aqui "
+         "compromete el martes ni el jueves.",
+         "Remo con banda 4 x 10-12",
+         "Press de pecho 3 x 10-12 · Press militar de pie 3 x 8-10",
+         "Flexiones con pies elevados 3 series dejando 2 en el tanque",
+         "Face pull con banda 3 x 15 — el que te endereza, no lo saltes",
+         "Curl de biceps 3 x 12 · Triceps sobre la cabeza 3 x 12",
+         "Hollow hold 3 x 30 s",
+         "→ 8-12 repeticiones y parar a 1-2 de fallar. Si llegas a 12 limpias, sube la carga.",
+         "→ proteina en los 45 min siguientes"]),
  'MOV': (f"Movilidad 15 min · opcional en {GYM}",
          ["Solo movilidad y estiramiento. Cero carga.",
           f"Es el tercer día de {GYM} si lo quieres usar, pero sin tocar peso: "
@@ -309,14 +351,187 @@ def colocar_fuerza(spec):
     margen existe para recolocar, no para meter una tercera.
     """
     for d in spec:
-        if d['pm'] in ('FA', 'FB'):
+        if d['pm'] in ('FA', 'FB', 'FC'):
             d['pm'] = None
-    jue, dom = spec[3], spec[6]
-    if not jue['pm'] and jue['t'] not in ('tt', 'test', 'maxi', 'off', 'carrera'):
+    lun, jue, dom = spec[0], spec[3], spec[6]
+    # FUERZA C va el lunes: es tren superior, no toca piernas y se hace en casa, asi que ni
+    # depende del gimnasio ni le quita nada al martes. Es tambien la cuarta jornada doble de
+    # la semana — ver la regla de las dobles en REGLAS.
+    if not lun['pm'] and lun['t'] in ('rec', 'base'):
+        lun['pm'] = 'FC'
+    # El fondo se mudo al jueves (ver carga_al_centro) y el gimnasio solo esta reservado
+    # jueves y domingo, asi que la maxima no se puede llevar a otro dia: o convive con el
+    # fondo o no hay. Convive mientras el fondo sea corto; a partir de 13 km, un fondo por
+    # la manana mas 45 min de maxima por la tarde es un dia que no va a salir completo, y
+    # la semana se queda con una sola pesa — que es lo que ya decia el docstring.
+    tope_fa = 13
+    if not jue['pm'] and jue['t'] not in ('tt', 'test', 'maxi', 'off', 'carrera') \
+            and not (jue['t'] == 'fondo' and km_txt(jue['v']) >= tope_fa):
         jue['pm'] = 'FA'
     if not dom['pm'] and dom['t'] in ('cuesta', 'rec', 'base'):
         dom['pm'] = 'FB'
     return spec
+
+
+# ---------------------------------------------------------------- carga al centro de semana
+# AJUSTE DEL 30-NOV-2026 (segundo). El dato de adherencia ya habia movido el fondo de la
+# semana 10 al jueves; lo que faltaba era saber POR QUE no salian los sabados, y lo dijo
+# el atleta: "ultimamente he estado un poco vago los dias viernes, he salido de fiesta".
+#
+# Eso cambia el diagnostico. El sabado no esta bloqueado por nada fijo: es la consecuencia
+# del viernes. Un sabado al 30 % no se arregla pidiendole el sabado otra vez, se arregla
+# no poniendo nada importante detras de su viernes. Pidio exactamente eso: "dar provecho
+# entre semana y que los fines de semana sean un poco mas suaves".
+#
+# La semana queda con TRES sesiones clave en los tres dias que si ocurren:
+#
+#   Lun  rodaje facil                         (67 % de adherencia)
+#   Mar  CALIDAD — umbral                     (67 %, el dia mas fiable lleva el umbral)
+#   Mie  rodaje base + rectas                 (50 %)
+#   Jue  FONDO, con final progresivo          (60 %, la sesion mas grande al centro)
+#   Vie  ajustable, y de hecho el dia libre   (40 %)
+#   Sab  rodaje corto, el prescindible        (30 %, disenado para poder faltar)
+#   Dom  CUESTAS                              (40 %, y ofrecio Chapultepec)
+#
+# Por que se FUSIONA la segunda sesion de calidad en el fondo en vez de reubicarla: de la
+# semana 13 en adelante el jueves ya llevaba umbral, asi que un intercambio simple
+# jueves<->sabado habria mandado la calidad al dia del 30 % — el mismo error al reves. Con
+# dos sesiones de umbral + fondo + cuestas la semana pide cuatro dias duros y el historico
+# dice que salen dos, y ademas salen dos CUALQUIERA: prescribir tres y que salgan tres da
+# mas estimulo que prescribir cuatro y sortear. El final progresivo del fondo es trabajo
+# de umbral de verdad, sobre piernas ya cansadas, que es un estimulo mas especifico para
+# un 5K que una segunda tanda de repeticiones.
+CARGA_CENTRO = '2026-12-07'
+
+NOTA_SAB = ("EL DIA PRESCINDIBLE, y esta aqui a proposito. Del 21-sep al 29-nov los sabados "
+            "salieron 3 de 10 — el peor dia del plan — y el sabado cargaba 124 de los 528 km: "
+            "88 km de agujero, mas que todas las sesiones de calidad perdidas juntas. Ya no. "
+            "Si este dia no sale, la semana sigue completa y no se recupera nada. Pero si sale, "
+            "son kilometros gratis en Z2.")
+
+NOTA_FONDO_JUE = ("LA SESION DE LA SEMANA, y va en jueves porque es el dia que si ocurre. Plano y "
+                  "por FC de principio a fin: el estimulo intenso de esta semana se corre el domingo "
+                  "en cuesta, asi que aqui no hay final rapido. Su trabajo es el tiempo en pie.")
+
+NOTA_FONDO_FUSION = ("LA SESION DE LA SEMANA, y va en jueves porque es el dia que si ocurre. Los ultimos "
+                     "{z3} km entran en Z3 por FC: eso es el trabajo de umbral que antes era una segunda "
+                     "sesion suelta, y hecho sobre piernas cansadas vale mas para un 5K que repetirlo "
+                     "fresco. El ritmo es la consecuencia, no el objetivo.")
+
+NOTA_DOM_VO2 = ("ESTA ES LA SESION DE VO2 DE LA SEMANA, y se corre en cuesta porque el jueves lo ocupa "
+                "el fondo. No es un recorte: 8 minutos a esfuerzo de 5K cuesta arriba a 2,240 m son "
+                "trabajo de VO2max de verdad, y mas especificos para un 5K que los mismos minutos en "
+                "llano, porque la cuesta carga el gemelo y el gluteo al ritmo al que vas a competir. "
+                "Esfuerzo de 5K, NO de 3K: si la octava no puede ser igual que la primera, saliste "
+                "fuerte. Hoy no hay pesa: la cuesta ya es el trabajo pliometrico.")
+
+NOTA_SAB_INTENSA = ("El jueves lleva el estimulo mas duro de la semana y eso no se mueve, asi que "
+                    "el que cede es el fondo: en esta fase el rodaje largo es mantenimiento de base, "
+                    "no lo que mueve el 5K. Kilometros faciles, y es el dia prescindible de la semana.")
+
+NOTA_SAB_TEST = ("Semana de test, asi que esto NO es un fondo. El jueves fue maximo y un rodaje largo "
+                 "48 h despues de una contrarreloj era mala sesion antes de mover nada: estaba en sabado "
+                 "por costumbre, no por diseno. Hoy son kilometros faciles, y si no salen no se recuperan.")
+
+
+def _renombra_dias(spec, saltar=()):
+    """Intercambia 'jueves' y 'sabado' en las notas de la semana.
+
+    Toda referencia a "la sesion del jueves" sigue siendo verdadera si se renombra el dia,
+    porque el contenido es lo que se movio: 42 notas de las semanas 11 a 25 nombran un dia
+    concreto, y reordenar sin tocarlas las convertiria en mentira. Solo se llama cuando de
+    verdad hubo intercambio entre jueves y sabado.
+    """
+    T = {'jueves': 'sábado', 'sábado': 'jueves', 'Jueves': 'Sábado', 'Sábado': 'Jueves',
+         'JUEVES': 'SÁBADO', 'SÁBADO': 'JUEVES'}
+    for i, d in enumerate(spec):
+        if i in saltar or not d.get('n'):
+            continue
+        d['n'] = re.sub('|'.join(T), lambda m: T[m.group(0)], d['n'])
+    return spec
+
+
+def _encoge_sabado(spec, factor, nota):
+    """El sabado baja a rodaje y parte de sus km se van al miercoles, que ocurre el 50% de
+    las veces contra el 30% del sabado. Techo de 12 km en el miercoles: por encima deja de
+    ser dia facil y se convierte en un segundo fondo."""
+    km_f = km_txt(spec[5]['v'])
+    corto = max(7, round(km_f * factor))
+    spec[5] = base(corto, 4, None, nota)
+    sobra, mie = km_f - corto, spec[2]
+    if sobra > 0 and mie['t'] == 'base':
+        spec[2] = dict(mie, v=set_km(mie['v'], min(12, km_txt(mie['v']) + min(sobra, 2))))
+    return spec
+
+
+def carga_al_centro(spec):
+    """Mueve la sesion grande al jueves y deja el fin de semana blando.
+
+    Ver el bloque de arriba para el dato. Las cuatro ramas, en orden:
+
+    1. Un TEST en sabado se va al jueves si el jueves esta libre. Un test que no se corre no
+       cuesta una sesion, cuesta el bloque de datos que cuelga de el.
+    2. Semana de test: el test es la sesion de la semana y no hay segunda. El fondo del
+       sabado baja a rodaje — un largo 48 h despues de una contrarreloj era mala sesion
+       antes de mover nada, estaba ahi por costumbre.
+    3. El jueves lleva Z5/Z6 (VO2, reps a Z5): el fondo se va al jueves y el estimulo
+       intenso se corre EN CUESTA el domingo. No se borra y no se degrada a un final
+       progresivo: unas repeticiones en cuesta a esfuerzo de 5K son trabajo de VO2 de
+       verdad, y a 2,240 m sobre una cuesta son mas especificas para un 5K que unos 1000
+       en llano. Ademas el domingo es el dia que el atleta ofrecio (Chapultepec), asi que
+       el estimulo se muda al unico hueco del fin de semana que si ocurre. Lo que NO se
+       toca asi es la simulacion de 5K ni el trabajo especifico: esos son el ensayo de la
+       carrera y dependen del ritmo exacto en llano.
+    4. El jueves lleva umbral (Z3/Z4): se FUSIONA en el fondo como final progresivo. Ahi si
+       es el mismo estimulo, y hecho sobre piernas cansadas vale mas para un 5K.
+    """
+    jue, sab = spec[3], spec[5]
+
+    # 1) un test no puede ser el dia prescindible
+    if sab['t'] in ('test', 'tt', 'maxi') and jue['t'] in ('base', 'rec'):
+        spec[3], spec[5] = sab, jue
+        spec = _renombra_dias(spec)
+        spec[5]['n'] = NOTA_SAB
+        return spec
+
+    if sab['t'] != 'fondo':
+        return spec
+
+    # 2) semana de test: no hay segunda sesion grande
+    if jue['t'] in ('test', 'tt', 'maxi', 'carrera'):
+        return _encoge_sabado(spec, 0.55, NOTA_SAB_TEST)
+
+    if jue['t'] != 'cal':
+        # jueves facil: intercambio directo
+        spec[3], spec[5] = sab, jue
+        spec = _renombra_dias(spec)
+        spec[5]['n'] = ((spec[5]['n'] + ' ') if spec[5]['n'] else '') + NOTA_SAB
+        return spec
+
+    km_f = km_txt(sab['v'])
+    zj = re.match(r'Z(\d)', jue.get('z') or '')
+    intensa = bool(zj) and int(zj.group(1)) >= 5
+    especifica = any(k in (jue['s'] or '').upper()
+                     for k in ('SIMULACI', 'ESPECÍFICO', 'ESPECIFICO', 'AFILADO', 'ACTIVACI'))
+
+    # 3b) lo especifico se queda en llano y en jueves; cede el fondo
+    if intensa and especifica:
+        return _encoge_sabado(spec, 0.65, NOTA_SAB_INTENSA)
+
+    # 3) VO2 / Z5 -> el domingo, en cuesta; el fondo al jueves entero, en Z2 puro
+    if intensa:
+        spec[3] = fondo(km_f, 0, NOTA_FONDO_JUE)
+        spec[5] = base(min(9, max(6, round(km_txt(jue['v']) * 0.55))), 4, None, NOTA_SAB)
+        spec[6] = D('cuesta', 'CUESTAS de VO2 — Chapultepec', '8 km total',
+                    '8 x 60 s cuesta a esfuerzo de 5K', Z('N'), 'MOV',
+                    NOTA_DOM_VO2, DESC_CUESTA_60)
+        return _renombra_dias(spec, saltar=(3, 5, 6))
+
+    # 4) umbral -> final progresivo del fondo
+    z3 = 3 if km_f < 16 else 4
+    spec[3] = fondo(km_f, z3, NOTA_FONDO_FUSION.format(z3=z3))
+    spec[5] = base(min(8, max(5, round(km_txt(jue['v']) * 0.6))), 4, None, NOTA_SAB)
+    return _renombra_dias(spec, saltar=(3, 5))
 
 
 # ---------------------------------------------------------------- semana de 7 dias
@@ -327,6 +542,36 @@ NOTA_VIE = ("DÍA AJUSTABLE. Regenerativo de verdad: FC por debajo de {techo}, y
             "demasiado suave, vas bien. Se puede cambiar por 40 min de bici o elíptica sin impacto. "
             "Y es el único día del plan que se puede convertir en descanso total sin recuperarlo: "
             "si el jueves salió mal, si dormiste mal o si algo molesta, hoy no corres y no pasa nada.")
+
+
+# ---------------------------------------------------------------- descanso neuromuscular
+# Decidido con el dato del 30-nov-2026, no por convención, y decidido AQUÍ para que no lo
+# decida él a mitad de sesión.
+#
+# Las rectas se venían corriendo con 47-57 s de TROTE entre repeticiones y la FC se quedaba
+# en 148-166 —por encima de LT1 (153), en un día con techo 152—, así que cada recta
+# arrancaba ya cargada. El precio está medido: los cinco días con rectas del histórico
+# puntuaron efecto anaeróbico 1.5, 1.8, 2.1 y 2.5 en sesiones que eran Z1/Z2, mientras
+# 19 de los 20 días fáciles SIN rectas puntuaron 0.0. Y hay dosis-respuesta: a más FC en el
+# descanso (148 → 157 → 165 → 166), más efecto anaeróbico (1.8 → 1.5 → 2.5 → 2.1). La recta
+# es gesto y no debe costar nada, así que el descanso sube a 90 s CAMINANDO con techo de Z1
+# — la única recuperación del histórico en la que la FC sí bajó fue la del Test F del 11-oct:
+# 71 s andando y FC 126.
+#
+# Para las cuestas de 20 s, 2 min: bajar andando ocupa 70-90 s y deja 30-50 s de pie. El
+# criterio no es el reloj, es la REGLA del bloque —si la última repetición no puede ser la
+# más rápida, la sesión estuvo mal dosificada— y con 20 s de esfuerzo eso pide recuperación
+# completa de fosfocreatina.
+#
+# Van como PASO CRONOMETRADO y no a golpe de botón por dos razones: lo que decide el reloj
+# no se negocia cansado, y cada repetición queda en su propia vuelta — pulsar vuelta a mano
+# es justo lo que fundió las 6 rectas del 24-nov dentro del bloque continuo y dejó la sesión
+# sin parciales que comprobar.
+DESC_RECTAS = f'90 s CAMINANDO entre rectas · FC por debajo de {techo("Z1")} antes de la siguiente'
+DESC_CUESTA_20 = (f'2 min CAMINANDO · bajar la cuesta andando y esperar abajo a que el reloj '
+                  f'cierre el paso · FC por debajo de {techo("Z1")}')
+DESC_CUESTA_60 = (f'3 min CAMINANDO · bajar andando y esperar abajo a que el reloj cierre el '
+                  f'paso · FC por debajo de {techo("Z1")}')
 
 
 def km_txt(v):
@@ -390,9 +635,11 @@ def rec(km, n=''):
 
 def base(km, rectas=0, pm=None, n=''):
     s = 'Rodaje base' + (f' + {rectas} rectas' if rectas else '')
-    extra = f" Terminar con {rectas} rectas de 100 m en progresión, vuelta caminando." if rectas else ''
+    extra = (f" Terminar con {rectas} rectas de 100 m en progresión y 90 s CAMINANDO entre "
+             f"ellas: el paso lo cierra el reloj, no tú." if rectas else '')
     return D('base', s, f'{km} km', RZ('Z2'), Z('Z2'), pm,
-             n or f"El grueso del volumen vive aquí. FC techo {techo('Z2')}.{extra}")
+             n or f"El grueso del volumen vive aquí. FC techo {techo('Z2')}.{extra}",
+             DESC_RECTAS if rectas else '')
 
 
 def fondo(km, z3=0, n=''):
@@ -553,7 +800,7 @@ W('2026-10-26', 'Semana 5 · RE-ENTRADA', F[2], [
                "vuelve cuando estos 12 km salgan cómodos."),
   D('cuesta', 'CUESTAS cortas — neuromuscular', '5 km total', '6 x 20 s cuesta fuerte', Z('N'), None,
     "Seis, no diez. Es el estímulo que las piernas echan de menos después de una semana parada "
-    "y es barato: 20 s no acumulan fatiga.", 'Bajar CAMINANDO. Recuperación completa.')])
+    "y es barato: 20 s no acumulan fatiga.", DESC_CUESTA_20)])
 
 W('2026-11-02', 'Semana 6 · Reconstrucción + LT1', F[2], [
   rec(6, "Semanas 6 y 7 casi iguales a propósito: el parón dejó tu carga de las últimas 4 semanas en ~37 km, y subir aquí sería un salto de 1.45 sobre ella. Primero dos semanas parecidas; la subida empieza el 23-nov."),
@@ -574,8 +821,8 @@ W('2026-11-02', 'Semana 6 · Reconstrucción + LT1', F[2], [
     "ancho. Este test ES el fondo de la semana. Auto-lap cada 15 min o no hay cálculo.",
     None, 'B'),
   D('cuesta', 'CUESTAS cortas', '5 km total', '8 x 20 s cuesta fuerte', Z('N'), None,
-    "Suaves: ayer fueron 70 min clavados a una FC. Si las piernas pesan, 5 km Z1 y ya.",
-    'Bajar CAMINANDO. Recuperación completa.')])
+    "Suaves: el test de deriva fueron 70 min clavados a una FC. Si las piernas pesan, 5 km Z1 y ya.",
+    DESC_CUESTA_20)])
 
 # ---- Fase 3 · umbral -------------------------------------------------------
 W('2026-11-09', 'Semana 7 · Primera carga real + FCmax', F[3], [
@@ -668,7 +915,7 @@ W('2026-11-16', 'Semana 8 · RE-ENTRADA tras 21 días', F['R'], [
     "Seis de 20 s, y son baratas: en cuesta no hay impacto excéntrico y 20 s no acumulan fatiga. Es lo "
     "único con intensidad de toda la semana y existe porque tres semanas quietas apagan el gesto antes "
     "que el motor. Hoy tampoco hay pliometría: es lo de más riesgo a cuatro días de volver.",
-    'Bajar CAMINANDO. Recuperación completa entre repeticiones.')])
+    DESC_CUESTA_20)])
 
 W('2026-11-23', 'Semana 9 · Re-entrada 2 · vuelve la pesa', F['R'], [
   rec(5, "Segunda semana de vuelta: siete días seguidos de carrera fácil antes de la primera sesión de "
@@ -683,43 +930,100 @@ W('2026-11-23', 'Semana 9 · Re-entrada 2 · vuelve la pesa', F['R'], [
                "cuando estos 11 km salgan cómodos, no antes."),
   D('cuesta', 'CUESTAS cortas', '5 km total', '8 x 20 s cuesta fuerte', Z('N'), 'MOV',
     "Ocho. Sigue sin haber pliometría: eso entra la semana que viene, con dos semanas de impacto ya "
-    "acumuladas.", 'Bajar CAMINANDO. Recuperación completa.')])
+    "acumuladas.", DESC_CUESTA_20)])
 
+# AJUSTE DEL 30-NOV-2026, con la semana 9 ya ejecutada (4/7 sesiones, 28.96 km).
+# Tres cosas que dice el dato y que esta semana obedece:
+#
+# (a) EL MOTOR VOLVIÓ. A FC emparejada, el rodaje del 24-nov salió a 5:21/km ajustado por
+#     desnivel con FC 147 y 268 W; el del 14-oct, 5:16 con FC 148 y 272 W. Cinco segundos
+#     por km y 4 W de diferencia después de 21 días parado. En Z1, 5:38 con FC 139 contra
+#     5:34 con FC 138 el 12-oct. La re-entrada de octubre, a la misma FC, iba a 5:58-6:10:
+#     esta va 30-35 s/km mejor. No hay nada que reconstruir en el motor aeróbico.
+#
+# (b) EL SÁBADO NO EXISTE. Del 21-sep al 29-nov el plan pidió 68 sesiones y se corrieron
+#     34. Por día: martes 67%, lunes 67%, jueves 60%, miércoles 50%, viernes 40%, domingo
+#     40% y SÁBADO 30%. El sábado es además el día con más kilómetros del plan (124 de los
+#     528) y se corrieron 36: el agujero de 88 km es el mayor del bloque, y el fondo se ha
+#     perdido dos semanas seguidas. El fondo se muda al jueves, que va al 60%.
+#
+# (c) EL UMBRAL NUNCA SE CORRIÓ COMO ESTABA ESCRITO. Cuatro sesiones prescritas en Z4
+#     (175-182) y cuatro con FC media 172-174: 5x5 min salió 9x2:53, 6x6 salió 10x2:30,
+#     2x12 salió 6x3:34 y 4x6 salió 8x3:08. Reps de 2:30-3:10 no alcanzan FC estable, así
+#     que la media se queda fuera de la zona por abajo mientras la FC máxima se va a
+#     186-188, por encima de LT2, con recuperaciones de 52 s a FC 158. Prescribir Z4 por
+#     quinta vez sería repetir el error: se prescribe Z3, que es donde cae solo, y el
+#     umbral crece ALARGANDO la rep al mismo techo — 3 min, 6 min, 10 min.
 W('2026-11-30', 'Semana 10 · Vuelve la calidad', F['RC'], [
-  rec(6),
-  D('cal', 'SUB-UMBRAL corto — vuelve la calidad', '9 km total', f"4 x 6 min a {RZ('Z4')}", Z('Z4'), None,
-    f"24 min en Z4, el mismo escalón con el que se volvió en octubre. Techo {techo('Z4')}: tras un parón la FC "
-    "va 3-6 lpm alta para el mismo ritmo durante 3-5 sesiones, así que si el ritmo no llega sin pasar el "
-    "techo, se cede el RITMO. Espera 10-15 s/km más lento que el 1-oct y no corrijas nada por eso.",
-    '1 min de trote.'),
+  rec(6, "Regenerativo estricto, techo 140. El miércoles pasado los primeros 5 km salieron clavados a "
+         "FC 137 y detrás siguieron 1.3 km más a 145-152: la sesión se acaba cuando se acaba el paso, no "
+         "cuando se acaba el circuito. Ese kilómetro y medio de más no construye nada y se lo quita al "
+         "martes. Los cuatro días que corriste la semana pasada fueron más largos que lo prescrito: el "
+         "problema no es el volumen por sesión, son los días que faltan."),
+  D('cal', 'TEMPO — reps de 3', '9 km total', f"8 x 3 min a {RZ('Z3')}", Z('Z3'), None,
+    "ESTA SESIÓN CAMBIA DE ZONA, y el motivo está en tu propio dato. Las cuatro sesiones de umbral del "
+    "bloque se prescribieron en Z4 (175-182) y las cuatro salieron con FC media 172-174, nunca dentro de "
+    "la zona: el 6-oct pedía 5x5 min y corriste 9 reps de 2:53; el 13-oct pedía 6x6 y corriste 10 de "
+    "2:30; el 27-oct pedía 4x6 y corriste 8 de 3:08. Una rep de 3 min no llega a FC estable —los "
+    "primeros 90 s son la subida—, así que la media se queda baja mientras la FC máxima se va a 186-188, "
+    f"por encima de LT2. Eso no es umbral: es Z3 con picos anaeróbicos. Hoy se prescribe Z3, techo "
+    f"{techo('Z3')}, que es exactamente donde caes solo, y la recuperación sube a 90 s en vez de los 52 s "
+    "que te tomabas (la FC bajaba solo a 158 y la rep siguiente arrancaba ya cargada). El ritmo va a "
+    "salir 4:05-4:25 y está bien: a 183 lpm hoy no se va a 3:47. Llevas 34 días sin un solo esfuerzo por "
+    "encima de Z2 — hoy no se trata de ir rápido, se trata de volver a tocar la zona. De aquí en "
+    "adelante crece la REP, no la FC: 3 min hoy, 6 min el 8-dic, al mismo techo.",
+    '90 s de trote suave.'),
   base(7, 6),
-  base(9, 4, None, "Jueves fácil a propósito: en la primera semana con calidad hay UNA sesión dura, no dos. "
-                   "La pesa sí es la segunda de verdad, ya con carga."),
+  fondo(11, 0, "EL FONDO SE MUDA AL JUEVES y es el cambio más importante de la semana. En el bloque los "
+               "sábados pidieron 124 km —más que ningún otro día del plan— y se corrieron 36: 3 de 10 "
+               "sesiones, y 1 de los últimos 6 sábados. El jueves va al 60% y es el día que sí aparece. "
+               "No era un problema de disciplina: el plan tenía su sesión más grande en su peor día. "
+               "Once km y no doce, porque es el primer fondo en 50 días —el último de 11+ km fue el "
+               "10-oct—. Plano, por FC, sin final progresivo, y POR LA MAÑANA: el jueves pasado a las "
+               "12:03 salió 25 s/km más lento que el martes a la misma FC, con cuatro paradas a caminar "
+               "a FC 162. La pesa sigue por la tarde, 4-6 h después."),
   OFF,
-  fondo(12, 0, "Doce planos. El fondo crece 1 km por semana y nada más."),
+  base(8, 4, None, "El sábado deja de sostener la semana: el fondo se fue al jueves. Ocho km en Z2 con 4 "
+                   "rectas al final y 90 s CAMINANDO entre ellas, que los cierra el reloj. Si este día "
+                   "no sale, la semana sigue estando completa — que es justo lo que no pasaba antes."),
   D('cuesta', 'CUESTAS cortas + pliometría', '5 km total', '8 x 20 s cuesta fuerte', Z('N'), None,
-    "Hoy entra la pliometría, con dos semanas de carrera en las piernas. Si algo tira en el tendón de "
-    "Aquiles o en el sóleo, se cae la pliometría y se queda la cuesta.", 'Bajar CAMINANDO.')])
+    "Tercera semana que se piden y van dos sin correrse: el 22-nov no hubo sesión y el 29-nov salieron "
+    "5.6 km fáciles con FC máxima 165 y efecto anaeróbico 0, es decir, ninguna cuesta. Llevas 34 días "
+    "sin un solo esfuerzo neuromuscular y es lo primero que se apaga de todo lo que entrena un 5K. Son "
+    "8 x 20 s: menos de 3 minutos de trabajo, sin impacto excéntrico y sin fatiga que llegue al martes. "
+    "Si el domingo no es tu día, córrelas el miércoles detrás del rodaje y dilo, que el plan se mueve. "
+    "EL DESCANSO YA NO LO DECIDES TÚ: 2 min caminando por repetición, y el paso lo cierra el reloj. "
+    "Bajas la cuesta andando —70-90 s— y esperas abajo lo que quede. Con 20 s de esfuerzo eso es "
+    "recuperación completa, que es lo que hace falta para que la octava sea tan rápida como la primera. "
+    "Hoy entra la pliometría: si algo tira en el tendón de Aquiles o en el sóleo, se cae la pliometría y "
+    "se queda la cuesta.", DESC_CUESTA_20)])
 
 W('2026-12-07', 'Semana 11 · Carga ligera + TEST A', F['RC'], [
   rec(6),
-  D('cal', 'SUB-UMBRAL', '10 km total', f"5 x 6 min a {RZ('Z4')}", Z('Z4'), None,
-    "30 min en Z4. Una repetición más que la semana pasada: eso es toda la progresión que toca.",
-    '1 min de trote.'),
+  D('cal', 'TEMPO — reps de 6', '10 km total', f"4 x 6 min a {RZ('Z3')}", Z('Z3'), None,
+    f"24 min de trabajo, el mismo total que el martes pasado, con la rep al doble de larga y el mismo "
+    f"techo de {techo('Z3')}. Así crece el umbral: alargando la repetición, no subiendo la FC. Aquí sí "
+    "hay tiempo para que la FC se estabilice —a los 90 s debe estar plana— y por eso esta sesión es el "
+    "ensayo del jueves. Si entre la rep 2 y la 4 sube más de 3 lpm al mismo ritmo, el test se corre con "
+    "2 lpm de margen. Z4 vuelve cuando el retest reabra las zonas, no antes.",
+    '2 min de trote.'),
   base(7, 4),
   D('test', 'TEST A — Contrarreloj de 30 min (reubica LT2)', '12 km total',
     'Máximo esfuerzo sostenible 30 min', 'define LT2 = FC media de los últimos 20 min', None,
-    "EL DÍA QUE REABRE LAS ZONAS. Hoy se cumplen 23 días de correr seguido: es el primer momento en que "
-    "el número mide al atleta y no al parón. Mismo circuito y misma hora que el 1-oct o el dato no es "
-    "comparable. Lo que debe haber cambiado NO es la FC —183 va a seguir siendo 183— es el RITMO a esa "
-    "FC: el 1-oct fueron 3:47/km. Si hoy sale 3:55-4:00, es exactamente lo previsto y el plan se "
-    "recalcula solo. Auto-lap cada 5 min y banda de pecho, obligatorio. Cargar con zonas.py y regenerar "
-    "HOY: las 14 semanas que quedan cuelgan de este número.",
+    "EL DÍA QUE REABRE LAS ZONAS. La nota original decía '23 días de correr seguido' y eso ya no es "
+    "cierto: entre el 17-nov y el 29-nov hubo 7 carreras en 13 días, no 13. CONDICIÓN PARA CORRERLO: "
+    "al llegar aquí tienen que haber salido 5 de los 7 días de esta semana y 4 de los de la pasada. Si "
+    "no, el test mide los días que faltaron y no al atleta: se mueve al jueves 17-dic y la semana 11 se "
+    "repite. Si sí: mismo circuito y misma hora que el 1-oct o el dato no es comparable. Lo que debe "
+    "haber cambiado NO es la FC —183 va a seguir siendo 183— es el RITMO a esa FC: el 1-oct fueron "
+    "3:47/km. Si hoy sale 3:55-4:05, es exactamente lo previsto y el plan se recalcula solo. Auto-lap "
+    "cada 5 min y banda de pecho, obligatorio. Cargar con zonas.py y regenerar HOY: las 14 semanas que "
+    "quedan cuelgan de este número.",
     None, 'A'),
   OFF,
   fondo(12, 0, "Plano y por FC. Ayer fue a tope: si las piernas no están, 10 km y a casa."),
   D('cuesta', 'CUESTAS cortas', '5 km total', '6 x 20 s cuesta fuerte', Z('N'), None,
-    "Cortas y suaves.", 'Bajar CAMINANDO.')])
+    "Cortas y suaves.", DESC_CUESTA_20)])
 
 W('2026-12-14', 'Semana 12 · Reconstrucción + TEST B', F['RC'], [
   rec(6),
@@ -727,8 +1031,8 @@ W('2026-12-14', 'Semana 12 · Reconstrucción + TEST B', F['RC'], [
     "36 min en Z4, ya con las zonas del retest. El control es la deriva: si entre la rep 2 y la 6 la FC "
     "sube más de 3 lpm al mismo ritmo, salió fuerte y el sábado se recorta.", '1 min de trote.'),
   base(9, 6),
-  base(9, 4, None, "Jueves fácil: el sábado hay 70 min clavados a una FC y eso no se corre sobre un jueves "
-                   "duro. Rectas al final para no apagarse."),
+  base(9, 4, None, "Fácil a propósito: el test de deriva son 70 min clavados a una FC y no se corre sobre "
+                   "un día duro. Rectas al final para no apagarse."),
   OFF,
   D('test', 'TEST B — Deriva aeróbica (LT1 real)', '15 km total',
     f"10 min progresivos + 60 min clavado a {A['lt2'] - 18} lpm", f"FC fija {A['lt2'] - 18}", None,
@@ -739,8 +1043,8 @@ W('2026-12-14', 'Semana 12 · Reconstrucción + TEST B', F['RC'], [
     "el fondo de la semana. Auto-lap cada 15 min o no hay cálculo.",
     None, 'B'),
   D('cuesta', 'CUESTAS cortas', '5 km total', '8 x 20 s cuesta fuerte', Z('N'), None,
-    "Suaves: ayer fueron 70 min clavados a una FC. Si las piernas pesan, 5 km Z1 y ya.",
-    'Bajar CAMINANDO.')])
+    "Suaves: el test de deriva fueron 70 min clavados a una FC. Si las piernas pesan, 5 km Z1 y ya.",
+    DESC_CUESTA_20)])
 
 W('2026-12-21', 'Semana 13 · Primera carga real', F['U'], [
   rec(7),
@@ -757,7 +1061,7 @@ W('2026-12-21', 'Semana 13 · Primera carga real', F['U'], [
   fondo(15, 3),
   D('cuesta', 'CUESTAS largas', '6 km total', '6 x 60 s cuesta a esfuerzo de 5K', Z('N'), None,
     "Cuesta larga = fuerza específica sin impacto excéntrico. Bajar trotando suave.",
-    'Bajar trotando 2-3 min.')])
+    DESC_CUESTA_60)])
 
 W('2026-12-28', 'Semana 14 · DESCARGA + TEST C', F['U'], [
   rec(7, "Descarga de INTENSIDAD, no de volumen: los km se quedan cerca de tu mejor semana sostenida "
@@ -790,7 +1094,7 @@ W('2027-01-04', 'Semana 15 · Carga · 45 min de umbral', F['U'], [
   OFF,
   fondo(16, 4),
   D('cuesta', 'CUESTAS cortas', '6 km total', '10 x 20 s cuesta fuerte', Z('N'), None,
-    "Mantenimiento neuromuscular.", 'Bajar CAMINANDO.')])
+    "Mantenimiento neuromuscular.", DESC_CUESTA_20)])
 
 W('2027-01-11', 'Semana 16 · Carga + marcador de mitad', F['U'], [
   rec(7),
@@ -805,7 +1109,7 @@ W('2027-01-11', 'Semana 16 · Carga + marcador de mitad', F['U'], [
   OFF,
   fondo(16, 0, "Plano. Ayer fue a tope."),
   D('cuesta', 'CUESTAS cortas', '5 km total', '6 x 20 s cuesta fuerte', Z('N'), None,
-    "Suaves.", 'Bajar CAMINANDO.')])
+    "Suaves.", DESC_CUESTA_20)])
 
 W('2027-01-18', 'Semana 17 · DESCARGA', F['U'], [
   rec(7, "Descarga de INTENSIDAD, no de volumen. Es la última semana tranquila antes del VO2: el bloque "
@@ -817,13 +1121,13 @@ W('2027-01-18', 'Semana 17 · DESCARGA', F['U'], [
   OFF,
   fondo(15, 0),
   D('cuesta', 'CUESTAS cortas', '5 km total', '8 x 20 s cuesta fuerte', Z('N'), None,
-    "Mañana empieza la fase que decide la carrera.", 'Bajar CAMINANDO.')])
+    "Mañana empieza la fase que decide la carrera.", DESC_CUESTA_20)])
 
 W('2027-01-25', 'Semana 18 · Entra el VO2', F['V'], [
   rec(8, "El VO2 entra esta semana y el pico de volumen es dentro de tres: dos estímulos nuevos no se "
          "meten en la misma semana."),
   D('cal', 'UMBRAL — reps largas', '12 km total', f"4 x 10 min a {RZ('Z4')}", Z('Z4'), None,
-    "40 min en Z4. Mismo trabajo que la semana 13, pero ahora con VO2 el jueves: la semana pesa más aunque "
+    "40 min en Z4. Mismo trabajo que la semana 13, pero esta semana entra el VO2: la semana pesa más aunque "
     "la sesión sea igual.", '2 min de trote.'),
   base(11, 6),
   D('cal', 'VO2max', '12 km total', f"5 x 1000 m a {ro(-8)}-{ro(-3)}", Z('Z6'), None,
@@ -833,7 +1137,7 @@ W('2027-01-25', 'Semana 18 · Entra el VO2', F['V'], [
   OFF,
   fondo(17, 4),
   D('cuesta', 'CUESTAS cortas', '6 km total', '8 x 20 s cuesta fuerte', Z('N'), None,
-    "Muy suave: esta semana el jueves fue nuevo.", 'Bajar CAMINANDO.')])
+    "Muy suave: esta semana entró un estímulo nuevo.", DESC_CUESTA_20)])
 
 W('2027-02-01', 'Semana 19 · Carga alta', F['V'], [
   rec(8),
@@ -847,12 +1151,12 @@ W('2027-02-01', 'Semana 19 · Carga alta', F['V'], [
   OFF,
   fondo(19, 4),
   D('cuesta', 'CUESTAS cortas', '6 km total', '8 x 20 s cuesta fuerte', Z('N'), None,
-    "Mantenimiento. La semana que viene es la más grande del bloque.", 'Bajar CAMINANDO.')])
+    "Mantenimiento. La semana que viene es la más grande del bloque.", DESC_CUESTA_20)])
 
 W('2027-02-08', 'Semana 20 · PICO DE VOLUMEN', F['V'], [
   rec(8, "Semana más grande del bloque: 78 nominales, ~62 reales. Tu máximo histórico fue 66.1 y lo "
          "siguió un desplome del 78%, así que esta semana se pasa UNA vez y no se repite. Si algo molesta "
-         "hoy, se recorta HOY, no el jueves."),
+         "hoy, se recorta HOY, no el fondo."),
   D('cal', 'UMBRAL — bloques de 20', '13 km total', f"2 x 20 min a {RZ('Z4')}", Z('Z4'), None,
     "40 min en dos bloques de 20: el formato más parecido a lo que exige un 5K rápido. Si el segundo no se "
     "puede sostener en zona, se corta en 15 y se anota.", '4 min de trote.'),
@@ -864,7 +1168,7 @@ W('2027-02-08', 'Semana 20 · PICO DE VOLUMEN', F['V'], [
   fondo(22, 5, "Fondo más largo del bloque y el primer ladrillo de la maratón: 22 km con final progresivo. "
                "60-80 g de carbohidrato DURANTE, no después."),
   D('cuesta', 'CUESTAS cortas', '6 km total', '8 x 20 s cuesta fuerte', Z('N'), None,
-    "Mantenimiento. Mañana empieza la descarga.", 'Bajar CAMINANDO.')])
+    "Mantenimiento. Mañana empieza la descarga.", DESC_CUESTA_20)])
 
 W('2027-02-15', 'Semana 21 · DESCARGA + zonas finales', F['V'], [
   rec(7, "Descarga de verdad: después de tres semanas de carga es aquí donde aparece la forma, no en el "
@@ -880,7 +1184,7 @@ W('2027-02-15', 'Semana 21 · DESCARGA + zonas finales', F['V'], [
   OFF,
   fondo(16, 0),
   D('cuesta', 'CUESTAS cortas', '5 km total', '6 x 20 s cuesta fuerte', Z('N'), None,
-    "Cortas.", 'Bajar CAMINANDO.')])
+    "Cortas.", DESC_CUESTA_20)])
 
 W('2027-02-22', 'Semana 22 · Específico 5K', F['E'], [
   rec(7),
@@ -897,7 +1201,7 @@ W('2027-02-22', 'Semana 22 · Específico 5K', F['E'], [
   fondo(16, 4, "La fase específica no es de volumen: el fondo baja de 22 a 16 para que la simulación del "
                "jueves se corra entera."),
   D('cuesta', 'CUESTAS cortas', '5 km total', '6 x 20 s cuesta fuerte', Z('N'), None,
-    "Mantenimiento.", 'Bajar CAMINANDO.')])
+    "Mantenimiento.", DESC_CUESTA_20)])
 
 W('2027-03-01', 'Semana 23 · Específico + marcador final', F['E'], [
   rec(6),
@@ -913,12 +1217,12 @@ W('2027-03-01', 'Semana 23 · Específico + marcador final', F['E'], [
   OFF,
   fondo(14, 0, "Último fondo largo del bloque."),
   D('cuesta', 'CUESTAS cortas', '5 km total', '6 x 20 s cuesta fuerte', Z('N'), None,
-    "Cortas y vivas.", 'Bajar CAMINANDO.')])
+    "Cortas y vivas.", DESC_CUESTA_20)])
 
 W('2027-03-08', 'Semana 24 · Afinado', F['E'], [
   rec(6),
   D('cal', 'ESPECÍFICO — ritmo de carrera', '11 km total', f"5 x 1000 m a {ro()}", Z('Z6'), None,
-    f"5000 m a ritmo de carrera partidos en cinco, con la banda que salió del 3000 del jueves pasado. Si "
+    f"5000 m a ritmo de carrera partidos en cinco, con la banda que salió del 3000 de la semana pasada. Si "
     f"{ro()}/km se siente imposible hoy, el objetivo del 21-mar es el que sale del test, no el que estaba "
     "escrito en noviembre.", '2 min de trote.'),
   base(9, 4),
@@ -945,7 +1249,8 @@ W('2027-03-15', 'Semana 25 · TAPER y CARRERA', F['T'], [
   D('carrera', '🏁 CARRERA 5K — objetivo de marzo', '5 km', f"{ro()}/km de media · NO en parciales iguales",
     'máxima', None,
     f"Cuatro meses desde el parón de octubre. La banda sale del 3000 m del 4 de marzo, no de esta línea: "
-    f"{ro()}/km es el objetivo del proyecto, el del día lo dice el test. Los parciales NO deben ser "
+    f"{ro()}/km es lo que predicen las anclas de hoy, no un objetivo: el del día lo dice el test. "
+    f"Los parciales NO deben ser "
     f"iguales — el primer km nunca más rápido que {ro(6)}, y lo que sobre se gasta en el último. Si el "
     "circuito es el de Reforma, la ida sube ~25 m hasta el retorno del km 2.5 y la vuelta baja: sal 4-6 "
     "s/km MÁS LENTO que el objetivo en la primera mitad y recupéralos abajo.",
@@ -982,6 +1287,21 @@ def resolver_pm(cod):
 
 
 REGLAS = [
+ "LAS DOBLES SE GANAN, NO SE PROGRAMAN. Pedido el 30-nov-2026: \"empezar a sumar un dia a "
+ "doble jornada, 2, 3, a ver como nos llega a ir\". Primero el dato que casi nadie se dice: YA "
+ "tienes cuatro jornadas dobles — jueves (FUERZA A), domingo (FUERZA B), viernes (movilidad) y "
+ "ahora lunes (FUERZA C). Lo que falta por anadir no es una doble, es una segunda CARRERA, y esa "
+ "es otra cosa. La escalera, y cada peldano con su condicion medida en analisis.json: "
+ "(1) AHORA: cuatro dobles, ninguna de ellas corriendo. "
+ "(2) SEGUNDA CARRERA FACIL, 5-6 km en Z1 por la tarde, cuando hayas cerrado 6 de 7 dias "
+ "TRES semanas seguidas. Hoy vas por 4 de 7, asi que el peldano no esta. Va en martes o "
+ "miercoles, nunca el dia del fondo. El codigo ya existe: DOB:<km>. "
+ "(3) SEGUNDA CARRERA EN UN SEGUNDO DIA cuando la primera lleve cuatro semanas saliendo. "
+ "(4) El DOBLE UMBRAL (dos sesiones de calidad el mismo dia) NO entra en este bloque, y la "
+ "regla de abajo explica por que: tu historico dice 5-6 sesiones por semana, no 8. "
+ "El orden importa: anadir una segunda sesion antes de que la primera ocurra de verdad no suma "
+ "volumen, reparte el que ya falta. El limitante hoy es la adherencia, no el techo de carga.",
+ "EL AVANCE SE MIDE EN RITMO A FC IGUALADA, NO EN UN TIEMPO. Pedido el 30-nov-2026: \"ya no quiero pensar tanto en un objetivo de tiempo, sino en como va avanzando todo\". La unica comparacion valida entre dos semanas con terreno distinto es el ritmo ajustado por pendiente a la misma FC. Un ritmo mas rapido con la FC por encima del techo no es progreso, es otra sesion; un ritmo mas lento con la FC en su banda no es un fallo. El tiempo de 5K es una consecuencia y se mide el dia del test.",
  "REGLA DEL TECHO — cada sesión tiene un techo de FC. Pasarlo más de 3 lpm durante más de 1 minuto "
  "INVALIDA la sesión, aunque el ritmo sea bueno. El bloque pasado se perdió por esto: 6x400 a 72.5 s "
  "cuando pedía 80-81, y 2x800 a 2:26.6 cuando pedía 2:39-2:42. Ir más rápido de lo prescrito no es disciplina: es cambiar de sesión.",
@@ -993,6 +1313,12 @@ REGLAS = [
  "FUERZA GUIADA EN COMANDO FUERZA — 2 sesiones por semana con carga, más el viernes de movilidad sin peso: 3 de los 20 días del mes, unos 13. Los 7 que sobran NO son días perdidos, son el margen para recolocar una sesión cuando la semana se mueve. Una cuarta sesión con carga tendría que caer en lunes, miércoles o viernes, y esos días son los que absorben el umbral: ahí la fuerza resta, no suma.",
  "Se entrena los 7 días, pero el VIERNES es el día ajustable: es el único que se puede convertir en descanso total sin recuperarlo, y el primero que se recorta cuando algo va mal. Los otros seis no se negocian.",
  "La semana perdida cuesta más que la sesión perdida. Piso mínimo: 5 sesiones y 60% del volumen semanal, aunque todo salga mal.",
+ "LA SESIÓN GRANDE VA EN EL DÍA QUE APARECE. Adherencia medida del 21-sep al 29-nov, 68 sesiones "
+ "prescritas y 34 corridas: martes 67%, lunes 67%, jueves 60%, miércoles 50%, viernes 40%, domingo 40%, "
+ "sábado 30%. El sábado llevaba 124 de los 528 km del plan —el día con más volumen— y se corrieron 36: "
+ "88 km de agujero, el mayor del bloque, con el fondo perdido dos semanas seguidas. Un plan no se "
+ "arregla pidiendo el mismo día por tercera vez: el fondo se coloca en martes, miércoles o jueves, y "
+ "sábado y domingo solo llevan sesiones cuya ausencia no rompe la semana.",
  "VOLVER DE UN PARÓN SE HACE POR TIEMPO, NO POR KILÓMETROS. El volumen plasmático cae ~5% en una semana "
  "sin correr y tarda otra en volver, así que la FC va 3-6 lpm alta para el mismo ritmo durante 3-5 sesiones. "
  "Un objetivo en km empuja a forzar el ritmo para cerrarlo; con los minutos contando y la FC de techo, el "
@@ -1013,7 +1339,12 @@ def construir():
     for n_sem, (lunes, etiqueta, fase, spec) in enumerate(S):
         # La semana 0 es reset post-carrera: ahi los descansos se convierten pero NO se
         # compensa, porque 34 km sigue estando muy por debajo de su media de 47.7.
-        spec = a_siete_dias([dict(x) for x in spec], compensar=(n_sem > 0 and lunes < REPLAN))
+        spec = [dict(x) for x in spec]
+        # La carga al centro va ANTES de convertir el viernes y de colocar la pesa, para
+        # que ambas vean la semana ya reordenada.
+        if lunes >= CARGA_CENTRO:
+            spec = carga_al_centro(spec)
+        spec = a_siete_dias(spec, compensar=(n_sem > 0 and lunes < REPLAN))
         if n_sem < len(S) - 1:          # en la semana de carrera no hay pesa
             spec = (colocar_fuerza if lunes >= REPLAN else colocar_fuerza_b1)(spec)
         d0 = datetime.date.fromisoformat(lunes)
@@ -1040,11 +1371,14 @@ def construir():
 
 
 def escribir(dias):
-    plan = {'meta': {'proyecto': 'SUB-16 en 5K', 'meta': META,
+    plan = {'meta': {'proyecto': 'Progresion en 5K', 'meta': META,
                      'carrera_objetivo': '2027-03-21',
                      'generado': datetime.datetime.now().isoformat(timespec='seconds'),
                      'anclas': {k: A[k] for k in ('lt1', 'lt2', 'fcmax', 'fecha', 'metodo', 'provisional')},
-                     'ritmo_objetivo_cdmx': f'{ro()}/km'},
+                     # El nombre se queda porque gen_web_plan.py lo lee, pero NO es un
+                     # objetivo: es lo que las anclas de hoy predicen. Ver RITMO_OBJ.
+                     'ritmo_objetivo_cdmx': f'{ro()}/km',
+                     'medida_de_progreso': 'ritmo ajustado por pendiente a FC igualada'},
             'dias': dias, 'reglas': REGLAS}
     json.dump(plan, open(os.path.join(BASE, 'plan_maestro.json'), 'w', encoding='utf-8'),
               ensure_ascii=False, indent=1)
@@ -1103,7 +1437,7 @@ def escribir(dias):
 if __name__ == '__main__':
     dias, resumen = construir()
     escribir(dias)
-    print(f"\nPROYECTO SUB-16 · {META}")
+    print(f"\nPROGRESION EN 5K · {META}")
     print(f"anclas: LT1 {A['lt1']} · LT2 {A['lt2']} · FCmax {A['fcmax']}"
           f"{'  ⚠ PROVISIONALES' if A.get('provisional') else ''}")
     print(f"ritmo objetivo de carrera en CDMX: {ro()}/km\n")

@@ -1,0 +1,64 @@
+name: Extraer Garmin
+
+# SOLO 'schedule' y 'workflow_dispatch'. Nunca 'pull_request' ni 'pull_request_target':
+# este repositorio es PUBLICO y los secretos de Actions no deben quedar al alcance de un
+# workflow que pueda disparar cualquiera desde un fork. Con estos dos disparadores los
+# secretos solo los ve una ejecucion de la rama por defecto lanzada por el calendario o
+# por alguien con permiso de escritura.
+on:
+  schedule:
+    # Domingo 19:10 CDMX = lunes 01:10 UTC. CDMX es UTC-6 todo el ano: Mexico elimino el
+    # horario de verano en 2022, asi que el cron no hay que corregirlo por estacion.
+    - cron: '10 1 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: garmin-datos
+  cancel-in-progress: false
+
+jobs:
+  extraer:
+    runs-on: ubuntu-latest
+    env:
+      # garmin.js agrupa las actividades por fecha LOCAL. Sin esto, una carrera del
+      # domingo por la noche en CDMX ya es lunes en UTC y caeria en la semana siguiente,
+      # justo la que el informe esta cerrando.
+      TZ: America/Mexico_City
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+
+      - run: npm ci
+
+      - name: Extraer de Garmin
+        env:
+          GARMIN_USERNAME: ${{ secrets.GARMIN_USERNAME }}
+          GARMIN_PASSWORD: ${{ secrets.GARMIN_PASSWORD }}
+          # Ventana amplia a proposito: el historico se fusiona por Activity_ID, asi que
+          # un numero grande solo sirve para recuperar semanas si la extraccion fallo
+          # varios domingos seguidos. No duplica nada.
+          DAYS_BACK: '45'
+        run: node garmin.js
+
+      - name: Commitear los datos nuevos
+        run: |
+          set -euo pipefail
+          git config user.name  'garmin-bot'
+          git config user.email 'garmin-bot@users.noreply.github.com'
+          git add -- historial_entrenamientos.json entrenamientos_performance.csv
+          if git diff --cached --quiet; then
+            echo 'Sin actividades nuevas: nada que commitear.'
+            exit 0
+          fi
+          git commit -m "Extrae Garmin automatico ($(date +%F))"
+          # La rutina en la nube tambien escribe en main. Rebase antes de empujar para
+          # que una carrera de las dos no tire la otra.
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push

@@ -1,0 +1,604 @@
+<title>Fuerza en casa</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+
+<style>
+/* Layout: una columna. Lista de sesiones -> detalle -> modo guiado a pantalla completa
+   de la columna. Mismos tokens que la bitácora del bloque, para que sea un solo sistema. */
+:root{
+  --ground:#F4F6F9; --surface:#FFFFFF; --surface-2:#EBEFF4; --surface-3:#E1E7EE; --fig-bg:#E8EAE7;
+  --ink:#11151C; --ink-2:#454F5F; --ink-3:#79838F;
+  --line:#DCE2EA; --line-strong:#BFC8D4;
+  --accent:#C1502E; --accent-ink:#A33F20; --accent-soft:#F7E6DF;
+  --ok:#3D6B57; --ok-soft:#E4EFE9;
+  --shadow:0 1px 2px rgba(17,21,28,.05), 0 8px 24px -16px rgba(17,21,28,.25);
+  --f-display:"IBM Plex Sans Condensed",ui-sans-serif,system-ui,sans-serif;
+  --f-body:"IBM Plex Sans",ui-sans-serif,system-ui,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --ground:#0E1116; --surface:#161B22; --surface-2:#1D242E; --surface-3:#252E3A; --fig-bg:#E8EAE7;
+    --ink:#E8ECF2; --ink-2:#A9B4C2; --ink-3:#78828F;
+    --line:#262E39; --line-strong:#3A4552;
+    --accent:#E2734C; --accent-ink:#F08D69; --accent-soft:#31201A;
+    --ok:#5FA183; --ok-soft:#18251F;
+    --shadow:0 1px 2px rgba(0,0,0,.4), 0 8px 24px -16px rgba(0,0,0,.8);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --ground:#0E1116; --surface:#161B22; --surface-2:#1D242E; --surface-3:#252E3A; --fig-bg:#E8EAE7;
+  --ink:#E8ECF2; --ink-2:#A9B4C2; --ink-3:#78828F;
+  --line:#262E39; --line-strong:#3A4552;
+  --accent:#E2734C; --accent-ink:#F08D69; --accent-soft:#31201A;
+  --ok:#5FA183; --ok-soft:#18251F;
+  --shadow:0 1px 2px rgba(0,0,0,.4), 0 8px 24px -16px rgba(0,0,0,.8);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{
+  margin:0; background:var(--ground); color:var(--ink);
+  font-family:var(--f-body); font-size:15px; line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));
+  padding-block:32px 72px;
+}
+.col{max-width:780px; margin:0 auto; display:flex; flex-direction:column; gap:30px}
+h1,h2,h3{font-family:var(--f-display); margin:0; text-wrap:balance; letter-spacing:-.01em}
+.mono{font-family:var(--f-mono); font-variant-numeric:tabular-nums}
+button{font-family:inherit; font-size:inherit; cursor:pointer}
+button:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--accent); outline-offset:2px}
+
+/* ---------- cabecera ---------- */
+.cab{display:flex; flex-direction:column; gap:12px; border-bottom:2px solid var(--ink); padding-bottom:20px}
+.eyebrow{font-family:var(--f-mono); font-size:11px; letter-spacing:.16em; text-transform:uppercase; color:var(--accent-ink); font-weight:600}
+.cab h1{font-size:clamp(30px,6vw,46px); font-weight:700; line-height:1.03}
+.cab p{margin:0; color:var(--ink-2); font-size:14.5px; max-width:62ch}
+
+/* ---------- tarjetas de sesión ---------- */
+.sesiones{display:flex; flex-direction:column; gap:6px}
+.tarj{
+  background:var(--surface); border:1px solid var(--line); border-left:4px solid var(--line-strong);
+  border-radius:3px; padding:18px 20px; display:grid; grid-template-columns:1fr auto;
+  gap:10px 16px; align-items:center; text-align:left; width:100%; color:inherit;
+}
+.tarj:hover{border-color:var(--line-strong)}
+.tarj.c{border-left-color:var(--accent)}
+.tarj-t{display:flex; flex-direction:column; gap:3px; min-width:0}
+.tarj-dia{font-family:var(--f-mono); font-size:10.5px; letter-spacing:.12em; text-transform:uppercase; color:var(--ink-3); font-weight:600}
+.tarj-n{font-family:var(--f-display); font-size:21px; font-weight:600; line-height:1.2}
+.tarj-d{font-size:13.5px; color:var(--ink-2)}
+.tarj-m{font-family:var(--f-mono); font-size:12px; color:var(--ink-3); white-space:nowrap}
+
+/* ---------- detalle ---------- */
+.volver{
+  background:none; border:none; padding:0; color:var(--ink-3); font-family:var(--f-mono);
+  font-size:11.5px; letter-spacing:.08em; text-transform:uppercase; font-weight:600; align-self:flex-start;
+}
+.volver:hover{color:var(--accent-ink)}
+.bloque{background:var(--surface); border:1px solid var(--line); border-radius:3px; padding:16px 18px; display:flex; flex-direction:column; gap:12px}
+.ej{display:grid; grid-template-columns:212px 1fr; gap:14px; align-items:start}
+@media (max-width:560px){ .ej{grid-template-columns:1fr} }
+.ej + .ej{border-top:1px solid var(--line); padding-top:14px}
+/* La ilustracion trae su propio fondo gris claro, asi que el marco usa ese mismo gris en
+   los dos temas: en oscuro queda como una lamina, no como una imagen pegada con borde. */
+.figim{width:100%; aspect-ratio:5/4; object-fit:contain; display:block;
+       background:var(--fig-bg); border-radius:3px}
+.ej-cuerpo{display:flex; flex-direction:column; gap:5px; min-width:0}
+.ej-n{font-weight:600; font-size:15px; line-height:1.3}
+.ej-pres{font-family:var(--f-mono); font-size:12.5px; color:var(--accent-ink); font-weight:500}
+.ej-cue{margin:0; padding-left:16px; font-size:13px; color:var(--ink-2); line-height:1.5}
+.ej-cue li{margin:1px 0}
+.ej-carga{display:flex; align-items:center; gap:6px; margin-top:3px; flex-wrap:wrap}
+.ej-carga label{font-family:var(--f-mono); font-size:10.5px; letter-spacing:.09em; text-transform:uppercase; color:var(--ink-3); font-weight:600}
+.ej-carga input{
+  font-family:var(--f-mono); font-size:13px; width:132px; padding:5px 8px;
+  background:var(--surface-2); color:var(--ink); border:1px solid var(--line-strong); border-radius:2px;
+}
+.sec-t{font-family:var(--f-mono); font-size:11px; letter-spacing:.13em; text-transform:uppercase; color:var(--ink-3); font-weight:600}
+
+.aviso{background:var(--accent-soft); border:1px solid var(--accent); border-radius:3px; padding:14px 16px; font-size:13.5px; color:var(--ink-2)}
+.aviso b{color:var(--ink)}
+
+.btn{
+  background:var(--accent); color:#fff; border:none; border-radius:3px; padding:15px 22px;
+  font-family:var(--f-display); font-size:19px; font-weight:600; letter-spacing:.01em; width:100%;
+}
+.btn:hover{background:var(--accent-ink)}
+.btn.sec{background:var(--surface); color:var(--ink); border:1px solid var(--line-strong); font-size:15px; padding:11px 18px}
+.btn.sec:hover{background:var(--surface-2)}
+.fila{display:flex; gap:6px; flex-wrap:wrap}
+.fila .btn{width:auto; flex:1 1 150px}
+
+/* ---------- modo guiado ---------- */
+.guia{background:var(--surface); border:1px solid var(--line-strong); border-radius:3px; padding:22px 20px 18px; display:flex; flex-direction:column; gap:16px; box-shadow:var(--shadow)}
+.g-top{display:flex; justify-content:space-between; align-items:baseline; gap:12px; font-family:var(--f-mono); font-size:11.5px; color:var(--ink-3); letter-spacing:.07em; text-transform:uppercase; font-weight:600}
+.g-barra{height:4px; background:var(--surface-3); border-radius:2px; overflow:hidden}
+.g-barra i{display:block; height:100%; background:var(--accent); transition:width .3s ease}
+.g-fase{font-family:var(--f-mono); font-size:11px; letter-spacing:.14em; text-transform:uppercase; font-weight:600; color:var(--accent-ink)}
+.g-fase.descanso{color:var(--ok)}
+.g-n{font-family:var(--f-display); font-size:clamp(26px,6.5vw,38px); font-weight:700; line-height:1.08}
+.g-pres{font-family:var(--f-mono); font-size:15px; color:var(--ink-2); font-weight:500}
+.g-mid{display:grid; grid-template-columns:1fr auto; gap:18px; align-items:center}
+@media (max-width:520px){ .g-mid{grid-template-columns:1fr; justify-items:center} }
+.g-fig{width:min(300px,78vw); aspect-ratio:5/4; background:var(--fig-bg); border-radius:3px; flex:none}
+.g-fig img{width:100%; height:100%; object-fit:contain; display:block}
+.g-reloj{display:flex; flex-direction:column; gap:4px}
+.g-reloj strong{font-family:var(--f-display); font-size:clamp(54px,15vw,86px); font-weight:700; line-height:.85; letter-spacing:-.04em; font-variant-numeric:tabular-nums}
+.g-reloj span{font-family:var(--f-mono); font-size:11px; letter-spacing:.11em; text-transform:uppercase; color:var(--ink-3); font-weight:600}
+.g-reloj.descanso strong{color:var(--ok)}
+.g-cues{margin:0; padding-left:17px; font-size:13.5px; color:var(--ink-2); line-height:1.5}
+.g-sig{font-family:var(--f-mono); font-size:12px; color:var(--ink-3); border-top:1px solid var(--line); padding-top:10px}
+.g-sig b{color:var(--ink-2); font-weight:500}
+.interr{display:flex; gap:14px; flex-wrap:wrap; align-items:center; font-family:var(--f-mono); font-size:12px; color:var(--ink-2)}
+.interr label{display:flex; gap:6px; align-items:center; cursor:pointer}
+.fin{background:var(--ok-soft); border:1px solid var(--ok); border-radius:3px; padding:20px; display:flex; flex-direction:column; gap:8px}
+.fin h3{font-size:20px; font-weight:700}
+.fin p{margin:0; font-size:14px; color:var(--ink-2)}
+.pie{border-top:1px solid var(--line); padding-top:18px; font-size:13px; color:var(--ink-3); display:flex; flex-direction:column; gap:8px}
+.pie code{font-family:var(--f-mono); font-size:12px; background:var(--surface-2); padding:1px 5px; border-radius:2px}
+figure{margin:0}
+figcaption{font-size:12.5px; color:var(--ink-3); margin-top:6px}
+</style>
+
+<div class="col">
+
+  <header class="cab">
+    <div class="eyebrow">Bandas · mini gym · sin salir de casa</div>
+    <h1>Fuerza en casa</h1>
+    <p>Las tres sesiones del bloque, cronometradas y con voz. Apoya el teléfono, dale a
+      empezar y no vuelvas a tocarlo: te va diciendo el ejercicio, las repeticiones, la carga
+      que usaste la última vez y cuánto descansar.</p>
+  </header>
+
+  <div id="vista"></div>
+
+  <div class="pie">
+    <div><b>Lo que esta página NO decide.</b> La carga la pones tú la primera vez y queda
+      guardada en este dispositivo; a partir de ahí te la recuerda. Las repeticiones y los
+      descansos sí los decido yo, igual que en las rectas y las cuestas: si una serie se
+      degrada, se corta — no se completa por completarla.</div>
+    <div><b>Por qué hay ilustraciones y no vídeo.</b> El visor bloquea vídeo y medios externos,
+      así que cada ejercicio va como una ilustración de 15 KB: carga al instante, se ve igual sin
+      conexión y no depende de ningún servicio. En cada una, la figura de la izquierda es donde
+      empieza el movimiento y la de la derecha donde termina; en un par de ejercicios van arriba
+      y abajo en vez de lado a lado. <b>Las claves de texto mandan sobre el dibujo:</b> la
+      ilustración sirve para reconocer el ejercicio y la posición general, pero el ángulo exacto
+      lo dice el texto. Si algo no cuadra entre los dos, haz lo que dice el texto.</div>
+  </div>
+</div>
+
+<script>
+/* ============================================================================
+   LAS TRES SESIONES
+   ========================================================================= */
+const SESIONES = {
+  C: {
+    nombre: 'FUERZA C — Tren superior',
+    dia: 'Lunes por la tarde · nuevo',
+    desc: 'Hipertrofia de tren superior y tronco. Es la única que busca tamaño, y por eso no toca las piernas.',
+    porque: 'Las piernas las tienes ocupadas: correr y la fuerza máxima del jueves. Masa en las '
+          + 'piernas la cargas 5 km el día de la carrera; masa en la espalda, el pecho y los hombros '
+          + 'casi no te cuesta y además te sostiene la postura cuando llega el cansancio. Así que lo '
+          + 'que quieres marcar se entrena aquí, y aquí no hay nada que comprometa el jueves.',
+    cal: ['Círculos de hombro 10 adelante y 10 atrás', 'Banda: rotación externa 15 por lado',
+          'Flexiones fáciles x8, lentas, para despertar el pecho'],
+    ejs: [
+      { n:'Remo con banda', pres:'4 x 10-12', descanso:75, tempo:3.5,
+        img:'c01-remo-banda',
+        cues:['Lleva el codo hacia atrás, no la mano: el que trabaja es el omóplato.',
+              'Aprieta 1 s arriba. Baja contando 3.',
+              'Nada de encogerse de hombros hacia la oreja.'] },
+      { n:'Press de pecho', pres:'3 x 10-12', descanso:75, tempo:3.5,
+        img:'c02-press-pecho',
+        cues:['Codos a 45°, no abiertos en cruz: protege el hombro.',
+              'Baja contando 3 y sube en 1.',
+              'Con banda: anclada a la espalda, mismo recorrido.'] },
+      { n:'Press militar de pie', pres:'3 x 8-10', descanso:90, tempo:3.5,
+        img:'c03-press-militar',
+        cues:['Costillas abajo: si arqueas la espalda, baja el peso.',
+              'Glúteo apretado. El press se hace de pie, no de espalda.',
+              'Termina con el brazo junto a la oreja.'] },
+      { n:'Flexiones con pies elevados', pres:'3 x hasta dejar 2 en el tanque', descanso:75, tempo:3.5,
+        img:'c04-flexiones-pies-elevados',
+        cues:['Pies en el cajón o el sofá: cuanto más alto, más pecho y hombro.',
+              'Cuerpo en una línea. Si la cadera cae, se acabó la serie.',
+              'Baja contando 3, sube en 1.'] },
+      { n:'Face pull con banda', pres:'3 x 15', descanso:60, tempo:3,
+        img:'c05-face-pull',
+        cues:['Tira hacia la frente y abre las manos al final.',
+              'Este es el que te endereza. No lo saltes aunque sea el menos lucido.',
+              'Despacio al volver: 3 segundos.'] },
+      { n:'Curl de bíceps', pres:'3 x 12', descanso:60, tempo:3,
+        img:'c06-curl-biceps',
+        cues:['Codo pegado al costado, quieto.',
+              'Sin balanceo de tronco: si lo necesitas, pesa demasiado.',
+              'Baja contando 3.'] },
+      { n:'Tríceps sobre la cabeza', pres:'3 x 12', descanso:60, tempo:3,
+        img:'c07-triceps-sobre-cabeza',
+        cues:['Codos apuntando al techo y quietos.',
+              'Estira del todo arriba, sin bloquear de golpe.',
+              'Con banda: pisada o anclada abajo.'] },
+      { n:'Hollow hold', pres:'3 x 30 s', descanso:45, tiempo:30,
+        img:'c08-hollow-hold',
+        cues:['Lumbar pegada al suelo. Eso es todo el ejercicio.',
+              'Si la espalda se despega, sube las rodillas y acorta la palanca.',
+              'Respira. No aguantes el aire.'] },
+    ],
+    vuelta: ['Estiramiento de pecho en el marco de la puerta 30 s por lado',
+             'Dorsal colgado o apoyado 30 s por lado', 'Proteína en los 45 min siguientes'],
+  },
+
+  A: {
+    nombre: 'FUERZA A — Máxima',
+    dia: 'Jueves por la tarde',
+    desc: 'Carga alta, pocas repeticiones, descanso largo. Esta sesión no busca tamaño: busca economía.',
+    porque: 'La fuerza máxima no te hace lento, te hace económico: a la misma velocidad gastas menos '
+          + 'oxígeno porque cada zancada necesita un porcentaje menor de tu fuerza máxima. Es de lo '
+          + 'mejor documentado que hay para un corredor de fondo. Por eso van 5 repeticiones y no 15: '
+          + 'con 15 entrenas resistencia muscular, que ya te la da correr.',
+    cal: ['Bici o trote 5 min', 'Sentadilla sin peso x10 · zancada x8 por lado',
+          'Primera serie al 50 % para encontrar el gesto'],
+    ejs: [
+      { n:'Sentadilla trasera', pres:'4 x 5 @ 80-85 %', descanso:180, tempo:4,
+        img:'a01-sentadilla-trasera',
+        cues:['Baja hasta que el muslo quede paralelo, no más si la espalda se redondea.',
+              'Rodilla en línea con el pie, sin colapsar hacia dentro.',
+              'Si la 4ª serie no puede ser igual que la 1ª, el peso era demasiado.'] },
+      { n:'Peso muerto rumano', pres:'3 x 6 @ 75-80 %', descanso:150, tempo:4,
+        img:'a02-peso-muerto-rumano',
+        cues:['Es una bisagra de cadera, no una sentadilla: la cadera va atrás.',
+              'Rodilla casi recta y espalda plana todo el recorrido.',
+              'Para cuando notes el isquio tenso, no cuando la barra toque el suelo.'] },
+      { n:'Zancada con mancuernas', pres:'3 x 8 por pierna', descanso:120, tempo:4,
+        img:'a03-zancada-mancuernas',
+        cues:['Tronco vertical. El que baja es el cuerpo, no el pecho hacia delante.',
+              'La rodilla de atrás casi al suelo.',
+              'Empuja con el talón de delante para subir.'] },
+      { n:'Gemelo a una pierna', pres:'3 x 12', descanso:90, tempo:3,
+        img:'a04-gemelo-una-pierna',
+        cues:['Recorrido completo: abajo del todo, arriba del todo.',
+              'Esto es tendón de Aquiles, y el tendón es lo que te devuelve energía.',
+              'Lento al bajar: 3 segundos.'] },
+      { n:'Plancha frontal', pres:'3 x 45 s', descanso:45, tiempo:45,
+        img:'a05-plancha-frontal',
+        cues:['Glúteo apretado y costillas abajo.',
+              'Si la cadera sube o cae, se acabó: el tiempo no cuenta si la línea se rompe.'] },
+      { n:'Dead bug', pres:'3 x 10 por lado', descanso:45, tempo:4,
+        img:'a06-dead-bug',
+        cues:['Lumbar pegada al suelo todo el rato. Es el único criterio.',
+              'Brazo y pierna contrarios, despacio.',
+              'Exhala al estirar.'] },
+    ],
+    vuelta: ['Bici o caminar 5 min', 'Estiramiento 5 min', 'Proteína en los 30 min siguientes'],
+  },
+
+  B: {
+    nombre: 'FUERZA B — Pliometría y core',
+    dia: 'Domingo por la tarde',
+    desc: 'Salto y rebote. Calidad de gesto por encima de todo: si la técnica se degrada, se corta la serie.',
+    porque: 'La pliometría le enseña al tendón a devolver energía en vez de absorberla, y eso se nota '
+          + 'en el ritmo sin que suba la frecuencia cardiaca. Es la otra mitad de la economía, la que '
+          + 'no da la fuerza máxima. Va el domingo porque ya es el día neuromuscular: las cuestas de '
+          + 'la mañana van en la misma dirección.',
+    cal: ['Trote 5 min', 'Skipping A y B 2 x 20 m cada uno',
+          'Saltos a la comba o en el sitio 30 s, suaves'],
+    ejs: [
+      { n:'Salto al cajón', pres:'4 x 5 (40-50 cm)', descanso:120, tempo:5,
+        img:'b01-salto-cajon',
+        cues:['Sube saltando, BAJA CAMINANDO. La bajada no es parte del ejercicio.',
+              'Aterriza suave y completo, no de puntillas y encogido.',
+              'Si el salto baja de altura, la serie se acabó.'] },
+      { n:'Salto con contramovimiento', pres:'3 x 6', descanso:120, tempo:4,
+        img:'b02-salto-contramovimiento',
+        cues:['Baja rápido y sube más rápido: el rebote es el ejercicio.',
+              'Brazos arriba, llega lo más alto que puedas.',
+              'Cae y amortigua. No encadenes saltos.'] },
+      { n:'Bounding / multisaltos', pres:'4 x 20 m', descanso:120, tempo:8,
+        img:'b03-bounding',
+        cues:['Zancadas exageradas, buscando distancia en cada apoyo.',
+              'Brazos amplios y coordinados.',
+              'En césped o tierra si puedes.'] },
+      { n:'Peso muerto a una pierna', pres:'3 x 8 por pierna', descanso:90, tempo:4,
+        img:'b04-peso-muerto-una-pierna',
+        cues:['La pierna libre se estira atrás como un balancín.',
+              'Cadera cerrada: no la abras hacia el techo.',
+              'Esto es equilibrio y glúteo, no peso. Empieza sin carga.'] },
+      { n:'Puente de glúteo a una pierna', pres:'3 x 12', descanso:60, tempo:3,
+        img:'b05-puente-gluteo',
+        cues:['Sube desde el glúteo, no desde la lumbar.',
+              'Pausa 1 s arriba.',
+              'La otra pierna estirada o la rodilla al pecho.'] },
+      { n:'Pallof press', pres:'3 x 10 por lado', descanso:60, tempo:4,
+        img:'b06-pallof-press',
+        cues:['La banda tira de lado y tú no dejas que te gire. Eso es todo.',
+              'Estira los brazos al frente despacio.',
+              'Si el tronco rota, acércate al anclaje.'] },
+      { n:'Plancha lateral', pres:'3 x 30 s por lado', descanso:45, tiempo:30,
+        img:'b07-plancha-lateral',
+        cues:['Cadera arriba y en línea. Nada de caerse hacia atrás.',
+              'Hombro justo encima del codo.'] },
+    ],
+    vuelta: ['Caminar 5 min', 'Estiramiento de isquios y gemelos 6 min',
+             'Proteína en los 30 min siguientes'],
+  },
+};
+
+/* ============================================================================
+   ESTADO Y UTILIDADES
+   ========================================================================= */
+const $ = (s, r) => (r || document).querySelector(s);
+const vista = $('#vista');
+let actual = null, guia = null;
+
+function leerCarga(sk, i){
+  try { return localStorage.getItem(`fza:${sk}:${i}`) || ''; } catch(e){ return ''; }
+}
+function guardarCarga(sk, i, v){
+  try { localStorage.setItem(`fza:${sk}:${i}`, v); } catch(e){}
+}
+function leerPref(k, def){
+  try { const v = localStorage.getItem('fza:pref:' + k); return v === null ? def : v === '1'; }
+  catch(e){ return def; }
+}
+function guardarPref(k, v){
+  try { localStorage.setItem('fza:pref:' + k, v ? '1' : '0'); } catch(e){}
+}
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const mmss = (s) => `${Math.floor(s/60)}:${String(Math.max(0, s % 60)).padStart(2,'0')}`;
+
+/* ---- voz y pitidos ---- */
+let vozOn = leerPref('voz', true), audioCtx = null;
+function decir(t){
+  if (!vozOn || !('speechSynthesis' in window)) return;
+  try {
+    const u = new SpeechSynthesisUtterance(t);
+    u.lang = 'es-MX'; u.rate = 1.02;
+    const vs = speechSynthesis.getVoices() || [];
+    const v = vs.find((x) => /es[-_]MX/i.test(x.lang)) || vs.find((x) => /^es/i.test(x.lang));
+    if (v) u.voice = v;
+    speechSynthesis.cancel();
+    speechSynthesis.speak(u);
+  } catch(e){}
+}
+function pitido(hz, ms){
+  if (!vozOn) return;
+  try {
+    audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+    const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+    o.frequency.value = hz; o.type = 'sine';
+    g.gain.setValueAtTime(0.14, audioCtx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + ms/1000);
+    o.connect(g); g.connect(audioCtx.destination);
+    o.start(); o.stop(audioCtx.currentTime + ms/1000);
+  } catch(e){}
+}
+
+/* ============================================================================
+   VISTA 1 — las tres sesiones
+   ========================================================================= */
+function pintarLista(){
+  actual = null; guia = null;
+  const orden = ['C','A','B'];
+  vista.innerHTML = `<div class="sesiones">` + orden.map((k) => {
+    const s = SESIONES[k];
+    const n = s.ejs.length;
+    const min = Math.round(s.ejs.reduce((t,e) => {
+      const series = parseInt(e.pres, 10) || 3;
+      const trab = e.tiempo || Math.round((parseInt(e.pres.match(/x\s*(\d+)/)?.[1], 10) || 10) * (e.tempo || 3.5));
+      return t + series * (trab + e.descanso);
+    }, 0) / 60) + 10;
+    return `<button class="tarj ${k === 'C' ? 'c' : ''}" data-s="${k}">
+      <div class="tarj-t">
+        <div class="tarj-dia">${esc(s.dia)}</div>
+        <div class="tarj-n">${esc(s.nombre)}</div>
+        <div class="tarj-d">${esc(s.desc)}</div>
+      </div>
+      <div class="tarj-m">${n} ejercicios<br>~${min} min</div>
+    </button>`;
+  }).join('') + `</div>`;
+  vista.querySelectorAll('[data-s]').forEach((b) =>
+    b.addEventListener('click', () => pintarSesion(b.dataset.s)));
+}
+
+/* ============================================================================
+   VISTA 2 — detalle de una sesión
+   ========================================================================= */
+function pintarSesion(k){
+  const s = SESIONES[k]; actual = k;
+  vista.innerHTML = `
+    <button class="volver">← las tres sesiones</button>
+    <div class="cab" style="border-bottom-width:1px; margin-top:14px">
+      <div class="eyebrow">${esc(s.dia)}</div>
+      <h1 style="font-size:clamp(26px,5.5vw,36px)">${esc(s.nombre)}</h1>
+      <p>${esc(s.desc)}</p>
+    </div>
+    <div class="aviso" style="margin-top:18px"><b>Por qué esta sesión existe.</b> ${esc(s.porque)}</div>
+    <div style="margin-top:18px" class="fila">
+      <button class="btn" id="empezar">Empezar sesión guiada</button>
+    </div>
+    <div style="margin-top:22px; display:flex; flex-direction:column; gap:14px">
+      <div class="bloque">
+        <div class="sec-t">Calentamiento</div>
+        <ul class="ej-cue" style="padding-left:17px">${s.cal.map((c) => `<li>${esc(c)}</li>`).join('')}</ul>
+      </div>
+      <div class="bloque">
+        <div class="sec-t">${s.ejs.length} ejercicios</div>
+        ${s.ejs.map((e, i) => `
+          <div class="ej">
+            <img class="figim" src="fuerza_img/${e.img}.webp" loading="lazy"
+                 alt="${esc(e.n)}: posición inicial y posición final">
+            <div class="ej-cuerpo">
+              <div class="ej-n">${esc(e.n)}</div>
+              <div class="ej-pres">${esc(e.pres)} · descanso ${mmss(e.descanso)}</div>
+              <ul class="ej-cue">${e.cues.map((c) => `<li>${esc(c)}</li>`).join('')}</ul>
+              <div class="ej-carga">
+                <label for="carga-${k}-${i}">Carga</label>
+                <input id="carga-${k}-${i}" data-i="${i}" value="${esc(leerCarga(k, i))}"
+                       placeholder="banda roja / 12 kg" autocomplete="off">
+              </div>
+            </div>
+          </div>`).join('')}
+      </div>
+      <div class="bloque">
+        <div class="sec-t">Vuelta a la calma</div>
+        <ul class="ej-cue" style="padding-left:17px">${s.vuelta.map((c) => `<li>${esc(c)}</li>`).join('')}</ul>
+      </div>
+    </div>`;
+  $('.volver', vista).addEventListener('click', pintarLista);
+  $('#empezar', vista).addEventListener('click', () => iniciarGuia(k));
+  vista.querySelectorAll('.ej-carga input').forEach((inp) =>
+    inp.addEventListener('input', () => guardarCarga(k, inp.dataset.i, inp.value)));
+}
+
+/* ============================================================================
+   VISTA 3 — modo guiado
+   Construye una lista plana de pasos (serie de trabajo / descanso) y la recorre
+   con un solo temporizador. Un paso de trabajo por repeticiones se puede cerrar
+   a mano con el botón grande; si "manos libres" está puesto, también se cierra
+   solo con el tempo estimado.
+   ========================================================================= */
+function construirPasos(k){
+  const s = SESIONES[k], pasos = [];
+  s.ejs.forEach((e, i) => {
+    const series = parseInt(e.pres, 10) || 3;
+    const reps = parseInt(e.pres.match(/x\s*(\d+)/)?.[1], 10) || null;
+    const porLado = /por lado|por pierna/.test(e.pres);
+    for (let n = 1; n <= series; n++){
+      pasos.push({ tipo:'trabajo', ej:e, i, serie:n, series, reps, porLado,
+                   seg: e.tiempo || (reps ? Math.round(reps * (e.tempo || 3.5) * (porLado ? 2 : 1)) : 40),
+                   cronometrado: !!e.tiempo });
+      const ultima = (n === series) && (i === s.ejs.length - 1);
+      if (!ultima) pasos.push({ tipo:'descanso', ej:e, i, seg:e.descanso,
+                                siguiente: n < series ? `serie ${n+1} de ${series}` : 'ejercicio nuevo' });
+    }
+  });
+  return pasos;
+}
+
+function iniciarGuia(k){
+  const pasos = construirPasos(k);
+  guia = { k, pasos, idx:0, resto:pasos[0].seg, pausa:false, manos:leerPref('manos', true), t0:Date.now() };
+  vista.innerHTML = `<div class="guia" id="g"></div>`;
+  pintarGuia(); anunciar();
+  clearInterval(guia.timer);
+  guia.timer = setInterval(tic, 1000);
+}
+
+function pasoActual(){ return guia.pasos[guia.idx]; }
+
+function anunciar(){
+  const p = pasoActual();
+  if (!p) return;
+  if (p.tipo === 'trabajo'){
+    const carga = leerCarga(guia.k, p.i);
+    let t = `${p.ej.n}. Serie ${p.serie} de ${p.series}. `;
+    t += p.cronometrado ? `${p.seg} segundos. ` : `${p.reps || 10} repeticiones${p.porLado ? ' por lado' : ''}. `;
+    if (carga) t += `Carga: ${carga}. `;
+    decir(t + 'Vamos.');
+    pitido(880, 140);
+  } else {
+    decir(`Descanso ${p.seg >= 60 ? Math.round(p.seg/60) + ' minuto' + (p.seg >= 120 ? 's' : '') : p.seg + ' segundos'}.`);
+    pitido(440, 180);
+  }
+}
+
+function avanzar(){
+  guia.idx++;
+  if (guia.idx >= guia.pasos.length){ terminar(); return; }
+  guia.resto = pasoActual().seg;
+  pintarGuia(); anunciar();
+}
+
+function tic(){
+  if (!guia || guia.pausa) return;
+  const p = pasoActual();
+  if (!p) return;
+  const corre = p.tipo === 'descanso' || p.cronometrado || guia.manos;
+  if (!corre) { pintarGuia(); return; }
+  guia.resto--;
+  if (guia.resto === 3 || guia.resto === 2 || guia.resto === 1) pitido(660, 90);
+  if (guia.resto <= 0){ avanzar(); return; }
+  pintarGuia();
+}
+
+function pintarGuia(){
+  const g = $('#g'); if (!g) return;
+  const p = pasoActual(); if (!p) return;
+  const s = SESIONES[guia.k];
+  const hechos = guia.pasos.slice(0, guia.idx).filter((x) => x.tipo === 'trabajo').length;
+  const total = guia.pasos.filter((x) => x.tipo === 'trabajo').length;
+  const pct = Math.round((guia.idx / guia.pasos.length) * 100);
+  const trans = Math.round((Date.now() - guia.t0) / 1000);
+  const esc_ = p.tipo === 'descanso';
+  const carga = leerCarga(guia.k, p.i);
+  const sig = guia.pasos[guia.idx + 1];
+
+  g.innerHTML = `
+    <div class="g-top">
+      <span>${esc(s.nombre)}</span>
+      <span>serie ${hechos + (esc_ ? 0 : 1)} / ${total} · ${mmss(trans)}</span>
+    </div>
+    <div class="g-barra"><i style="width:${pct}%"></i></div>
+    <div class="g-fase ${esc_ ? 'descanso' : ''}">${esc_ ? 'Descanso' : `Serie ${p.serie} de ${p.series}`}</div>
+    <div class="g-n">${esc(esc_ ? 'Respira' : p.ej.n)}</div>
+    <div class="g-pres">${esc_
+      ? `Luego: ${esc(p.ej.n)} — ${esc(p.siguiente)}`
+      : esc(p.cronometrado ? `${p.seg} s` : `${p.reps || 10} repeticiones${p.porLado ? ' por lado' : ''}`)
+        + (carga ? ` · ${esc(carga)}` : '')}</div>
+    <div class="g-mid">
+      <div class="g-reloj ${esc_ ? 'descanso' : ''}">
+        <strong>${mmss(Math.max(0, guia.resto))}</strong>
+        <span>${esc_ ? 'hasta la siguiente serie' : (p.cronometrado || guia.manos ? 'de trabajo' : 'cuenta libre')}</span>
+      </div>
+      <div class="g-fig">
+        <img src="fuerza_img/${p.ej.img}.webp" alt="${esc(p.ej.n)}: posición inicial y final">
+      </div>
+    </div>
+    ${esc_ ? '' : `<ul class="g-cues">${p.ej.cues.map((c) => `<li>${esc(c)}</li>`).join('')}</ul>`}
+    <div class="fila">
+      <button class="btn" id="hecho">${esc_ ? 'Saltar el descanso' : 'Serie hecha'}</button>
+      <button class="btn sec" id="pausa">${guia.pausa ? 'Seguir' : 'Pausa'}</button>
+      <button class="btn sec" id="salir">Salir</button>
+    </div>
+    <div class="interr">
+      <label><input type="checkbox" id="cvoz" ${vozOn ? 'checked' : ''}> voz y pitidos</label>
+      <label><input type="checkbox" id="cmanos" ${guia.manos ? 'checked' : ''}> manos libres</label>
+    </div>
+    ${sig ? `<div class="g-sig">Después: <b>${esc(sig.tipo === 'descanso' ? 'descanso ' + mmss(sig.seg) : sig.ej.n + ' — serie ' + sig.serie)}</b></div>` : ''}`;
+
+  $('#hecho', g).addEventListener('click', avanzar);
+  $('#pausa', g).addEventListener('click', () => { guia.pausa = !guia.pausa; pintarGuia(); });
+  $('#salir', g).addEventListener('click', () => {
+    clearInterval(guia.timer); try{ speechSynthesis.cancel(); }catch(e){} pintarSesion(guia.k);
+  });
+  $('#cvoz', g).addEventListener('change', (ev) => { vozOn = ev.target.checked; guardarPref('voz', vozOn); });
+  $('#cmanos', g).addEventListener('change', (ev) => {
+    guia.manos = ev.target.checked; guardarPref('manos', guia.manos); pintarGuia();
+  });
+}
+
+function terminar(){
+  clearInterval(guia.timer);
+  const s = SESIONES[guia.k], mins = Math.round((Date.now() - guia.t0) / 60000);
+  decir('Sesión terminada. Buen trabajo.');
+  pitido(1040, 260);
+  vista.innerHTML = `
+    <div class="fin">
+      <h3>${esc(s.nombre)} — hecha</h3>
+      <p>${mins} minutos. ${esc(s.vuelta[0])}, y proteína en los 30-45 min siguientes.</p>
+    </div>
+    <div class="fila" style="margin-top:16px">
+      <button class="btn sec" id="otra">Volver a las sesiones</button>
+    </div>`;
+  $('#otra', vista).addEventListener('click', pintarLista);
+}
+
+/* arranque */
+if ('speechSynthesis' in window) { try { speechSynthesis.getVoices(); } catch(e){} }
+pintarLista();
+</script>

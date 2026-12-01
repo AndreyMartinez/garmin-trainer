@@ -1,4 +1,4 @@
-<title>Bitácora Sub-16</title>
+<title>Bitácora de entrenamiento</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
@@ -223,8 +223,8 @@ td.num{font-family:var(--f-mono); font-variant-numeric:tabular-nums; white-space
 <div class="envoltura">
 
   <header class="cabecera">
-    <div class="encabezado-eyebrow" id="eyebrow">Proyecto Sub-16 · CDMX 2,240 m · Reforma 24 ene 2027</div>
-    <h1>Bitácora Sub-16</h1>
+    <div class="encabezado-eyebrow" id="eyebrow">CDMX 2,240 m</div>
+    <h1>Bitácora de entrenamiento</h1>
     <div class="cabecera-meta">
       <span>Actualizado <b id="meta-generado">—</b></span>
       <span>Ventana <b id="meta-ventana">—</b></span>
@@ -317,6 +317,14 @@ const fmtFecha = (iso) => { const [a,m,d]=iso.split('-'); return `${d}/${m}`; };
 const esc = (t) => String(t??'').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
 /* ---------- cabecera ---------- */
+/* El eyebrow se deriva de la carrera objetivo: escrito a mano se quedo con una fecha
+   vieja un mes y medio despues de que el bloque se replanificara. */
+if (DATOS.carrera && DATOS.carrera.fecha){
+  const MES = ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+  const [aa,mm,dd] = DATOS.carrera.fecha.split('-');
+  document.getElementById('eyebrow').textContent =
+    `CDMX 2,240 m · 5K ${+dd} ${MES[+mm-1]} ${aa}`;
+}
 document.getElementById('meta-generado').textContent = DATOS.generado.replace('T',' ').slice(0,16);
 document.getElementById('meta-ventana').textContent  = `${DATOS.desde} → ${DATOS.hasta}`;
 document.getElementById('meta-cobertura').textContent= DATOS.cobertura_desde;
