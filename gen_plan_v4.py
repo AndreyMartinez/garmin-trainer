@@ -175,6 +175,33 @@ PM = {
          "Plancha lateral 3 x 30 s por lado",
          "→ PLAN B sin gimnasio: todo esto sale en un parque, sin material.",
          "→ bici o caminar 5 min + estiramiento 5 min + proteína en 30 min"]),
+  # FUERZA C — anadida el 30-nov-2026 a peticion suya: "si hay dias que quiero subir como
+ # fuerza, un poquito para marcarme, para ponerme un poquito mas grande y tambien tener
+ # potencia". Es la UNICA sesion del bloque que busca tamano, y por eso es solo tren
+ # superior y tronco.
+ #
+ # El razonamiento: masa en las piernas se carga 5 km el dia de la carrera y no compra
+ # economia; masa en espalda, pecho y hombro casi no cuesta y sostiene la postura cuando
+ # llega el cansancio. Ademas "marcarse" es sobre todo composicion corporal, no hipertrofia:
+ # a su volumen de carrera la definicion sale del lado de la grasa, no del musculo. Asi que
+ # lo que quiere marcar se entrena aqui y no toca nada de lo que decide el 5K.
+ #
+ # Va en LUNES por la tarde, y eso contradice en apariencia la regla de "nunca lunes,
+ # miercoles ni viernes" escrita arriba. No la contradice: esa regla existe porque la fuerza
+ # de PIERNA cerca de un dia de calidad se la come. Esta sesion no toca las piernas, asi que
+ # el martes amanece intacto. En casa, ademas, no depende del gimnasio.
+ 'FC': ("FUERZA C — Tren superior e hipertrofia (40 min) · en casa",
+        ["Bandas y mini gym. Guia cronometrada y con voz: https://claude.ai/artifact/UmLDz8h6ZEegjWpuaj3XKW",
+         "Es la unica sesion que busca TAMANO, y por eso es solo tren superior: nada aqui "
+         "compromete el martes ni el jueves.",
+         "Remo con banda 4 x 10-12",
+         "Press de pecho 3 x 10-12 · Press militar de pie 3 x 8-10",
+         "Flexiones con pies elevados 3 series dejando 2 en el tanque",
+         "Face pull con banda 3 x 15 — el que te endereza, no lo saltes",
+         "Curl de biceps 3 x 12 · Triceps sobre la cabeza 3 x 12",
+         "Hollow hold 3 x 30 s",
+         "→ 8-12 repeticiones y parar a 1-2 de fallar. Si llegas a 12 limpias, sube la carga.",
+         "→ proteina en los 45 min siguientes"]),
  'MOV': (f"Movilidad 15 min · opcional en {GYM}",
          ["Solo movilidad y estiramiento. Cero carga.",
           f"Es el tercer día de {GYM} si lo quieres usar, pero sin tocar peso: "
@@ -324,9 +351,14 @@ def colocar_fuerza(spec):
     margen existe para recolocar, no para meter una tercera.
     """
     for d in spec:
-        if d['pm'] in ('FA', 'FB'):
+        if d['pm'] in ('FA', 'FB', 'FC'):
             d['pm'] = None
-    jue, dom = spec[3], spec[6]
+    lun, jue, dom = spec[0], spec[3], spec[6]
+    # FUERZA C va el lunes: es tren superior, no toca piernas y se hace en casa, asi que ni
+    # depende del gimnasio ni le quita nada al martes. Es tambien la cuarta jornada doble de
+    # la semana — ver la regla de las dobles en REGLAS.
+    if not lun['pm'] and lun['t'] in ('rec', 'base'):
+        lun['pm'] = 'FC'
     # El fondo se mudo al jueves (ver carga_al_centro) y el gimnasio solo esta reservado
     # jueves y domingo, asi que la maxima no se puede llevar a otro dia: o convive con el
     # fondo o no hay. Convive mientras el fondo sea corto; a partir de 13 km, un fondo por
@@ -1255,6 +1287,20 @@ def resolver_pm(cod):
 
 
 REGLAS = [
+ "LAS DOBLES SE GANAN, NO SE PROGRAMAN. Pedido el 30-nov-2026: \"empezar a sumar un dia a "
+ "doble jornada, 2, 3, a ver como nos llega a ir\". Primero el dato que casi nadie se dice: YA "
+ "tienes cuatro jornadas dobles — jueves (FUERZA A), domingo (FUERZA B), viernes (movilidad) y "
+ "ahora lunes (FUERZA C). Lo que falta por anadir no es una doble, es una segunda CARRERA, y esa "
+ "es otra cosa. La escalera, y cada peldano con su condicion medida en analisis.json: "
+ "(1) AHORA: cuatro dobles, ninguna de ellas corriendo. "
+ "(2) SEGUNDA CARRERA FACIL, 5-6 km en Z1 por la tarde, cuando hayas cerrado 6 de 7 dias "
+ "TRES semanas seguidas. Hoy vas por 4 de 7, asi que el peldano no esta. Va en martes o "
+ "miercoles, nunca el dia del fondo. El codigo ya existe: DOB:<km>. "
+ "(3) SEGUNDA CARRERA EN UN SEGUNDO DIA cuando la primera lleve cuatro semanas saliendo. "
+ "(4) El DOBLE UMBRAL (dos sesiones de calidad el mismo dia) NO entra en este bloque, y la "
+ "regla de abajo explica por que: tu historico dice 5-6 sesiones por semana, no 8. "
+ "El orden importa: anadir una segunda sesion antes de que la primera ocurra de verdad no suma "
+ "volumen, reparte el que ya falta. El limitante hoy es la adherencia, no el techo de carga.",
  "EL AVANCE SE MIDE EN RITMO A FC IGUALADA, NO EN UN TIEMPO. Pedido el 30-nov-2026: \"ya no quiero pensar tanto en un objetivo de tiempo, sino en como va avanzando todo\". La unica comparacion valida entre dos semanas con terreno distinto es el ritmo ajustado por pendiente a la misma FC. Un ritmo mas rapido con la FC por encima del techo no es progreso, es otra sesion; un ritmo mas lento con la FC en su banda no es un fallo. El tiempo de 5K es una consecuencia y se mide el dia del test.",
  "REGLA DEL TECHO — cada sesión tiene un techo de FC. Pasarlo más de 3 lpm durante más de 1 minuto "
  "INVALIDA la sesión, aunque el ritmo sea bueno. El bloque pasado se perdió por esto: 6x400 a 72.5 s "

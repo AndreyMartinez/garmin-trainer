@@ -357,3 +357,58 @@ protocolo, y la llamada de atención es la del dato, no la moral:
    se debe leer como tal: es un dato que no se puede usar. Déjalo escrito en el informe.
 4. **No moralices y no lo cuentes como incumplimiento.** Es información que dio él para que
    el plan la use, y usarla bien es responderle qué cuesta y qué se mueve.
+
+---
+
+# Añadido el 30-nov-2026 — fuerza, hipertrofia y la escalera de las dobles
+
+## FUERZA C, y por qué es solo tren superior
+
+Pidió: *«si hay días que quiero subir como fuerza, un poquito para marcarme, para ponerme un
+poquito más grande y también tener potencia»*. Entra `FUERZA C` (lunes por la tarde, en casa
+con bandas y mini gym), y es la **única sesión del bloque que busca tamaño**.
+
+Va solo al tren superior y al tronco, y la razón es económica: masa en las piernas se carga
+5 km el día de la carrera y no compra economía; masa en espalda, pecho y hombro casi no
+cuesta y sostiene la postura cuando llega el cansancio. Además **«marcarse» es sobre todo
+composición corporal, no hipertrofia**: a su volumen de carrera la definición sale del lado
+de la grasa, no del músculo. Hay que decírselo así si vuelve a salir el tema, sin adornarlo.
+
+Va en lunes, y eso contradice **en apariencia** la regla de «nunca lunes, miércoles ni
+viernes» del bloque de fuerza. No la contradice: esa regla existe porque la fuerza de
+**pierna** cerca de un día de calidad se la come. FUERZA C no toca las piernas, así que el
+martes amanece intacto.
+
+Las otras dos no cambian de intención y no hay que confundirlas con esta:
+
+| sesión | día | qué busca | por qué |
+|---|---|---|---|
+| **A — Máxima** | jueves | economía | a la misma velocidad, cada zancada pide un % menor de tu fuerza máxima |
+| **B — Pliometría** | domingo | rebote | enseña al tendón a devolver energía en vez de absorberla |
+| **C — Tren superior** | lunes | tamaño y postura | lo único que busca volumen, y donde no cuesta |
+
+La guía cronometrada y con voz de las tres está en
+<https://claude.ai/artifact/UmLDz8h6ZEegjWpuaj3XKW>. Las cargas las guarda el navegador de
+su dispositivo, no el repositorio.
+
+## La escalera de las dobles
+
+Pidió pensar en *«empezar a sumar un día a doble jornada, 2 días, 3, a ver cómo nos llega a
+ir»*. El dato que hay que darle primero: **ya tiene cuatro jornadas dobles** — jueves
+(FUERZA A), domingo (FUERZA B), viernes (movilidad) y ahora lunes (FUERZA C). Lo que falta
+por añadir no es una doble, es una **segunda carrera**, y eso es otra cosa.
+
+La escalera, con la condición de cada peldaño medida en `analisis.json`:
+
+1. **Ahora** — cuatro dobles, ninguna de ellas corriendo.
+2. **Segunda carrera fácil** (5-6 km en Z1 por la tarde) cuando haya cerrado **6 de 7 días
+   tres semanas seguidas**. El 23-29 de noviembre fueron 4 de 7, así que el peldaño no está.
+   Va en martes o miércoles, **nunca el día del fondo**. El código ya existe: `DOB:<km>`.
+3. **Segunda carrera en un segundo día** cuando la primera lleve cuatro semanas saliendo.
+4. **Doble umbral** — no entra en este bloque. Su histórico dice 5-6 sesiones por semana, no
+   8, y un plan con dobles de calidad se ejecuta como un plan sin ellas y deforma la semana.
+
+**El orden importa y hay que sostenerlo:** añadir una segunda sesión antes de que la primera
+ocurra de verdad no suma volumen, reparte el que ya falta. El limitante hoy es la
+adherencia, no el techo de carga. Cada semana, al cerrar, **di en qué peldaño está** y qué
+le falta exactamente para el siguiente.
