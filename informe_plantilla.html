@@ -317,6 +317,14 @@ const fmtFecha = (iso) => { const [a,m,d]=iso.split('-'); return `${d}/${m}`; };
 const esc = (t) => String(t??'').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
 /* ---------- cabecera ---------- */
+/* El eyebrow se deriva de la carrera objetivo: escrito a mano se quedo con una fecha
+   vieja un mes y medio despues de que el bloque se replanificara. */
+if (DATOS.carrera && DATOS.carrera.fecha){
+  const MES = ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+  const [aa,mm,dd] = DATOS.carrera.fecha.split('-');
+  document.getElementById('eyebrow').textContent =
+    `Proyecto Sub-16 · CDMX 2,240 m · 5K ${+dd} ${MES[+mm-1]} ${aa}`;
+}
 document.getElementById('meta-generado').textContent = DATOS.generado.replace('T',' ').slice(0,16);
 document.getElementById('meta-ventana').textContent  = `${DATOS.desde} → ${DATOS.hasta}`;
 document.getElementById('meta-cobertura').textContent= DATOS.cobertura_desde;

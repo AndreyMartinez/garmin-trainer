@@ -903,7 +903,8 @@ Zona: Z1 regenerativo (≤140)","[VC1]
 4. ⚑ En día fácil no hacen falta drills ni rectas. El trote es el calentamiento.","Rodaje base + 4 rectas
 Volumen: 7 km
 Ritmo: 4:43-5:10
-Zona: Z2 base aerobica (141-152)","[VC1]
+Zona: Z2 base aerobica (141-152)
+Descanso: 90 s CAMINANDO entre rectas · FC por debajo de 140 antes de la siguiente","[VC1]
 1. Bajar el ritmo naturalmente los últimos 5 min
 2. Caminar 3 min
 3. Estiramiento suave 30 s c/u: isquios · cuádriceps · gemelo · sóleo · flexor de cadera · glúteo",,"Rutina diaria (8 min): movilidad de tobillo 2' · 90/90 de cadera 2' · puente de glúteo x15 · plancha 45"" · respiración diafragmática 2'",4 rectas solo para despertar el gesto. Nada de intensidad todavía.
@@ -962,7 +963,8 @@ Zona: Z1 regenerativo (≤140)","[VC1]
 4. ⚑ En día fácil no hacen falta drills ni rectas. El trote es el calentamiento.","Rodaje base + 6 rectas
 Volumen: 8 km
 Ritmo: 4:43-5:10
-Zona: Z2 base aerobica (141-152)","[VC1]
+Zona: Z2 base aerobica (141-152)
+Descanso: 90 s CAMINANDO entre rectas · FC por debajo de 140 antes de la siguiente","[VC1]
 1. Bajar el ritmo naturalmente los últimos 5 min
 2. Caminar 3 min
 3. Estiramiento suave 30 s c/u: isquios · cuádriceps · gemelo · sóleo · flexor de cadera · glúteo",,"Rutina diaria (8 min): movilidad de tobillo 2' · 90/90 de cadera 2' · puente de glúteo x15 · plancha 45"" · respiración diafragmática 2'","Vuelve la fuerza. Pesado: 4x5 al 80-85%. La fuerza máxima no te hace lento, te hace económico."
@@ -1086,10 +1088,11 @@ Descanso: 1 min de trote entre repeticiones.","[VC2]
 4. ⚑ En día fácil no hacen falta drills ni rectas. El trote es el calentamiento.","Rodaje base + 6 rectas
 Volumen: 9 km
 Ritmo: 4:43-5:10
-Zona: Z2 base aerobica (141-152)","[VC1]
+Zona: Z2 base aerobica (141-152)
+Descanso: 90 s CAMINANDO entre rectas · FC por debajo de 140 antes de la siguiente","[VC1]
 1. Bajar el ritmo naturalmente los últimos 5 min
 2. Caminar 3 min
-3. Estiramiento suave 30 s c/u: isquios · cuádriceps · gemelo · sóleo · flexor de cadera · glúteo",,"Rutina diaria (8 min): movilidad de tobillo 2' · 90/90 de cadera 2' · puente de glúteo x15 · plancha 45"" · respiración diafragmática 2'","El grueso del volumen vive aquí. FC techo 152. Terminar con 6 rectas de 100 m en progresión, vuelta caminando."
+3. Estiramiento suave 30 s c/u: isquios · cuádriceps · gemelo · sóleo · flexor de cadera · glúteo",,"Rutina diaria (8 min): movilidad de tobillo 2' · 90/90 de cadera 2' · puente de glúteo x15 · plancha 45"" · respiración diafragmática 2'","El grueso del volumen vive aquí. FC techo 152. Terminar con 6 rectas de 100 m en progresión y 90 s CAMINANDO entre ellas: el paso lo cierra el reloj, no tú."
 2026-10-08,Jueves,Semana 2 · Primer sub-umbral real,Fase 1: Recalibración y base,TEMPO CONTINUO,11 km total,20 min continuos a 4:01-4:41,Z3 umbral aerobico (lt1) (153-174),"[C2]
 1. Movilidad dinámica 5 min
 2. Trote progresivo 15-18 min terminando en 4:43-5:10. FC no debe pasar 152
@@ -1199,10 +1202,11 @@ Descanso: 1 min de trote.","[VC2]
 4. ⚑ En día fácil no hacen falta drills ni rectas. El trote es el calentamiento.","Rodaje base + 6 rectas
 Volumen: 10 km
 Ritmo: 4:43-5:10
-Zona: Z2 base aerobica (141-152)","[VC1]
+Zona: Z2 base aerobica (141-152)
+Descanso: 90 s CAMINANDO entre rectas · FC por debajo de 140 antes de la siguiente","[VC1]
 1. Bajar el ritmo naturalmente los últimos 5 min
 2. Caminar 3 min
-3. Estiramiento suave 30 s c/u: isquios · cuádriceps · gemelo · sóleo · flexor de cadera · glúteo",,"Rutina diaria (8 min): movilidad de tobillo 2' · 90/90 de cadera 2' · puente de glúteo x15 · plancha 45"" · respiración diafragmática 2'","El grueso del volumen vive aquí. FC techo 152. Terminar con 6 rectas de 100 m en progresión, vuelta caminando."
+3. Estiramiento suave 30 s c/u: isquios · cuádriceps · gemelo · sóleo · flexor de cadera · glúteo",,"Rutina diaria (8 min): movilidad de tobillo 2' · 90/90 de cadera 2' · puente de glúteo x15 · plancha 45"" · respiración diafragmática 2'","El grueso del volumen vive aquí. FC techo 152. Terminar con 6 rectas de 100 m en progresión y 90 s CAMINANDO entre ellas: el paso lo cierra el reloj, no tú."
 2026-10-15,Jueves,Semana 3 · Validación del umbral,Fase 1: Recalibración y base,UMBRAL CONTINUO,13 km total,2 x 12 min a 3:48-3:59,Z4 sub-umbral (175-182),"[C2]
 1. Movilidad dinámica 5 min
 2. Trote progresivo 15-18 min terminando en 4:43-5:10. FC no debe pasar 152
@@ -1319,10 +1323,11 @@ Descanso: 1 min de trote.","[VC2]
 4. ⚑ En día fácil no hacen falta drills ni rectas. El trote es el calentamiento.","Rodaje base + 4 rectas
 Volumen: 8 km
 Ritmo: 4:43-5:10
-Zona: Z2 base aerobica (141-152)","[VC1]
+Zona: Z2 base aerobica (141-152)
+Descanso: 90 s CAMINANDO entre rectas · FC por debajo de 140 antes de la siguiente","[VC1]
 1. Bajar el ritmo naturalmente los últimos 5 min
 2. Caminar 3 min
-3. Estiramiento suave 30 s c/u: isquios · cuádriceps · gemelo · sóleo · flexor de cadera · glúteo",,"Rutina diaria (8 min): movilidad de tobillo 2' · 90/90 de cadera 2' · puente de glúteo x15 · plancha 45"" · respiración diafragmática 2'","El grueso del volumen vive aquí. FC techo 152. Terminar con 4 rectas de 100 m en progresión, vuelta caminando."
+3. Estiramiento suave 30 s c/u: isquios · cuádriceps · gemelo · sóleo · flexor de cadera · glúteo",,"Rutina diaria (8 min): movilidad de tobillo 2' · 90/90 de cadera 2' · puente de glúteo x15 · plancha 45"" · respiración diafragmática 2'","El grueso del volumen vive aquí. FC techo 152. Terminar con 4 rectas de 100 m en progresión y 90 s CAMINANDO entre ellas: el paso lo cierra el reloj, no tú."
 2026-10-22,Jueves,Semana 4 · DESCARGA + primer marcador,Fase 1: Recalibración y base,TEST D — 3000 m contrarreloj,10 km total,"A tope, parciales cada 400 m",máxima,"[C2]
 1. Movilidad dinámica 5 min
 2. Trote progresivo 15-18 min terminando en 4:43-5:10. FC no debe pasar 152
@@ -1414,10 +1419,11 @@ Descanso: 1 min de trote.","[VC2]
 4. ⚑ En día fácil no hacen falta drills ni rectas. El trote es el calentamiento.","Rodaje base + 6 rectas
 Volumen: 8 km
 Ritmo: 4:43-5:10
-Zona: Z2 base aerobica (141-152)","[VC1]
+Zona: Z2 base aerobica (141-152)
+Descanso: 90 s CAMINANDO entre rectas · FC por debajo de 140 antes de la siguiente","[VC1]
 1. Bajar el ritmo naturalmente los últimos 5 min
 2. Caminar 3 min
-3. Estiramiento suave 30 s c/u: isquios · cuádriceps · gemelo · sóleo · flexor de cadera · glúteo",,"Rutina diaria (8 min): movilidad de tobillo 2' · 90/90 de cadera 2' · puente de glúteo x15 · plancha 45"" · respiración diafragmática 2'","El grueso del volumen vive aquí. FC techo 152. Terminar con 6 rectas de 100 m en progresión, vuelta caminando."
+3. Estiramiento suave 30 s c/u: isquios · cuádriceps · gemelo · sóleo · flexor de cadera · glúteo",,"Rutina diaria (8 min): movilidad de tobillo 2' · 90/90 de cadera 2' · puente de glúteo x15 · plancha 45"" · respiración diafragmática 2'","El grueso del volumen vive aquí. FC techo 152. Terminar con 6 rectas de 100 m en progresión y 90 s CAMINANDO entre ellas: el paso lo cierra el reloj, no tú."
 2026-10-29,Jueves,Semana 5 · RE-ENTRADA,Fase 2: Re-entrada y reconstrucción,Recuperación,6 km,≥5:12,Z1 regenerativo (≤140),"[C1]
 1. Movilidad dinámica 5 min: círculos de cadera · balanceo frontal 10/lado · balanceo lateral 10/lado · círculos de tobillo · rotación de tronco
 2. Caminar rápido 3 min
@@ -1470,7 +1476,7 @@ Zona: Z2 base aerobica (141-152)","[VC3]
 Volumen: 5 km total
 Ritmo: 6 x 20 s cuesta fuerte
 Zona: N neuromuscular (FC no aplica)
-Descanso: Bajar CAMINANDO. Recuperación completa.","[VC4]
+Descanso: 2 min CAMINANDO · bajar la cuesta andando y esperar abajo a que el reloj cierre el paso · FC por debajo de 140","[VC4]
 1. Trote suave 8-10 min
 2. Estiramiento con énfasis en isquios y gemelos
 3. ⚑ Los esfuerzos máximos cargan el tendón. No te lo saltes.","FUERZA B — Pliometría + Core (35 min) · Comando Fuerza
@@ -1518,10 +1524,11 @@ Descanso: 1 min de trote.","[VC2]
 4. ⚑ En día fácil no hacen falta drills ni rectas. El trote es el calentamiento.","Rodaje base + 6 rectas
 Volumen: 9 km
 Ritmo: 4:43-5:10
-Zona: Z2 base aerobica (141-152)","[VC1]
+Zona: Z2 base aerobica (141-152)
+Descanso: 90 s CAMINANDO entre rectas · FC por debajo de 140 antes de la siguiente","[VC1]
 1. Bajar el ritmo naturalmente los últimos 5 min
 2. Caminar 3 min
-3. Estiramiento suave 30 s c/u: isquios · cuádriceps · gemelo · sóleo · flexor de cadera · glúteo",,"Rutina diaria (8 min): movilidad de tobillo 2' · 90/90 de cadera 2' · puente de glúteo x15 · plancha 45"" · respiración diafragmática 2'","El grueso del volumen vive aquí. FC techo 152. Terminar con 6 rectas de 100 m en progresión, vuelta caminando."
+3. Estiramiento suave 30 s c/u: isquios · cuádriceps · gemelo · sóleo · flexor de cadera · glúteo",,"Rutina diaria (8 min): movilidad de tobillo 2' · 90/90 de cadera 2' · puente de glúteo x15 · plancha 45"" · respiración diafragmática 2'","El grueso del volumen vive aquí. FC techo 152. Terminar con 6 rectas de 100 m en progresión y 90 s CAMINANDO entre ellas: el paso lo cierra el reloj, no tú."
 2026-11-05,Jueves,Semana 6 · Reconstrucción + LT1,Fase 2: Re-entrada y reconstrucción,Rodaje base + 4 rectas,9 km,4:43-5:10,Z2 base aerobica (141-152),"[C1]
 1. Movilidad dinámica 5 min: círculos de cadera · balanceo frontal 10/lado · balanceo lateral 10/lado · círculos de tobillo · rotación de tronco
 2. Caminar rápido 3 min
@@ -1529,7 +1536,8 @@ Zona: Z2 base aerobica (141-152)","[VC1]
 4. ⚑ En día fácil no hacen falta drills ni rectas. El trote es el calentamiento.","Rodaje base + 4 rectas
 Volumen: 9 km
 Ritmo: 4:43-5:10
-Zona: Z2 base aerobica (141-152)","[VC1]
+Zona: Z2 base aerobica (141-152)
+Descanso: 90 s CAMINANDO entre rectas · FC por debajo de 140 antes de la siguiente","[VC1]
 1. Bajar el ritmo naturalmente los últimos 5 min
 2. Caminar 3 min
 3. Estiramiento suave 30 s c/u: isquios · cuádriceps · gemelo · sóleo · flexor de cadera · glúteo","FUERZA A — Máxima (45 min) · Comando Fuerza
@@ -1587,7 +1595,7 @@ Zona: FC fija 165
 Volumen: 5 km total
 Ritmo: 8 x 20 s cuesta fuerte
 Zona: N neuromuscular (FC no aplica)
-Descanso: Bajar CAMINANDO. Recuperación completa.","[VC4]
+Descanso: 2 min CAMINANDO · bajar la cuesta andando y esperar abajo a que el reloj cierre el paso · FC por debajo de 140","[VC4]
 1. Trote suave 8-10 min
 2. Estiramiento con énfasis en isquios y gemelos
 3. ⚑ Los esfuerzos máximos cargan el tendón. No te lo saltes.","FUERZA B — Pliometría + Core (35 min) · Comando Fuerza
@@ -1635,10 +1643,11 @@ Descanso: 1 min de trote.","[VC2]
 4. ⚑ En día fácil no hacen falta drills ni rectas. El trote es el calentamiento.","Rodaje base + 6 rectas
 Volumen: 8 km
 Ritmo: 4:43-5:10
-Zona: Z2 base aerobica (141-152)","[VC1]
+Zona: Z2 base aerobica (141-152)
+Descanso: 90 s CAMINANDO entre rectas · FC por debajo de 140 antes de la siguiente","[VC1]
 1. Bajar el ritmo naturalmente los últimos 5 min
 2. Caminar 3 min
-3. Estiramiento suave 30 s c/u: isquios · cuádriceps · gemelo · sóleo · flexor de cadera · glúteo",,"Rutina diaria (8 min): movilidad de tobillo 2' · 90/90 de cadera 2' · puente de glúteo x15 · plancha 45"" · respiración diafragmática 2'","El grueso del volumen vive aquí. FC techo 152. Terminar con 6 rectas de 100 m en progresión, vuelta caminando."
+3. Estiramiento suave 30 s c/u: isquios · cuádriceps · gemelo · sóleo · flexor de cadera · glúteo",,"Rutina diaria (8 min): movilidad de tobillo 2' · 90/90 de cadera 2' · puente de glúteo x15 · plancha 45"" · respiración diafragmática 2'","El grueso del volumen vive aquí. FC techo 152. Terminar con 6 rectas de 100 m en progresión y 90 s CAMINANDO entre ellas: el paso lo cierra el reloj, no tú."
 2026-11-12,Jueves,Semana 7 · Primera carga real + FCmax,Fase 3: Umbral — el motor,UMBRAL CONTINUO,11 km total,2 x 15 min a 3:48-3:59,Z4 sub-umbral (175-182),"[C2]
 1. Movilidad dinámica 5 min
 2. Trote progresivo 15-18 min terminando en 4:43-5:10. FC no debe pasar 152
@@ -1771,7 +1780,7 @@ Zona: Z1 regenerativo (≤140)","[VC1]
 Volumen: 5 km total
 Ritmo: 6 x 20 s cuesta fuerte
 Zona: N neuromuscular (FC no aplica)
-Descanso: Bajar CAMINANDO. Recuperación completa entre repeticiones.","[VC4]
+Descanso: 2 min CAMINANDO · bajar la cuesta andando y esperar abajo a que el reloj cierre el paso · FC por debajo de 140","[VC4]
 1. Trote suave 8-10 min
 2. Estiramiento con énfasis en isquios y gemelos
 3. ⚑ Los esfuerzos máximos cargan el tendón. No te lo saltes.","Movilidad 15 min · opcional en Comando Fuerza
@@ -1795,7 +1804,8 @@ Zona: Z1 regenerativo (≤140)","[VC1]
 4. ⚑ En día fácil no hacen falta drills ni rectas. El trote es el calentamiento.","Rodaje base + 6 rectas
 Volumen: 7 km
 Ritmo: 4:43-5:10
-Zona: Z2 base aerobica (141-152)","[VC1]
+Zona: Z2 base aerobica (141-152)
+Descanso: 90 s CAMINANDO entre rectas · FC por debajo de 140 antes de la siguiente","[VC1]
 1. Bajar el ritmo naturalmente los últimos 5 min
 2. Caminar 3 min
 3. Estiramiento suave 30 s c/u: isquios · cuádriceps · gemelo · sóleo · flexor de cadera · glúteo",,"Rutina diaria (8 min): movilidad de tobillo 2' · 90/90 de cadera 2' · puente de glúteo x15 · plancha 45"" · respiración diafragmática 2'","Primer rodaje en Z2 desde el 27-oct. Seis rectas al final, que son gesto y no carga."
@@ -1817,7 +1827,8 @@ Zona: Z1 regenerativo (≤140)","[VC1]
 4. ⚑ En día fácil no hacen falta drills ni rectas. El trote es el calentamiento.","Rodaje base + 4 rectas
 Volumen: 8 km
 Ritmo: 4:43-5:10
-Zona: Z2 base aerobica (141-152)","[VC1]
+Zona: Z2 base aerobica (141-152)
+Descanso: 90 s CAMINANDO entre rectas · FC por debajo de 140 antes de la siguiente","[VC1]
 1. Bajar el ritmo naturalmente los últimos 5 min
 2. Caminar 3 min
 3. Estiramiento suave 30 s c/u: isquios · cuádriceps · gemelo · sóleo · flexor de cadera · glúteo","FUERZA A — Máxima (45 min) · Comando Fuerza
@@ -1862,7 +1873,7 @@ Zona: Z2 base aerobica (141-152)","[VC3]
 Volumen: 5 km total
 Ritmo: 8 x 20 s cuesta fuerte
 Zona: N neuromuscular (FC no aplica)
-Descanso: Bajar CAMINANDO. Recuperación completa.","[VC4]
+Descanso: 2 min CAMINANDO · bajar la cuesta andando y esperar abajo a que el reloj cierre el paso · FC por debajo de 140","[VC4]
 1. Trote suave 8-10 min
 2. Estiramiento con énfasis en isquios y gemelos
 3. ⚑ Los esfuerzos máximos cargan el tendón. No te lo saltes.","Movilidad 15 min · opcional en Comando Fuerza
@@ -1878,24 +1889,24 @@ Ritmo: ≥5:12
 Zona: Z1 regenerativo (≤140)","[VC1]
 1. Bajar el ritmo naturalmente los últimos 5 min
 2. Caminar 3 min
-3. Estiramiento suave 30 s c/u: isquios · cuádriceps · gemelo · sóleo · flexor de cadera · glúteo",,"Rutina diaria (8 min): movilidad de tobillo 2' · 90/90 de cadera 2' · puente de glúteo x15 · plancha 45"" · respiración diafragmática 2'","Regenerativo estricto. FC techo 140: si la pasas, caminas. Nada de 'me sentí bien'."
-2026-12-01,Martes,Semana 10 · Vuelve la calidad,Bloque marzo · Reconstrucción y recalibración,SUB-UMBRAL corto — vuelve la calidad,9 km total,4 x 6 min a 3:48-3:59,Z4 sub-umbral (175-182),"[C2]
+3. Estiramiento suave 30 s c/u: isquios · cuádriceps · gemelo · sóleo · flexor de cadera · glúteo",,"Rutina diaria (8 min): movilidad de tobillo 2' · 90/90 de cadera 2' · puente de glúteo x15 · plancha 45"" · respiración diafragmática 2'","Regenerativo estricto, techo 140. El miércoles pasado los primeros 5 km salieron clavados a FC 137 y detrás siguieron 1.3 km más a 145-152: la sesión se acaba cuando se acaba el paso, no cuando se acaba el circuito. Ese kilómetro y medio de más no construye nada y se lo quita al martes. Los cuatro días que corriste la semana pasada fueron más largos que lo prescrito: el problema no es el volumen por sesión, son los días que faltan."
+2026-12-01,Martes,Semana 10 · Vuelve la calidad,Bloque marzo · Reconstrucción y recalibración,TEMPO — reps de 3,9 km total,8 x 3 min a 4:01-4:41,Z3 umbral aerobico (lt1) (153-174),"[C2]
 1. Movilidad dinámica 5 min
 2. Trote progresivo 15-18 min terminando en 4:43-5:10. FC no debe pasar 152
 3. Drills 5 min: skipping A 2x20 m · skipping B 2x20 m · talón-glúteo 2x20 m · carioca 2x20 m · taloneo rápido 2x20 m
 4. 4 rectas progresivas de 80 m — la última al 95% del ritmo de la sesión. Vuelta caminando
 5. Pausa 2-3 min: hidratar y respirar
-6. ⚑ Si la primera repetición es la más rápida del día, calentaste mal o salió demasiado fuerte.","SUB-UMBRAL corto — vuelve la calidad
+6. ⚑ Si la primera repetición es la más rápida del día, calentaste mal o salió demasiado fuerte.","TEMPO — reps de 3
 Volumen: 9 km total
-Ritmo: 4 x 6 min a 3:48-3:59
-Zona: Z4 sub-umbral (175-182)
-Descanso: 1 min de trote.","[VC2]
+Ritmo: 8 x 3 min a 4:01-4:41
+Zona: Z3 umbral aerobico (lt1) (153-174)
+Descanso: 90 s de trote suave.","[VC2]
 1. Trote MUY suave 10-12 min — FC por debajo de 140
 2. Caminar 3 min
 3. Estiramiento estático 6 min (30-45 s por músculo)
 4. Foam roller 5 min: cuádriceps · banda iliotibial · gemelos · glúteos
 5. Proteína + carbohidrato dentro de los 45 min
-6. ⚑ Saltártela es la razón #1 de que un martes duro arruine el miércoles.",,"Rutina diaria (8 min): movilidad de tobillo 2' · 90/90 de cadera 2' · puente de glúteo x15 · plancha 45"" · respiración diafragmática 2'","24 min en Z4, el mismo escalón con el que se volvió en octubre. Techo 182: tras un parón la FC va 3-6 lpm alta para el mismo ritmo durante 3-5 sesiones, así que si el ritmo no llega sin pasar el techo, se cede el RITMO. Espera 10-15 s/km más lento que el 1-oct y no corrijas nada por eso."
+6. ⚑ Saltártela es la razón #1 de que un martes duro arruine el miércoles.",,"Rutina diaria (8 min): movilidad de tobillo 2' · 90/90 de cadera 2' · puente de glúteo x15 · plancha 45"" · respiración diafragmática 2'","ESTA SESIÓN CAMBIA DE ZONA, y el motivo está en tu propio dato. Las cuatro sesiones de umbral del bloque se prescribieron en Z4 (175-182) y las cuatro salieron con FC media 172-174, nunca dentro de la zona: el 6-oct pedía 5x5 min y corriste 9 reps de 2:53; el 13-oct pedía 6x6 y corriste 10 de 2:30; el 27-oct pedía 4x6 y corriste 8 de 3:08. Una rep de 3 min no llega a FC estable —los primeros 90 s son la subida—, así que la media se queda baja mientras la FC máxima se va a 186-188, por encima de LT2. Eso no es umbral: es Z3 con picos anaeróbicos. Hoy se prescribe Z3, techo 174, que es exactamente donde caes solo, y la recuperación sube a 90 s en vez de los 52 s que te tomabas (la FC bajaba solo a 158 y la rep siguiente arrancaba ya cargada). El ritmo va a salir 4:05-4:25 y está bien: a 183 lpm hoy no se va a 3:47. Llevas 34 días sin un solo esfuerzo por encima de Z2 — hoy no se trata de ir rápido, se trata de volver a tocar la zona. De aquí en adelante crece la REP, no la FC: 3 min hoy, 6 min el 8-dic, al mismo techo."
 2026-12-02,Miércoles,Semana 10 · Vuelve la calidad,Bloque marzo · Reconstrucción y recalibración,Rodaje base + 6 rectas,7 km,4:43-5:10,Z2 base aerobica (141-152),"[C1]
 1. Movilidad dinámica 5 min: círculos de cadera · balanceo frontal 10/lado · balanceo lateral 10/lado · círculos de tobillo · rotación de tronco
 2. Caminar rápido 3 min
@@ -1903,21 +1914,22 @@ Descanso: 1 min de trote.","[VC2]
 4. ⚑ En día fácil no hacen falta drills ni rectas. El trote es el calentamiento.","Rodaje base + 6 rectas
 Volumen: 7 km
 Ritmo: 4:43-5:10
-Zona: Z2 base aerobica (141-152)","[VC1]
+Zona: Z2 base aerobica (141-152)
+Descanso: 90 s CAMINANDO entre rectas · FC por debajo de 140 antes de la siguiente","[VC1]
 1. Bajar el ritmo naturalmente los últimos 5 min
 2. Caminar 3 min
-3. Estiramiento suave 30 s c/u: isquios · cuádriceps · gemelo · sóleo · flexor de cadera · glúteo",,"Rutina diaria (8 min): movilidad de tobillo 2' · 90/90 de cadera 2' · puente de glúteo x15 · plancha 45"" · respiración diafragmática 2'","El grueso del volumen vive aquí. FC techo 152. Terminar con 6 rectas de 100 m en progresión, vuelta caminando."
-2026-12-03,Jueves,Semana 10 · Vuelve la calidad,Bloque marzo · Reconstrucción y recalibración,Rodaje base + 4 rectas,9 km,4:43-5:10,Z2 base aerobica (141-152),"[C1]
-1. Movilidad dinámica 5 min: círculos de cadera · balanceo frontal 10/lado · balanceo lateral 10/lado · círculos de tobillo · rotación de tronco
-2. Caminar rápido 3 min
-3. Arrancar 40 s/km más lento que el objetivo y subir progresivo. FC del primer km SIEMPRE ≤140
-4. ⚑ En día fácil no hacen falta drills ni rectas. El trote es el calentamiento.","Rodaje base + 4 rectas
-Volumen: 9 km
+3. Estiramiento suave 30 s c/u: isquios · cuádriceps · gemelo · sóleo · flexor de cadera · glúteo",,"Rutina diaria (8 min): movilidad de tobillo 2' · 90/90 de cadera 2' · puente de glúteo x15 · plancha 45"" · respiración diafragmática 2'","El grueso del volumen vive aquí. FC techo 152. Terminar con 6 rectas de 100 m en progresión y 90 s CAMINANDO entre ellas: el paso lo cierra el reloj, no tú."
+2026-12-03,Jueves,Semana 10 · Vuelve la calidad,Bloque marzo · Reconstrucción y recalibración,FONDO,11 km,4:43-5:10,Z2 base aerobica (141-152),"[C3]
+1. Movilidad dinámica 5 min con énfasis en cadera y tobillo
+2. Los primeros 3 km del fondo en ≥5:12 — FC ≤140
+3. ⚑ Esos 3 km CUENTAN dentro del volumen. Nunca salgas a ritmo de fondo desde el km 1.","FONDO
+Volumen: 11 km
 Ritmo: 4:43-5:10
-Zona: Z2 base aerobica (141-152)","[VC1]
-1. Bajar el ritmo naturalmente los últimos 5 min
-2. Caminar 3 min
-3. Estiramiento suave 30 s c/u: isquios · cuádriceps · gemelo · sóleo · flexor de cadera · glúteo","FUERZA A — Máxima (45 min) · Comando Fuerza
+Zona: Z2 base aerobica (141-152)","[VC3]
+1. Último km trotando suave después del tramo progresivo
+2. Caminar 5 min + hidratar con electrolitos
+3. Estiramiento 6 min · piernas en alto contra la pared 5 min
+4. Comida completa dentro de los 30-45 min. En fondos de 22+ km, 60-80 g de carbohidrato DURANTE.","FUERZA A — Máxima (45 min) · Comando Fuerza
 • Sesión guiada en Comando Fuerza. Lo que hoy necesita el bloque es FUERZA MÁXIMA: carga alta, pocas repeticiones, descanso largo. Nada de circuitos con poco peso y muchas reps.
 • Sentadilla trasera 4 x 5 @ 80-85% 1RM
 • Peso muerto rumano 3 x 6 @ 75-80%
@@ -1925,7 +1937,7 @@ Zona: Z2 base aerobica (141-152)","[VC1]
 • Elevación de gemelo a 1 pierna 3 x 12
 • Plancha frontal 3 x 45 s · Dead bug 3 x 10 por lado
 • → PLAN B sin gimnasio: la misma lista con mancuernas o peso corporal lastrado.
-• → bici o caminar 5 min + estiramiento 5 min + proteína en 30 min","Rutina diaria (8 min): movilidad de tobillo 2' · 90/90 de cadera 2' · puente de glúteo x15 · plancha 45"" · respiración diafragmática 2'","Jueves fácil a propósito: en la primera semana con calidad hay UNA sesión dura, no dos. La pesa sí es la segunda de verdad, ya con carga."
+• → bici o caminar 5 min + estiramiento 5 min + proteína en 30 min","Rutina diaria (8 min): movilidad de tobillo 2' · 90/90 de cadera 2' · puente de glúteo x15 · plancha 45"" · respiración diafragmática 2'","EL FONDO SE MUDA AL JUEVES y es el cambio más importante de la semana. En el bloque los sábados pidieron 124 km —más que ningún otro día del plan— y se corrieron 36: 3 de 10 sesiones, y 1 de los últimos 6 sábados. El jueves va al 60% y es el día que sí aparece. No era un problema de disciplina: el plan tenía su sesión más grande en su peor día. Once km y no doce, porque es el primer fondo en 50 días —el último de 11+ km fue el 10-oct—. Plano, por FC, sin final progresivo, y POR LA MAÑANA: el jueves pasado a las 12:03 salió 25 s/km más lento que el martes a la misma FC, con cuatro paradas a caminar a FC 162. La pesa sigue por la tarde, 4-6 h después."
 2026-12-04,Viernes,Semana 10 · Vuelve la calidad,Bloque marzo · Reconstrucción y recalibración,Regenerativo — día ajustable,4 km,≥5:12,Z1 regenerativo (≤140),"[C1]
 1. Movilidad dinámica 5 min: círculos de cadera · balanceo frontal 10/lado · balanceo lateral 10/lado · círculos de tobillo · rotación de tronco
 2. Caminar rápido 3 min
@@ -1939,17 +1951,18 @@ Zona: Z1 regenerativo (≤140)","[VC1]
 3. Estiramiento suave 30 s c/u: isquios · cuádriceps · gemelo · sóleo · flexor de cadera · glúteo","Movilidad 15 min · opcional en Comando Fuerza
 • Solo movilidad y estiramiento. Cero carga.
 • Es el tercer día de Comando Fuerza si lo quieres usar, pero sin tocar peso: el viernes existe para que el sábado haya fondo.","Rutina diaria (8 min): movilidad de tobillo 2' · 90/90 de cadera 2' · puente de glúteo x15 · plancha 45"" · respiración diafragmática 2'","DÍA AJUSTABLE. Regenerativo de verdad: FC por debajo de 140, y si dudas si vas demasiado suave, vas bien. Se puede cambiar por 40 min de bici o elíptica sin impacto. Y es el único día del plan que se puede convertir en descanso total sin recuperarlo: si el jueves salió mal, si dormiste mal o si algo molesta, hoy no corres y no pasa nada."
-2026-12-05,Sábado,Semana 10 · Vuelve la calidad,Bloque marzo · Reconstrucción y recalibración,FONDO,12 km,4:43-5:10,Z2 base aerobica (141-152),"[C3]
-1. Movilidad dinámica 5 min con énfasis en cadera y tobillo
-2. Los primeros 3 km del fondo en ≥5:12 — FC ≤140
-3. ⚑ Esos 3 km CUENTAN dentro del volumen. Nunca salgas a ritmo de fondo desde el km 1.","FONDO
-Volumen: 12 km
+2026-12-05,Sábado,Semana 10 · Vuelve la calidad,Bloque marzo · Reconstrucción y recalibración,Rodaje base + 4 rectas,8 km,4:43-5:10,Z2 base aerobica (141-152),"[C1]
+1. Movilidad dinámica 5 min: círculos de cadera · balanceo frontal 10/lado · balanceo lateral 10/lado · círculos de tobillo · rotación de tronco
+2. Caminar rápido 3 min
+3. Arrancar 40 s/km más lento que el objetivo y subir progresivo. FC del primer km SIEMPRE ≤140
+4. ⚑ En día fácil no hacen falta drills ni rectas. El trote es el calentamiento.","Rodaje base + 4 rectas
+Volumen: 8 km
 Ritmo: 4:43-5:10
-Zona: Z2 base aerobica (141-152)","[VC3]
-1. Último km trotando suave después del tramo progresivo
-2. Caminar 5 min + hidratar con electrolitos
-3. Estiramiento 6 min · piernas en alto contra la pared 5 min
-4. Comida completa dentro de los 30-45 min. En fondos de 22+ km, 60-80 g de carbohidrato DURANTE.",,"Rutina diaria (8 min): movilidad de tobillo 2' · 90/90 de cadera 2' · puente de glúteo x15 · plancha 45"" · respiración diafragmática 2'",Doce planos. El fondo crece 1 km por semana y nada más.
+Zona: Z2 base aerobica (141-152)
+Descanso: 90 s CAMINANDO entre rectas · FC por debajo de 140 antes de la siguiente","[VC1]
+1. Bajar el ritmo naturalmente los últimos 5 min
+2. Caminar 3 min
+3. Estiramiento suave 30 s c/u: isquios · cuádriceps · gemelo · sóleo · flexor de cadera · glúteo",,"Rutina diaria (8 min): movilidad de tobillo 2' · 90/90 de cadera 2' · puente de glúteo x15 · plancha 45"" · respiración diafragmática 2'","El sábado deja de sostener la semana: el fondo se fue al jueves. Ocho km en Z2 con 4 rectas al final y 90 s CAMINANDO entre ellas, que los cierra el reloj. Si este día no sale, la semana sigue estando completa — que es justo lo que no pasaba antes."
 2026-12-06,Domingo,Semana 10 · Vuelve la calidad,Bloque marzo · Reconstrucción y recalibración,CUESTAS cortas + pliometría,5 km total,8 x 20 s cuesta fuerte,N neuromuscular (FC no aplica),"[C4]
 1. Movilidad dinámica 5 min
 2. Trote 15 min en Z1 (≤140) — llega a la cuesta caliente de verdad
@@ -1959,7 +1972,7 @@ Zona: Z2 base aerobica (141-152)","[VC3]
 Volumen: 5 km total
 Ritmo: 8 x 20 s cuesta fuerte
 Zona: N neuromuscular (FC no aplica)
-Descanso: Bajar CAMINANDO.","[VC4]
+Descanso: 2 min CAMINANDO · bajar la cuesta andando y esperar abajo a que el reloj cierre el paso · FC por debajo de 140","[VC4]
 1. Trote suave 8-10 min
 2. Estiramiento con énfasis en isquios y gemelos
 3. ⚑ Los esfuerzos máximos cargan el tendón. No te lo saltes.","FUERZA B — Pliometría + Core (35 min) · Comando Fuerza
@@ -1971,7 +1984,7 @@ Descanso: Bajar CAMINANDO.","[VC4]
 • Puente de glúteo a 1 pierna 3 x 12 · Pallof press 3 x 10 por lado
 • Plancha lateral 3 x 30 s por lado
 • → PLAN B sin gimnasio: todo esto sale en un parque, sin material.
-• → bici o caminar 5 min + estiramiento 5 min + proteína en 30 min","Rutina diaria (8 min): movilidad de tobillo 2' · 90/90 de cadera 2' · puente de glúteo x15 · plancha 45"" · respiración diafragmática 2'","Hoy entra la pliometría, con dos semanas de carrera en las piernas. Si algo tira en el tendón de Aquiles o en el sóleo, se cae la pliometría y se queda la cuesta."
+• → bici o caminar 5 min + estiramiento 5 min + proteína en 30 min","Rutina diaria (8 min): movilidad de tobillo 2' · 90/90 de cadera 2' · puente de glúteo x15 · plancha 45"" · respiración diafragmática 2'","Tercera semana que se piden y van dos sin correrse: el 22-nov no hubo sesión y el 29-nov salieron 5.6 km fáciles con FC máxima 165 y efecto anaeróbico 0, es decir, ninguna cuesta. Llevas 34 días sin un solo esfuerzo neuromuscular y es lo primero que se apaga de todo lo que entrena un 5K. Son 8 x 20 s: menos de 3 minutos de trabajo, sin impacto excéntrico y sin fatiga que llegue al martes. Si el domingo no es tu día, córrelas el miércoles detrás del rodaje y dilo, que el plan se mueve. EL DESCANSO YA NO LO DECIDES TÚ: 2 min caminando por repetición, y el paso lo cierra el reloj. Bajas la cuesta andando —70-90 s— y esperas abajo lo que quede. Con 20 s de esfuerzo eso es recuperación completa, que es lo que hace falta para que la octava sea tan rápida como la primera. Hoy entra la pliometría: si algo tira en el tendón de Aquiles o en el sóleo, se cae la pliometría y se queda la cuesta."
 2026-12-07,Lunes,Semana 11 · Carga ligera + TEST A,Bloque marzo · Reconstrucción y recalibración,Recuperación,6 km,≥5:12,Z1 regenerativo (≤140),"[C1]
 1. Movilidad dinámica 5 min: círculos de cadera · balanceo frontal 10/lado · balanceo lateral 10/lado · círculos de tobillo · rotación de tronco
 2. Caminar rápido 3 min
@@ -1983,23 +1996,23 @@ Zona: Z1 regenerativo (≤140)","[VC1]
 1. Bajar el ritmo naturalmente los últimos 5 min
 2. Caminar 3 min
 3. Estiramiento suave 30 s c/u: isquios · cuádriceps · gemelo · sóleo · flexor de cadera · glúteo",,"Rutina diaria (8 min): movilidad de tobillo 2' · 90/90 de cadera 2' · puente de glúteo x15 · plancha 45"" · respiración diafragmática 2'","Regenerativo estricto. FC techo 140: si la pasas, caminas. Nada de 'me sentí bien'."
-2026-12-08,Martes,Semana 11 · Carga ligera + TEST A,Bloque marzo · Reconstrucción y recalibración,SUB-UMBRAL,10 km total,5 x 6 min a 3:48-3:59,Z4 sub-umbral (175-182),"[C2]
+2026-12-08,Martes,Semana 11 · Carga ligera + TEST A,Bloque marzo · Reconstrucción y recalibración,TEMPO — reps de 6,10 km total,4 x 6 min a 4:01-4:41,Z3 umbral aerobico (lt1) (153-174),"[C2]
 1. Movilidad dinámica 5 min
 2. Trote progresivo 15-18 min terminando en 4:43-5:10. FC no debe pasar 152
 3. Drills 5 min: skipping A 2x20 m · skipping B 2x20 m · talón-glúteo 2x20 m · carioca 2x20 m · taloneo rápido 2x20 m
 4. 4 rectas progresivas de 80 m — la última al 95% del ritmo de la sesión. Vuelta caminando
 5. Pausa 2-3 min: hidratar y respirar
-6. ⚑ Si la primera repetición es la más rápida del día, calentaste mal o salió demasiado fuerte.","SUB-UMBRAL
+6. ⚑ Si la primera repetición es la más rápida del día, calentaste mal o salió demasiado fuerte.","TEMPO — reps de 6
 Volumen: 10 km total
-Ritmo: 5 x 6 min a 3:48-3:59
-Zona: Z4 sub-umbral (175-182)
-Descanso: 1 min de trote.","[VC2]
+Ritmo: 4 x 6 min a 4:01-4:41
+Zona: Z3 umbral aerobico (lt1) (153-174)
+Descanso: 2 min de trote.","[VC2]
 1. Trote MUY suave 10-12 min — FC por debajo de 140
 2. Caminar 3 min
 3. Estiramiento estático 6 min (30-45 s por músculo)
 4. Foam roller 5 min: cuádriceps · banda iliotibial · gemelos · glúteos
 5. Proteína + carbohidrato dentro de los 45 min
-6. ⚑ Saltártela es la razón #1 de que un martes duro arruine el miércoles.",,"Rutina diaria (8 min): movilidad de tobillo 2' · 90/90 de cadera 2' · puente de glúteo x15 · plancha 45"" · respiración diafragmática 2'",30 min en Z4. Una repetición más que la semana pasada: eso es toda la progresión que toca.
+6. ⚑ Saltártela es la razón #1 de que un martes duro arruine el miércoles.",,"Rutina diaria (8 min): movilidad de tobillo 2' · 90/90 de cadera 2' · puente de glúteo x15 · plancha 45"" · respiración diafragmática 2'","24 min de trabajo, el mismo total que el martes pasado, con la rep al doble de larga y el mismo techo de 174. Así crece el umbral: alargando la repetición, no subiendo la FC. Aquí sí hay tiempo para que la FC se estabilice —a los 90 s debe estar plana— y por eso esta sesión es el ensayo del jueves. Si entre la rep 2 y la 4 sube más de 3 lpm al mismo ritmo, el test se corre con 2 lpm de margen. Z4 vuelve cuando el retest reabra las zonas, no antes."
 2026-12-09,Miércoles,Semana 11 · Carga ligera + TEST A,Bloque marzo · Reconstrucción y recalibración,Rodaje base + 4 rectas,7 km,4:43-5:10,Z2 base aerobica (141-152),"[C1]
 1. Movilidad dinámica 5 min: círculos de cadera · balanceo frontal 10/lado · balanceo lateral 10/lado · círculos de tobillo · rotación de tronco
 2. Caminar rápido 3 min
@@ -2007,10 +2020,11 @@ Descanso: 1 min de trote.","[VC2]
 4. ⚑ En día fácil no hacen falta drills ni rectas. El trote es el calentamiento.","Rodaje base + 4 rectas
 Volumen: 7 km
 Ritmo: 4:43-5:10
-Zona: Z2 base aerobica (141-152)","[VC1]
+Zona: Z2 base aerobica (141-152)
+Descanso: 90 s CAMINANDO entre rectas · FC por debajo de 140 antes de la siguiente","[VC1]
 1. Bajar el ritmo naturalmente los últimos 5 min
 2. Caminar 3 min
-3. Estiramiento suave 30 s c/u: isquios · cuádriceps · gemelo · sóleo · flexor de cadera · glúteo",,"Rutina diaria (8 min): movilidad de tobillo 2' · 90/90 de cadera 2' · puente de glúteo x15 · plancha 45"" · respiración diafragmática 2'","El grueso del volumen vive aquí. FC techo 152. Terminar con 4 rectas de 100 m en progresión, vuelta caminando."
+3. Estiramiento suave 30 s c/u: isquios · cuádriceps · gemelo · sóleo · flexor de cadera · glúteo",,"Rutina diaria (8 min): movilidad de tobillo 2' · 90/90 de cadera 2' · puente de glúteo x15 · plancha 45"" · respiración diafragmática 2'","El grueso del volumen vive aquí. FC techo 152. Terminar con 4 rectas de 100 m en progresión y 90 s CAMINANDO entre ellas: el paso lo cierra el reloj, no tú."
 2026-12-10,Jueves,Semana 11 · Carga ligera + TEST A,Bloque marzo · Reconstrucción y recalibración,TEST A — Contrarreloj de 30 min (reubica LT2),12 km total,Máximo esfuerzo sostenible 30 min,define LT2 = FC media de los últimos 20 min,"[C5]
 1. Movilidad dinámica 6 min
 2. Trote 18 min: 12 min Z1 + 6 min subiendo a Z2
@@ -2033,7 +2047,7 @@ Zona: define LT2 = FC media de los últimos 20 min
 3. Estiramiento estático 6 min (30-45 s por músculo)
 4. Foam roller 5 min: cuádriceps · banda iliotibial · gemelos · glúteos
 5. Proteína + carbohidrato dentro de los 45 min
-6. ⚑ Saltártela es la razón #1 de que un martes duro arruine el miércoles.",,"Rutina diaria (8 min): movilidad de tobillo 2' · 90/90 de cadera 2' · puente de glúteo x15 · plancha 45"" · respiración diafragmática 2'","EL DÍA QUE REABRE LAS ZONAS. Hoy se cumplen 23 días de correr seguido: es el primer momento en que el número mide al atleta y no al parón. Mismo circuito y misma hora que el 1-oct o el dato no es comparable. Lo que debe haber cambiado NO es la FC —183 va a seguir siendo 183— es el RITMO a esa FC: el 1-oct fueron 3:47/km. Si hoy sale 3:55-4:00, es exactamente lo previsto y el plan se recalcula solo. Auto-lap cada 5 min y banda de pecho, obligatorio. Cargar con zonas.py y regenerar HOY: las 14 semanas que quedan cuelgan de este número."
+6. ⚑ Saltártela es la razón #1 de que un martes duro arruine el miércoles.",,"Rutina diaria (8 min): movilidad de tobillo 2' · 90/90 de cadera 2' · puente de glúteo x15 · plancha 45"" · respiración diafragmática 2'","EL DÍA QUE REABRE LAS ZONAS. La nota original decía '23 días de correr seguido' y eso ya no es cierto: entre el 17-nov y el 29-nov hubo 7 carreras en 13 días, no 13. CONDICIÓN PARA CORRERLO: al llegar aquí tienen que haber salido 5 de los 7 días de esta semana y 4 de los de la pasada. Si no, el test mide los días que faltaron y no al atleta: se mueve al jueves 17-dic y la semana 11 se repite. Si sí: mismo circuito y misma hora que el 1-oct o el dato no es comparable. Lo que debe haber cambiado NO es la FC —183 va a seguir siendo 183— es el RITMO a esa FC: el 1-oct fueron 3:47/km. Si hoy sale 3:55-4:05, es exactamente lo previsto y el plan se recalcula solo. Auto-lap cada 5 min y banda de pecho, obligatorio. Cargar con zonas.py y regenerar HOY: las 14 semanas que quedan cuelgan de este número."
 2026-12-11,Viernes,Semana 11 · Carga ligera + TEST A,Bloque marzo · Reconstrucción y recalibración,Regenerativo — día ajustable,5 km,≥5:12,Z1 regenerativo (≤140),"[C1]
 1. Movilidad dinámica 5 min: círculos de cadera · balanceo frontal 10/lado · balanceo lateral 10/lado · círculos de tobillo · rotación de tronco
 2. Caminar rápido 3 min
@@ -2067,7 +2081,7 @@ Zona: Z2 base aerobica (141-152)","[VC3]
 Volumen: 5 km total
 Ritmo: 6 x 20 s cuesta fuerte
 Zona: N neuromuscular (FC no aplica)
-Descanso: Bajar CAMINANDO.","[VC4]
+Descanso: 2 min CAMINANDO · bajar la cuesta andando y esperar abajo a que el reloj cierre el paso · FC por debajo de 140","[VC4]
 1. Trote suave 8-10 min
 2. Estiramiento con énfasis en isquios y gemelos
 3. ⚑ Los esfuerzos máximos cargan el tendón. No te lo saltes.","FUERZA B — Pliometría + Core (35 min) · Comando Fuerza
@@ -2115,10 +2129,11 @@ Descanso: 1 min de trote.","[VC2]
 4. ⚑ En día fácil no hacen falta drills ni rectas. El trote es el calentamiento.","Rodaje base + 6 rectas
 Volumen: 9 km
 Ritmo: 4:43-5:10
-Zona: Z2 base aerobica (141-152)","[VC1]
+Zona: Z2 base aerobica (141-152)
+Descanso: 90 s CAMINANDO entre rectas · FC por debajo de 140 antes de la siguiente","[VC1]
 1. Bajar el ritmo naturalmente los últimos 5 min
 2. Caminar 3 min
-3. Estiramiento suave 30 s c/u: isquios · cuádriceps · gemelo · sóleo · flexor de cadera · glúteo",,"Rutina diaria (8 min): movilidad de tobillo 2' · 90/90 de cadera 2' · puente de glúteo x15 · plancha 45"" · respiración diafragmática 2'","El grueso del volumen vive aquí. FC techo 152. Terminar con 6 rectas de 100 m en progresión, vuelta caminando."
+3. Estiramiento suave 30 s c/u: isquios · cuádriceps · gemelo · sóleo · flexor de cadera · glúteo",,"Rutina diaria (8 min): movilidad de tobillo 2' · 90/90 de cadera 2' · puente de glúteo x15 · plancha 45"" · respiración diafragmática 2'","El grueso del volumen vive aquí. FC techo 152. Terminar con 6 rectas de 100 m en progresión y 90 s CAMINANDO entre ellas: el paso lo cierra el reloj, no tú."
 2026-12-17,Jueves,Semana 12 · Reconstrucción + TEST B,Bloque marzo · Reconstrucción y recalibración,Rodaje base + 4 rectas,9 km,4:43-5:10,Z2 base aerobica (141-152),"[C1]
 1. Movilidad dinámica 5 min: círculos de cadera · balanceo frontal 10/lado · balanceo lateral 10/lado · círculos de tobillo · rotación de tronco
 2. Caminar rápido 3 min
@@ -2126,7 +2141,8 @@ Zona: Z2 base aerobica (141-152)","[VC1]
 4. ⚑ En día fácil no hacen falta drills ni rectas. El trote es el calentamiento.","Rodaje base + 4 rectas
 Volumen: 9 km
 Ritmo: 4:43-5:10
-Zona: Z2 base aerobica (141-152)","[VC1]
+Zona: Z2 base aerobica (141-152)
+Descanso: 90 s CAMINANDO entre rectas · FC por debajo de 140 antes de la siguiente","[VC1]
 1. Bajar el ritmo naturalmente los últimos 5 min
 2. Caminar 3 min
 3. Estiramiento suave 30 s c/u: isquios · cuádriceps · gemelo · sóleo · flexor de cadera · glúteo","FUERZA A — Máxima (45 min) · Comando Fuerza
@@ -2184,7 +2200,7 @@ Zona: FC fija 165
 Volumen: 5 km total
 Ritmo: 8 x 20 s cuesta fuerte
 Zona: N neuromuscular (FC no aplica)
-Descanso: Bajar CAMINANDO.","[VC4]
+Descanso: 2 min CAMINANDO · bajar la cuesta andando y esperar abajo a que el reloj cierre el paso · FC por debajo de 140","[VC4]
 1. Trote suave 8-10 min
 2. Estiramiento con énfasis en isquios y gemelos
 3. ⚑ Los esfuerzos máximos cargan el tendón. No te lo saltes.","FUERZA B — Pliometría + Core (35 min) · Comando Fuerza
@@ -2232,10 +2248,11 @@ Descanso: 2 min de trote.","[VC2]
 4. ⚑ En día fácil no hacen falta drills ni rectas. El trote es el calentamiento.","Rodaje base + 6 rectas
 Volumen: 9 km
 Ritmo: 4:43-5:10
-Zona: Z2 base aerobica (141-152)","[VC1]
+Zona: Z2 base aerobica (141-152)
+Descanso: 90 s CAMINANDO entre rectas · FC por debajo de 140 antes de la siguiente","[VC1]
 1. Bajar el ritmo naturalmente los últimos 5 min
 2. Caminar 3 min
-3. Estiramiento suave 30 s c/u: isquios · cuádriceps · gemelo · sóleo · flexor de cadera · glúteo",,"Rutina diaria (8 min): movilidad de tobillo 2' · 90/90 de cadera 2' · puente de glúteo x15 · plancha 45"" · respiración diafragmática 2'","El grueso del volumen vive aquí. FC techo 152. Terminar con 6 rectas de 100 m en progresión, vuelta caminando."
+3. Estiramiento suave 30 s c/u: isquios · cuádriceps · gemelo · sóleo · flexor de cadera · glúteo",,"Rutina diaria (8 min): movilidad de tobillo 2' · 90/90 de cadera 2' · puente de glúteo x15 · plancha 45"" · respiración diafragmática 2'","El grueso del volumen vive aquí. FC techo 152. Terminar con 6 rectas de 100 m en progresión y 90 s CAMINANDO entre ellas: el paso lo cierra el reloj, no tú."
 2026-12-24,Jueves,Semana 13 · Primera carga real,"Bloque marzo · Umbral, el motor",UMBRAL CONTINUO,11 km total,3 x 12 min a 3:48-3:59,Z4 sub-umbral (175-182),"[C2]
 1. Movilidad dinámica 5 min
 2. Trote progresivo 15-18 min terminando en 4:43-5:10. FC no debe pasar 152
@@ -2288,7 +2305,7 @@ Zona: Z2 base aerobica (141-152) → Z3 (153-174)","[VC3]
 Volumen: 6 km total
 Ritmo: 6 x 60 s cuesta a esfuerzo de 5K
 Zona: N neuromuscular (FC no aplica)
-Descanso: Bajar trotando 2-3 min.","[VC4]
+Descanso: 3 min CAMINANDO · bajar andando y esperar abajo a que el reloj cierre el paso · FC por debajo de 140","[VC4]
 1. Trote suave 8-10 min
 2. Estiramiento con énfasis en isquios y gemelos
 3. ⚑ Los esfuerzos máximos cargan el tendón. No te lo saltes.","FUERZA B — Pliometría + Core (35 min) · Comando Fuerza
@@ -2336,10 +2353,11 @@ Descanso: 1 min de trote.","[VC2]
 4. ⚑ En día fácil no hacen falta drills ni rectas. El trote es el calentamiento.","Rodaje base + 4 rectas
 Volumen: 9 km
 Ritmo: 4:43-5:10
-Zona: Z2 base aerobica (141-152)","[VC1]
+Zona: Z2 base aerobica (141-152)
+Descanso: 90 s CAMINANDO entre rectas · FC por debajo de 140 antes de la siguiente","[VC1]
 1. Bajar el ritmo naturalmente los últimos 5 min
 2. Caminar 3 min
-3. Estiramiento suave 30 s c/u: isquios · cuádriceps · gemelo · sóleo · flexor de cadera · glúteo",,"Rutina diaria (8 min): movilidad de tobillo 2' · 90/90 de cadera 2' · puente de glúteo x15 · plancha 45"" · respiración diafragmática 2'","El grueso del volumen vive aquí. FC techo 152. Terminar con 4 rectas de 100 m en progresión, vuelta caminando."
+3. Estiramiento suave 30 s c/u: isquios · cuádriceps · gemelo · sóleo · flexor de cadera · glúteo",,"Rutina diaria (8 min): movilidad de tobillo 2' · 90/90 de cadera 2' · puente de glúteo x15 · plancha 45"" · respiración diafragmática 2'","El grueso del volumen vive aquí. FC techo 152. Terminar con 4 rectas de 100 m en progresión y 90 s CAMINANDO entre ellas: el paso lo cierra el reloj, no tú."
 2026-12-31,Jueves,Semana 14 · DESCARGA + TEST C,"Bloque marzo · Umbral, el motor",Rodaje base + 4 rectas,9 km,4:43-5:10,Z2 base aerobica (141-152),"[C1]
 1. Movilidad dinámica 5 min: círculos de cadera · balanceo frontal 10/lado · balanceo lateral 10/lado · círculos de tobillo · rotación de tronco
 2. Caminar rápido 3 min
@@ -2347,7 +2365,8 @@ Zona: Z2 base aerobica (141-152)","[VC1]
 4. ⚑ En día fácil no hacen falta drills ni rectas. El trote es el calentamiento.","Rodaje base + 4 rectas
 Volumen: 9 km
 Ritmo: 4:43-5:10
-Zona: Z2 base aerobica (141-152)","[VC1]
+Zona: Z2 base aerobica (141-152)
+Descanso: 90 s CAMINANDO entre rectas · FC por debajo de 140 antes de la siguiente","[VC1]
 1. Bajar el ritmo naturalmente los últimos 5 min
 2. Caminar 3 min
 3. Estiramiento suave 30 s c/u: isquios · cuádriceps · gemelo · sóleo · flexor de cadera · glúteo","Movilidad 15 min · opcional en Comando Fuerza
@@ -2430,10 +2449,11 @@ Descanso: 3 min de trote.","[VC2]
 4. ⚑ En día fácil no hacen falta drills ni rectas. El trote es el calentamiento.","Rodaje base + 6 rectas
 Volumen: 10 km
 Ritmo: 4:43-5:10
-Zona: Z2 base aerobica (141-152)","[VC1]
+Zona: Z2 base aerobica (141-152)
+Descanso: 90 s CAMINANDO entre rectas · FC por debajo de 140 antes de la siguiente","[VC1]
 1. Bajar el ritmo naturalmente los últimos 5 min
 2. Caminar 3 min
-3. Estiramiento suave 30 s c/u: isquios · cuádriceps · gemelo · sóleo · flexor de cadera · glúteo",,"Rutina diaria (8 min): movilidad de tobillo 2' · 90/90 de cadera 2' · puente de glúteo x15 · plancha 45"" · respiración diafragmática 2'","El grueso del volumen vive aquí. FC techo 152. Terminar con 6 rectas de 100 m en progresión, vuelta caminando."
+3. Estiramiento suave 30 s c/u: isquios · cuádriceps · gemelo · sóleo · flexor de cadera · glúteo",,"Rutina diaria (8 min): movilidad de tobillo 2' · 90/90 de cadera 2' · puente de glúteo x15 · plancha 45"" · respiración diafragmática 2'","El grueso del volumen vive aquí. FC techo 152. Terminar con 6 rectas de 100 m en progresión y 90 s CAMINANDO entre ellas: el paso lo cierra el reloj, no tú."
 2027-01-07,Jueves,Semana 15 · Carga · 45 min de umbral,"Bloque marzo · Umbral, el motor",UMBRAL — reps a Z5,11 km total,3 x 2000 m a 3:39-3:47,Z5 umbral / mlss (lt2) (183-189),"[C2]
 1. Movilidad dinámica 5 min
 2. Trote progresivo 15-18 min terminando en 4:43-5:10. FC no debe pasar 152
@@ -2492,7 +2512,7 @@ Zona: Z2 base aerobica (141-152) → Z3 (153-174)","[VC3]
 Volumen: 6 km total
 Ritmo: 10 x 20 s cuesta fuerte
 Zona: N neuromuscular (FC no aplica)
-Descanso: Bajar CAMINANDO.","[VC4]
+Descanso: 2 min CAMINANDO · bajar la cuesta andando y esperar abajo a que el reloj cierre el paso · FC por debajo de 140","[VC4]
 1. Trote suave 8-10 min
 2. Estiramiento con énfasis en isquios y gemelos
 3. ⚑ Los esfuerzos máximos cargan el tendón. No te lo saltes.","FUERZA B — Pliometría + Core (35 min) · Comando Fuerza
@@ -2540,10 +2560,11 @@ Descanso: 1 min de trote.","[VC2]
 4. ⚑ En día fácil no hacen falta drills ni rectas. El trote es el calentamiento.","Rodaje base + 4 rectas
 Volumen: 10 km
 Ritmo: 4:43-5:10
-Zona: Z2 base aerobica (141-152)","[VC1]
+Zona: Z2 base aerobica (141-152)
+Descanso: 90 s CAMINANDO entre rectas · FC por debajo de 140 antes de la siguiente","[VC1]
 1. Bajar el ritmo naturalmente los últimos 5 min
 2. Caminar 3 min
-3. Estiramiento suave 30 s c/u: isquios · cuádriceps · gemelo · sóleo · flexor de cadera · glúteo",,"Rutina diaria (8 min): movilidad de tobillo 2' · 90/90 de cadera 2' · puente de glúteo x15 · plancha 45"" · respiración diafragmática 2'","El grueso del volumen vive aquí. FC techo 152. Terminar con 4 rectas de 100 m en progresión, vuelta caminando."
+3. Estiramiento suave 30 s c/u: isquios · cuádriceps · gemelo · sóleo · flexor de cadera · glúteo",,"Rutina diaria (8 min): movilidad de tobillo 2' · 90/90 de cadera 2' · puente de glúteo x15 · plancha 45"" · respiración diafragmática 2'","El grueso del volumen vive aquí. FC techo 152. Terminar con 4 rectas de 100 m en progresión y 90 s CAMINANDO entre ellas: el paso lo cierra el reloj, no tú."
 2027-01-14,Jueves,Semana 16 · Carga + marcador de mitad,"Bloque marzo · Umbral, el motor",TEST D — 3000 m contrarreloj,11 km total,"A tope, parciales cada 400 m",máxima,"[C2]
 1. Movilidad dinámica 5 min
 2. Trote progresivo 15-18 min terminando en 4:43-5:10. FC no debe pasar 152
@@ -2598,7 +2619,7 @@ Zona: Z2 base aerobica (141-152)","[VC3]
 Volumen: 5 km total
 Ritmo: 6 x 20 s cuesta fuerte
 Zona: N neuromuscular (FC no aplica)
-Descanso: Bajar CAMINANDO.","[VC4]
+Descanso: 2 min CAMINANDO · bajar la cuesta andando y esperar abajo a que el reloj cierre el paso · FC por debajo de 140","[VC4]
 1. Trote suave 8-10 min
 2. Estiramiento con énfasis en isquios y gemelos
 3. ⚑ Los esfuerzos máximos cargan el tendón. No te lo saltes.","FUERZA B — Pliometría + Core (35 min) · Comando Fuerza
@@ -2646,10 +2667,11 @@ Descanso: 1:30 de trote.","[VC2]
 4. ⚑ En día fácil no hacen falta drills ni rectas. El trote es el calentamiento.","Rodaje base + 6 rectas
 Volumen: 10 km
 Ritmo: 4:43-5:10
-Zona: Z2 base aerobica (141-152)","[VC1]
+Zona: Z2 base aerobica (141-152)
+Descanso: 90 s CAMINANDO entre rectas · FC por debajo de 140 antes de la siguiente","[VC1]
 1. Bajar el ritmo naturalmente los últimos 5 min
 2. Caminar 3 min
-3. Estiramiento suave 30 s c/u: isquios · cuádriceps · gemelo · sóleo · flexor de cadera · glúteo",,"Rutina diaria (8 min): movilidad de tobillo 2' · 90/90 de cadera 2' · puente de glúteo x15 · plancha 45"" · respiración diafragmática 2'","El grueso del volumen vive aquí. FC techo 152. Terminar con 6 rectas de 100 m en progresión, vuelta caminando."
+3. Estiramiento suave 30 s c/u: isquios · cuádriceps · gemelo · sóleo · flexor de cadera · glúteo",,"Rutina diaria (8 min): movilidad de tobillo 2' · 90/90 de cadera 2' · puente de glúteo x15 · plancha 45"" · respiración diafragmática 2'","El grueso del volumen vive aquí. FC techo 152. Terminar con 6 rectas de 100 m en progresión y 90 s CAMINANDO entre ellas: el paso lo cierra el reloj, no tú."
 2027-01-21,Jueves,Semana 17 · DESCARGA,"Bloque marzo · Umbral, el motor",Rodaje base + 4 rectas,9 km,4:43-5:10,Z2 base aerobica (141-152),"[C1]
 1. Movilidad dinámica 5 min: círculos de cadera · balanceo frontal 10/lado · balanceo lateral 10/lado · círculos de tobillo · rotación de tronco
 2. Caminar rápido 3 min
@@ -2657,7 +2679,8 @@ Zona: Z2 base aerobica (141-152)","[VC1]
 4. ⚑ En día fácil no hacen falta drills ni rectas. El trote es el calentamiento.","Rodaje base + 4 rectas
 Volumen: 9 km
 Ritmo: 4:43-5:10
-Zona: Z2 base aerobica (141-152)","[VC1]
+Zona: Z2 base aerobica (141-152)
+Descanso: 90 s CAMINANDO entre rectas · FC por debajo de 140 antes de la siguiente","[VC1]
 1. Bajar el ritmo naturalmente los últimos 5 min
 2. Caminar 3 min
 3. Estiramiento suave 30 s c/u: isquios · cuádriceps · gemelo · sóleo · flexor de cadera · glúteo","FUERZA A — Máxima (45 min) · Comando Fuerza
@@ -2702,7 +2725,7 @@ Zona: Z2 base aerobica (141-152)","[VC3]
 Volumen: 5 km total
 Ritmo: 8 x 20 s cuesta fuerte
 Zona: N neuromuscular (FC no aplica)
-Descanso: Bajar CAMINANDO.","[VC4]
+Descanso: 2 min CAMINANDO · bajar la cuesta andando y esperar abajo a que el reloj cierre el paso · FC por debajo de 140","[VC4]
 1. Trote suave 8-10 min
 2. Estiramiento con énfasis en isquios y gemelos
 3. ⚑ Los esfuerzos máximos cargan el tendón. No te lo saltes.","FUERZA B — Pliometría + Core (35 min) · Comando Fuerza
@@ -2750,10 +2773,11 @@ Descanso: 2 min de trote.","[VC2]
 4. ⚑ En día fácil no hacen falta drills ni rectas. El trote es el calentamiento.","Rodaje base + 6 rectas
 Volumen: 11 km
 Ritmo: 4:43-5:10
-Zona: Z2 base aerobica (141-152)","[VC1]
+Zona: Z2 base aerobica (141-152)
+Descanso: 90 s CAMINANDO entre rectas · FC por debajo de 140 antes de la siguiente","[VC1]
 1. Bajar el ritmo naturalmente los últimos 5 min
 2. Caminar 3 min
-3. Estiramiento suave 30 s c/u: isquios · cuádriceps · gemelo · sóleo · flexor de cadera · glúteo",,"Rutina diaria (8 min): movilidad de tobillo 2' · 90/90 de cadera 2' · puente de glúteo x15 · plancha 45"" · respiración diafragmática 2'","El grueso del volumen vive aquí. FC techo 152. Terminar con 6 rectas de 100 m en progresión, vuelta caminando."
+3. Estiramiento suave 30 s c/u: isquios · cuádriceps · gemelo · sóleo · flexor de cadera · glúteo",,"Rutina diaria (8 min): movilidad de tobillo 2' · 90/90 de cadera 2' · puente de glúteo x15 · plancha 45"" · respiración diafragmática 2'","El grueso del volumen vive aquí. FC techo 152. Terminar con 6 rectas de 100 m en progresión y 90 s CAMINANDO entre ellas: el paso lo cierra el reloj, no tú."
 2027-01-28,Jueves,Semana 18 · Entra el VO2,Bloque marzo · Umbral + VO2 · pico de volumen,VO2max,12 km total,5 x 1000 m a 3:15-3:20,Z6 vo2max (190-190),"[C2]
 1. Movilidad dinámica 5 min
 2. Trote progresivo 15-18 min terminando en 4:43-5:10. FC no debe pasar 152
@@ -2812,7 +2836,7 @@ Zona: Z2 base aerobica (141-152) → Z3 (153-174)","[VC3]
 Volumen: 6 km total
 Ritmo: 8 x 20 s cuesta fuerte
 Zona: N neuromuscular (FC no aplica)
-Descanso: Bajar CAMINANDO.","[VC4]
+Descanso: 2 min CAMINANDO · bajar la cuesta andando y esperar abajo a que el reloj cierre el paso · FC por debajo de 140","[VC4]
 1. Trote suave 8-10 min
 2. Estiramiento con énfasis en isquios y gemelos
 3. ⚑ Los esfuerzos máximos cargan el tendón. No te lo saltes.","FUERZA B — Pliometría + Core (35 min) · Comando Fuerza
@@ -2860,10 +2884,11 @@ Descanso: 3 min de trote.","[VC2]
 4. ⚑ En día fácil no hacen falta drills ni rectas. El trote es el calentamiento.","Rodaje base + 6 rectas
 Volumen: 11 km
 Ritmo: 4:43-5:10
-Zona: Z2 base aerobica (141-152)","[VC1]
+Zona: Z2 base aerobica (141-152)
+Descanso: 90 s CAMINANDO entre rectas · FC por debajo de 140 antes de la siguiente","[VC1]
 1. Bajar el ritmo naturalmente los últimos 5 min
 2. Caminar 3 min
-3. Estiramiento suave 30 s c/u: isquios · cuádriceps · gemelo · sóleo · flexor de cadera · glúteo",,"Rutina diaria (8 min): movilidad de tobillo 2' · 90/90 de cadera 2' · puente de glúteo x15 · plancha 45"" · respiración diafragmática 2'","El grueso del volumen vive aquí. FC techo 152. Terminar con 6 rectas de 100 m en progresión, vuelta caminando."
+3. Estiramiento suave 30 s c/u: isquios · cuádriceps · gemelo · sóleo · flexor de cadera · glúteo",,"Rutina diaria (8 min): movilidad de tobillo 2' · 90/90 de cadera 2' · puente de glúteo x15 · plancha 45"" · respiración diafragmática 2'","El grueso del volumen vive aquí. FC techo 152. Terminar con 6 rectas de 100 m en progresión y 90 s CAMINANDO entre ellas: el paso lo cierra el reloj, no tú."
 2027-02-04,Jueves,Semana 19 · Carga alta,Bloque marzo · Umbral + VO2 · pico de volumen,VO2max,13 km total,6 x 1000 m a 3:15-3:20,Z6 vo2max (190-190),"[C2]
 1. Movilidad dinámica 5 min
 2. Trote progresivo 15-18 min terminando en 4:43-5:10. FC no debe pasar 152
@@ -2922,7 +2947,7 @@ Zona: Z2 base aerobica (141-152) → Z3 (153-174)","[VC3]
 Volumen: 6 km total
 Ritmo: 8 x 20 s cuesta fuerte
 Zona: N neuromuscular (FC no aplica)
-Descanso: Bajar CAMINANDO.","[VC4]
+Descanso: 2 min CAMINANDO · bajar la cuesta andando y esperar abajo a que el reloj cierre el paso · FC por debajo de 140","[VC4]
 1. Trote suave 8-10 min
 2. Estiramiento con énfasis en isquios y gemelos
 3. ⚑ Los esfuerzos máximos cargan el tendón. No te lo saltes.","FUERZA B — Pliometría + Core (35 min) · Comando Fuerza
@@ -2970,10 +2995,11 @@ Descanso: 4 min de trote.","[VC2]
 4. ⚑ En día fácil no hacen falta drills ni rectas. El trote es el calentamiento.","Rodaje base + 6 rectas
 Volumen: 10 km
 Ritmo: 4:43-5:10
-Zona: Z2 base aerobica (141-152)","[VC1]
+Zona: Z2 base aerobica (141-152)
+Descanso: 90 s CAMINANDO entre rectas · FC por debajo de 140 antes de la siguiente","[VC1]
 1. Bajar el ritmo naturalmente los últimos 5 min
 2. Caminar 3 min
-3. Estiramiento suave 30 s c/u: isquios · cuádriceps · gemelo · sóleo · flexor de cadera · glúteo",,"Rutina diaria (8 min): movilidad de tobillo 2' · 90/90 de cadera 2' · puente de glúteo x15 · plancha 45"" · respiración diafragmática 2'","El grueso del volumen vive aquí. FC techo 152. Terminar con 6 rectas de 100 m en progresión, vuelta caminando."
+3. Estiramiento suave 30 s c/u: isquios · cuádriceps · gemelo · sóleo · flexor de cadera · glúteo",,"Rutina diaria (8 min): movilidad de tobillo 2' · 90/90 de cadera 2' · puente de glúteo x15 · plancha 45"" · respiración diafragmática 2'","El grueso del volumen vive aquí. FC techo 152. Terminar con 6 rectas de 100 m en progresión y 90 s CAMINANDO entre ellas: el paso lo cierra el reloj, no tú."
 2027-02-11,Jueves,Semana 20 · PICO DE VOLUMEN,Bloque marzo · Umbral + VO2 · pico de volumen,VO2max,13 km total,5 x 1200 m a 3:15-3:20,Z6 vo2max (190-190),"[C2]
 1. Movilidad dinámica 5 min
 2. Trote progresivo 15-18 min terminando en 4:43-5:10. FC no debe pasar 152
@@ -3032,7 +3058,7 @@ Zona: Z2 base aerobica (141-152) → Z3 (153-174)","[VC3]
 Volumen: 6 km total
 Ritmo: 8 x 20 s cuesta fuerte
 Zona: N neuromuscular (FC no aplica)
-Descanso: Bajar CAMINANDO.","[VC4]
+Descanso: 2 min CAMINANDO · bajar la cuesta andando y esperar abajo a que el reloj cierre el paso · FC por debajo de 140","[VC4]
 1. Trote suave 8-10 min
 2. Estiramiento con énfasis en isquios y gemelos
 3. ⚑ Los esfuerzos máximos cargan el tendón. No te lo saltes.","FUERZA B — Pliometría + Core (35 min) · Comando Fuerza
@@ -3080,10 +3106,11 @@ Descanso: 1 min de trote.","[VC2]
 4. ⚑ En día fácil no hacen falta drills ni rectas. El trote es el calentamiento.","Rodaje base + 4 rectas
 Volumen: 10 km
 Ritmo: 4:43-5:10
-Zona: Z2 base aerobica (141-152)","[VC1]
+Zona: Z2 base aerobica (141-152)
+Descanso: 90 s CAMINANDO entre rectas · FC por debajo de 140 antes de la siguiente","[VC1]
 1. Bajar el ritmo naturalmente los últimos 5 min
 2. Caminar 3 min
-3. Estiramiento suave 30 s c/u: isquios · cuádriceps · gemelo · sóleo · flexor de cadera · glúteo",,"Rutina diaria (8 min): movilidad de tobillo 2' · 90/90 de cadera 2' · puente de glúteo x15 · plancha 45"" · respiración diafragmática 2'","El grueso del volumen vive aquí. FC techo 152. Terminar con 4 rectas de 100 m en progresión, vuelta caminando."
+3. Estiramiento suave 30 s c/u: isquios · cuádriceps · gemelo · sóleo · flexor de cadera · glúteo",,"Rutina diaria (8 min): movilidad de tobillo 2' · 90/90 de cadera 2' · puente de glúteo x15 · plancha 45"" · respiración diafragmática 2'","El grueso del volumen vive aquí. FC techo 152. Terminar con 4 rectas de 100 m en progresión y 90 s CAMINANDO entre ellas: el paso lo cierra el reloj, no tú."
 2027-02-18,Jueves,Semana 21 · DESCARGA + zonas finales,Bloque marzo · Umbral + VO2 · pico de volumen,TEST A — Retest de 30 min (zonas finales),12 km total,Máximo esfuerzo sostenible 30 min,zonas de la fase específica,"[C5]
 1. Movilidad dinámica 6 min
 2. Trote 18 min: 12 min Z1 + 6 min subiendo a Z2
@@ -3140,7 +3167,7 @@ Zona: Z2 base aerobica (141-152)","[VC3]
 Volumen: 5 km total
 Ritmo: 6 x 20 s cuesta fuerte
 Zona: N neuromuscular (FC no aplica)
-Descanso: Bajar CAMINANDO.","[VC4]
+Descanso: 2 min CAMINANDO · bajar la cuesta andando y esperar abajo a que el reloj cierre el paso · FC por debajo de 140","[VC4]
 1. Trote suave 8-10 min
 2. Estiramiento con énfasis en isquios y gemelos
 3. ⚑ Los esfuerzos máximos cargan el tendón. No te lo saltes.","FUERZA B — Pliometría + Core (35 min) · Comando Fuerza
@@ -3188,10 +3215,11 @@ Descanso: 2:30 de trote.","[VC2]
 4. ⚑ En día fácil no hacen falta drills ni rectas. El trote es el calentamiento.","Rodaje base + 6 rectas
 Volumen: 10 km
 Ritmo: 4:43-5:10
-Zona: Z2 base aerobica (141-152)","[VC1]
+Zona: Z2 base aerobica (141-152)
+Descanso: 90 s CAMINANDO entre rectas · FC por debajo de 140 antes de la siguiente","[VC1]
 1. Bajar el ritmo naturalmente los últimos 5 min
 2. Caminar 3 min
-3. Estiramiento suave 30 s c/u: isquios · cuádriceps · gemelo · sóleo · flexor de cadera · glúteo",,"Rutina diaria (8 min): movilidad de tobillo 2' · 90/90 de cadera 2' · puente de glúteo x15 · plancha 45"" · respiración diafragmática 2'","El grueso del volumen vive aquí. FC techo 152. Terminar con 6 rectas de 100 m en progresión, vuelta caminando."
+3. Estiramiento suave 30 s c/u: isquios · cuádriceps · gemelo · sóleo · flexor de cadera · glúteo",,"Rutina diaria (8 min): movilidad de tobillo 2' · 90/90 de cadera 2' · puente de glúteo x15 · plancha 45"" · respiración diafragmática 2'","El grueso del volumen vive aquí. FC techo 152. Terminar con 6 rectas de 100 m en progresión y 90 s CAMINANDO entre ellas: el paso lo cierra el reloj, no tú."
 2027-02-25,Jueves,Semana 22 · Específico 5K,Bloque marzo · Específico 5K,SIMULACIÓN 5K PARTIDO,13 km total,2000 + 1600 + 1000 + 400 a 3:23 · último a 3:15,Z6 vo2max (190-190),"[C2]
 1. Movilidad dinámica 5 min
 2. Trote progresivo 15-18 min terminando en 4:43-5:10. FC no debe pasar 152
@@ -3250,7 +3278,7 @@ Zona: Z2 base aerobica (141-152) → Z3 (153-174)","[VC3]
 Volumen: 5 km total
 Ritmo: 6 x 20 s cuesta fuerte
 Zona: N neuromuscular (FC no aplica)
-Descanso: Bajar CAMINANDO.","[VC4]
+Descanso: 2 min CAMINANDO · bajar la cuesta andando y esperar abajo a que el reloj cierre el paso · FC por debajo de 140","[VC4]
 1. Trote suave 8-10 min
 2. Estiramiento con énfasis en isquios y gemelos
 3. ⚑ Los esfuerzos máximos cargan el tendón. No te lo saltes.","FUERZA B — Pliometría + Core (35 min) · Comando Fuerza
@@ -3298,10 +3326,11 @@ Descanso: 1 min de trote.","[VC2]
 4. ⚑ En día fácil no hacen falta drills ni rectas. El trote es el calentamiento.","Rodaje base + 4 rectas
 Volumen: 9 km
 Ritmo: 4:43-5:10
-Zona: Z2 base aerobica (141-152)","[VC1]
+Zona: Z2 base aerobica (141-152)
+Descanso: 90 s CAMINANDO entre rectas · FC por debajo de 140 antes de la siguiente","[VC1]
 1. Bajar el ritmo naturalmente los últimos 5 min
 2. Caminar 3 min
-3. Estiramiento suave 30 s c/u: isquios · cuádriceps · gemelo · sóleo · flexor de cadera · glúteo",,"Rutina diaria (8 min): movilidad de tobillo 2' · 90/90 de cadera 2' · puente de glúteo x15 · plancha 45"" · respiración diafragmática 2'","El grueso del volumen vive aquí. FC techo 152. Terminar con 4 rectas de 100 m en progresión, vuelta caminando."
+3. Estiramiento suave 30 s c/u: isquios · cuádriceps · gemelo · sóleo · flexor de cadera · glúteo",,"Rutina diaria (8 min): movilidad de tobillo 2' · 90/90 de cadera 2' · puente de glúteo x15 · plancha 45"" · respiración diafragmática 2'","El grueso del volumen vive aquí. FC techo 152. Terminar con 4 rectas de 100 m en progresión y 90 s CAMINANDO entre ellas: el paso lo cierra el reloj, no tú."
 2027-03-04,Jueves,Semana 23 · Específico + marcador final,Bloque marzo · Específico 5K,TEST D — 3000 m contrarreloj FINAL,11 km total,"A tope, parciales cada 400 m",máxima,"[C2]
 1. Movilidad dinámica 5 min
 2. Trote progresivo 15-18 min terminando en 4:43-5:10. FC no debe pasar 152
@@ -3356,7 +3385,7 @@ Zona: Z2 base aerobica (141-152)","[VC3]
 Volumen: 5 km total
 Ritmo: 6 x 20 s cuesta fuerte
 Zona: N neuromuscular (FC no aplica)
-Descanso: Bajar CAMINANDO.","[VC4]
+Descanso: 2 min CAMINANDO · bajar la cuesta andando y esperar abajo a que el reloj cierre el paso · FC por debajo de 140","[VC4]
 1. Trote suave 8-10 min
 2. Estiramiento con énfasis en isquios y gemelos
 3. ⚑ Los esfuerzos máximos cargan el tendón. No te lo saltes.","FUERZA B — Pliometría + Core (35 min) · Comando Fuerza
@@ -3404,10 +3433,11 @@ Descanso: 2 min de trote.","[VC2]
 4. ⚑ En día fácil no hacen falta drills ni rectas. El trote es el calentamiento.","Rodaje base + 4 rectas
 Volumen: 9 km
 Ritmo: 4:43-5:10
-Zona: Z2 base aerobica (141-152)","[VC1]
+Zona: Z2 base aerobica (141-152)
+Descanso: 90 s CAMINANDO entre rectas · FC por debajo de 140 antes de la siguiente","[VC1]
 1. Bajar el ritmo naturalmente los últimos 5 min
 2. Caminar 3 min
-3. Estiramiento suave 30 s c/u: isquios · cuádriceps · gemelo · sóleo · flexor de cadera · glúteo",,"Rutina diaria (8 min): movilidad de tobillo 2' · 90/90 de cadera 2' · puente de glúteo x15 · plancha 45"" · respiración diafragmática 2'","El grueso del volumen vive aquí. FC techo 152. Terminar con 4 rectas de 100 m en progresión, vuelta caminando."
+3. Estiramiento suave 30 s c/u: isquios · cuádriceps · gemelo · sóleo · flexor de cadera · glúteo",,"Rutina diaria (8 min): movilidad de tobillo 2' · 90/90 de cadera 2' · puente de glúteo x15 · plancha 45"" · respiración diafragmática 2'","El grueso del volumen vive aquí. FC techo 152. Terminar con 4 rectas de 100 m en progresión y 90 s CAMINANDO entre ellas: el paso lo cierra el reloj, no tú."
 2027-03-11,Jueves,Semana 24 · Afinado,Bloque marzo · Específico 5K,SUB-UMBRAL corto,9 km total,3 x 8 min a 3:48-3:59,Z4 sub-umbral (175-182),"[C2]
 1. Movilidad dinámica 5 min
 2. Trote progresivo 15-18 min terminando en 4:43-5:10. FC no debe pasar 152
@@ -3505,7 +3535,8 @@ Descanso: 2 min completos de trote.","[VC2]
 4. ⚑ En día fácil no hacen falta drills ni rectas. El trote es el calentamiento.","Rodaje base + 4 rectas
 Volumen: 6 km
 Ritmo: 4:43-5:10
-Zona: Z2 base aerobica (141-152)","[VC1]
+Zona: Z2 base aerobica (141-152)
+Descanso: 90 s CAMINANDO entre rectas · FC por debajo de 140 antes de la siguiente","[VC1]
 1. Bajar el ritmo naturalmente los últimos 5 min
 2. Caminar 3 min
 3. Estiramiento suave 30 s c/u: isquios · cuádriceps · gemelo · sóleo · flexor de cadera · glúteo",,"Rutina diaria (8 min): movilidad de tobillo 2' · 90/90 de cadera 2' · puente de glúteo x15 · plancha 45"" · respiración diafragmática 2'",Suave con 4 rectas. FC techo Z1.
@@ -3575,6 +3606,7 @@ REGLAS DE ORO DEL BLOQUE
 ,"FUERZA GUIADA EN COMANDO FUERZA — 2 sesiones por semana con carga, más el viernes de movilidad sin peso: 3 de los 20 días del mes, unos 13. Los 7 que sobran NO son días perdidos, son el margen para recolocar una sesión cuando la semana se mueve. Una cuarta sesión con carga tendría que caer en lunes, miércoles o viernes, y esos días son los que absorben el umbral: ahí la fuerza resta, no suma."
 ,"Se entrena los 7 días, pero el VIERNES es el día ajustable: es el único que se puede convertir en descanso total sin recuperarlo, y el primero que se recorta cuando algo va mal. Los otros seis no se negocian."
 ,"La semana perdida cuesta más que la sesión perdida. Piso mínimo: 5 sesiones y 60% del volumen semanal, aunque todo salga mal."
+,"LA SESIÓN GRANDE VA EN EL DÍA QUE APARECE. Adherencia medida del 21-sep al 29-nov, 68 sesiones prescritas y 34 corridas: martes 67%, lunes 67%, jueves 60%, miércoles 50%, viernes 40%, domingo 40%, sábado 30%. El sábado llevaba 124 de los 528 km del plan —el día con más volumen— y se corrieron 36: 88 km de agujero, el mayor del bloque, con el fondo perdido dos semanas seguidas. Un plan no se arregla pidiendo el mismo día por tercera vez: el fondo se coloca en martes, miércoles o jueves, y sábado y domingo solo llevan sesiones cuya ausencia no rompe la semana."
 ,"VOLVER DE UN PARÓN SE HACE POR TIEMPO, NO POR KILÓMETROS. El volumen plasmático cae ~5% en una semana sin correr y tarda otra en volver, así que la FC va 3-6 lpm alta para el mismo ritmo durante 3-5 sesiones. Un objetivo en km empuja a forzar el ritmo para cerrarlo; con los minutos contando y la FC de techo, el kilometraje es la consecuencia. Y los tests de deriva (B) y de FCmax (C) NO se corren en una re-entrada: miden justo lo que el parón acaba de mover y devuelven un ancla falsa."
 ,"Sin lactómetro, el control de la sesión de umbral es la DERIVA DE FC: la frecuencia debe estabilizarse dentro de la zona en los primeros 90 s de cada repetición, y entre la rep 2 y la última no debe subir más de 3 lpm al mismo ritmo. Si sube más, ibas por encima de LT2 aunque la media pareciera correcta."
 ,Si aparece molestia: se recorta el fondo antes que la calidad. Dos días de molestia seguidos = parar y revisar.
