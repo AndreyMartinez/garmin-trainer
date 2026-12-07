@@ -44,24 +44,22 @@ jobs:
       - name: Ensayo
         run: node sube_garmin.js --desde '${{ steps.semana.outputs.lunes }}' --dias 7 | tee ensayo.txt
 
-      - name: Ningun descanso a golpe de boton
-        # Regla del 30-nov-2026 ("no dejes que yo tome cuando descansar"). 'hasta pulsar
-        # vuelta' es legitimo en warmup y cooldown, que son marcadores de SITIO, y en las
-        # dos subidas de aproximacion del calentamiento C4, que compilan como un
-        # 'interval hasta pulsar vuelta' seguido de su 'recovery hasta pulsar vuelta'.
-        # Cualquier otro 'recovery hasta pulsar vuelta' es un descanso que volvio a
-        # quedar en sus manos: no se sube.
+      - name: Ningun paso a golpe de boton
+        # Regla del 30-nov-2026 («no dejes que yo tome cuando descansar»), extendida el
+        # 7-dic-2026 («tenia que decidir yo cuanto era el tiempo de descanso o de subida;
+        # siempre define los tiempos»): ya no hay excepciones. Calentamiento, aproximaciones
+        # en cuesta, descansos y vuelta a la calma van cronometrados o por distancia. El
+        # unico paso que se cierra con el boton es el de la CARRERA, que termina en la meta.
         run: |
           set -euo pipefail
           malos=$(awk '
-            /^[[:space:]]+interval[[:space:]]+hasta pulsar vuelta/ { aprox=1; next }
-            /^[[:space:]]+recovery[[:space:]]+hasta pulsar vuelta/ { if (!aprox) bad++; aprox=0; next }
-            { aprox=0 }
+            /^  [0-9]{4}-[0-9]{2}-[0-9]{2}/ { carrera = ($0 ~ /CARRERA/) ; next }
+            /hasta pulsar vuelta/ { if (!carrera) { bad++; print "  " $0 > "/dev/stderr" } }
             END { print bad+0 }
           ' ensayo.txt)
-          echo "descansos a golpe de boton fuera de C4: $malos"
+          echo "pasos a golpe de boton fuera de la carrera: $malos"
           if [ "$malos" -gt 0 ]; then
-            echo '::error::Hay descansos a golpe de boton fuera de las aproximaciones de C4. No se sube.'
+            echo '::error::Hay pasos a golpe de boton fuera del dia de carrera. No se sube.'
             exit 1
           fi
 

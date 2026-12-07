@@ -148,6 +148,15 @@ igualada.** Volumen y ritmo bruto no comparan nada entre semanas con terreno dis
   **2 subidas de aproximación del calentamiento C4**, cuya frontera es un sitio y no una
   duración. El workflow de subida lo verifica solo y **falla** si aparece otra.
 
+  **Actualizado el 7-dic-2026: ya no hay excepciones.** Sobre el domingo de cuestas dijo:
+  «tenía que decidir yo cuánto era el tiempo de descanso o de subida; siempre define los
+  tiempos». Las 2 aproximaciones de C4 son ahora **30 s de subida + 2 min bajando
+  caminando**, cronometradas, y la movilidad, los drills y los estiramientos de la vuelta a
+  la calma también van por tiempo. El único paso que se cierra con el botón es el de la
+  **carrera**, porque termina en la meta. `subir-reloj.yml` falla si aparece cualquier otro
+  paso «hasta pulsar vuelta». No vuelvas a meter un paso a golpe de botón por ningún
+  motivo, ni siquiera si su frontera es un sitio y no una duración.
+
   **El techo de Z1 solo va donde el descanso es CAMINANDO.** Entre reps de umbral o VO2 el
   descanso es trote y va sin objetivo de FC: pedir ≤140 lpm dos minutos después de seis en
   Z3 es inalcanzable, y una alarma imposible enseña a ignorar las alarmas.

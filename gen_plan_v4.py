@@ -110,7 +110,12 @@ CAL = {
  'C4': ["Movilidad dinámica 5 min",
         f"Trote 15 min en {Z('Z1', False)} — llega a la cuesta caliente de verdad",
         "Drills 4 min + 3 rectas progresivas en llano",
-        "2 subidas de aproximación: una al 70% y otra al 85%",
+        # AJUSTE DEL 7-DIC-2026 — dato: el atleta, sobre el domingo de cuestas, «tenía que
+        # decidir yo cuánto era el tiempo de descanso o de subida; siempre define los
+        # tiempos». Las dos aproximaciones eran los últimos pasos a golpe de botón del plan.
+        # Ahora tienen duración: 30 s de subida (más que cualquier rep de 20 s del bloque) y
+        # 2 min bajando caminando, el mismo descanso que DESC_CUESTA_20.
+        "2 subidas de aproximación de 30 s: la 1ª al 70% y la 2ª al 85%, con 2 min bajando CAMINANDO después de cada una. Las cierra el reloj",
         "⚑ CRÍTICO: nunca arranques a máximo en frío. El riesgo de isquios es real."],
  'C5': ["Movilidad dinámica 6 min",
         "Trote 18 min: 12 min Z1 + 6 min subiendo a Z2",

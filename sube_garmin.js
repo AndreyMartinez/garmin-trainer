@@ -163,10 +163,14 @@ function conHijos(grupo, hijos) {
 // "12 min Z1 + 6 min a Z2 + drills + 5 rectas de 80 m" no existia: se corria lo primero.
 // Aqui cada codigo se traduce a los pasos que el reloj sabe guiar.
 //
-// Los bloques sin ritmo medible (movilidad, drills, estiramiento) van a golpe de VUELTA:
-// son una lista de control que hay que cerrar, no un cronometro.
+// Los bloques sin ritmo medible (movilidad, drills, estiramiento) van CRONOMETRADOS, con
+// la duracion que ya decia su texto. Hasta el 7-dic-2026 iban a golpe de VUELTA, como una
+// lista de control; el atleta lo pidio al reves: «no me gusto el domingo, tenia que
+// decidir yo cuanto era el descanso o la subida, siempre define los tiempos». Ningun paso
+// del plan, ni de calentamiento ni de vuelta a la calma, queda a su criterio.
 
-const GATE = (txt) => paso('warmup', 'lap', null, null, txt);
+const GATE = (min, txt) => paso('warmup', 'time', Math.round(min * 60), null, txt);
+const CALMA = (min, txt) => paso('cooldown', 'time', Math.round(min * 60), null, txt);
 // Las rectas del CALENTAMIENTO llevan 60 s, no los 90 s de las rectas del final de un
 // rodaje, y la diferencia es de proposito: aqui la recta es submaxima y existe para llegar
 // caliente, asi que la FC NO debe bajar — 60 s es lo que tarda en volver andando los 80 m y
@@ -183,8 +187,8 @@ const CAL = {
     // Dia facil: el trote ES el calentamiento. Solo se separa el primer km, que por
     // regla del plan va en Z1 aunque la sesion sea de Z2.
     C1: (d) => {
-        const ps = [GATE('Movilidad dinamica 5 min (cadera · balanceos · tobillo · tronco) '
-            + '+ caminar rapido 3 min. Pulsa VUELTA al empezar a trotar.')];
+        const ps = [GATE(8, 'Movilidad dinamica 5 min (cadera · balanceos · tobillo · tronco) '
+            + '+ caminar rapido 3 min. El reloj te avisa cuando toca trotar.')];
         if (!/^Z1/.test(d.zona || '')) {
             ps.push(paso('warmup', 'distance', 1000, { fc: [90, techoZona('Z1')] },
                 `Primer km 40 s/km mas lento que el objetivo. FC <= ${techoZona('Z1')} SIEMPRE.`));
@@ -193,58 +197,62 @@ const CAL = {
     },
     // Dia de calidad: progresivo + drills + 4 rectas + pausa.
     C2: () => [
-        GATE('Movilidad dinamica 5 min. Pulsa VUELTA al empezar a trotar.'),
+        GATE(5, 'Movilidad dinamica 5 min. El reloj te avisa cuando toca trotar.'),
         paso('warmup', 'time', 16 * 60, { fc: [100, techoZona('Z2')] },
             `Trote progresivo 16 min terminando en Z2. FC no debe pasar ${techoZona('Z2')}.`),
-        GATE('Drills 5 min: skipping A 2x20 m · skipping B 2x20 m · talon-gluteo 2x20 m '
+        GATE(5, 'Drills 5 min: skipping A 2x20 m · skipping B 2x20 m · talon-gluteo 2x20 m '
             + '· carioca 2x20 m · taloneo rapido 2x20 m'),
         rectas(4, 80, 'Recta progresiva de 80 m — la ULTIMA al 95% del ritmo de la sesion'),
         paso('rest', 'time', 150, null, 'Pausa 2-3 min: hidratar y respirar'),
     ],
     // Fondo: los primeros 3 km en Z1 y CUENTAN dentro del volumen del dia.
     C3: () => [
-        GATE('Movilidad dinamica 5 min con enfasis en cadera y tobillo'),
+        GATE(5, 'Movilidad dinamica 5 min con enfasis en cadera y tobillo'),
         paso('warmup', 'distance', 3000, { fc: [90, techoZona('Z1')] },
             `Primeros 3 km del fondo en Z1 — FC <= ${techoZona('Z1')}. Cuentan en el total.`),
     ],
     // Cuestas y esfuerzos maximos: llegar caliente de verdad, con aproximaciones.
     C4: () => [
-        GATE('Movilidad dinamica 5 min'),
+        GATE(5, 'Movilidad dinamica 5 min'),
         paso('warmup', 'time', 15 * 60, { fc: [90, techoZona('Z1')] },
             `Trote 15 min en Z1 (<= ${techoZona('Z1')}) — llega a la cuesta caliente`),
-        GATE('Drills 4 min'),
+        GATE(4, 'Drills 4 min'),
         rectas(3, 80, 'Recta progresiva de 80 m en llano'),
-        // Los dos unicos pasos del plan que siguen a golpe de boton, y a proposito: su
-        // frontera es un SITIO (la cuesta, el pie de la cuesta), no una duracion, y un
-        // cronometro corto dejaria la siguiente aproximacion arrancando a media ladera.
-        // Lo que si se quita es el juicio: se pulsa al llegar, no cuando uno se sienta listo.
-        repetir(2, [
-            paso('interval', 'lap', null, null,
-                'Subida de aproximacion: la 1a al 70%, la 2a al 85%. Nunca a maximo en frio. '
-                + 'Pulsa VUELTA ARRIBA, al coronar.'),
-            paso('recovery', 'lap', null, null,
-                'Bajada trotando. Pulsa VUELTA ABAJO, al llegar al pie — no cuando te sientas '
-                + 'listo: esto es calentamiento y no hay nada que recuperar todavia.')
-        ]),
+        // Las dos aproximaciones fueron los ultimos pasos a golpe de boton del plan, con
+        // la idea de que su frontera era un SITIO (la cima, el pie). El 7-dic-2026 el
+        // atleta dijo que justo eso le estorbo: «tenia que decidir yo cuanto era el tiempo
+        // de descanso o de subida». Ahora son 30 s de subida y 2 min bajando CAMINANDO:
+        // 30 s es mas que cualquier repeticion de 20 s del bloque, asi que la cuesta queda
+        // reconocida, y 2 min es el mismo descanso que entre cuestas de 20 s (bajar andando
+        // 70-90 s + esperar abajo). Sin objetivo de FC: es calentamiento, la FC no tiene que
+        // bajar, y una alarma imposible ensena a ignorar las alarmas.
+        paso('interval', 'time', 30, null,
+            'Aproximacion 1/2: 30 s cuesta arriba al 70%. Nunca a maximo en frio.'),
+        paso('recovery', 'time', 120, null,
+            'Bajar CAMINANDO y esperar abajo: 2 min, los cierra el reloj.'),
+        paso('interval', 'time', 30, null,
+            'Aproximacion 2/2: 30 s cuesta arriba al 85%.'),
+        paso('recovery', 'time', 120, null,
+            'Bajar CAMINANDO y esperar abajo: 2 min. Al terminar arranca la primera cuesta.'),
     ],
     // Tests: el protocolo es el test. Doce minutos en Z1 y seis subiendo a Z2 NO son
     // dieciocho minutos de trote: de eso depende que la FC del test sea comparable.
     C5: () => [
-        GATE('Movilidad dinamica 6 min'),
+        GATE(6, 'Movilidad dinamica 6 min'),
         paso('warmup', 'time', 12 * 60, { fc: [90, techoZona('Z1')] },
             `12 min en Z1 — FC por debajo de ${techoZona('Z1')}`),
         paso('warmup', 'time', 6 * 60, { fc: rangoZona('Z2') },
             `6 min subiendo a Z2 (${rangoZona('Z2').join('-')}) — terminar justo en el techo`),
-        GATE('Drills 5 min'),
+        GATE(5, 'Drills 5 min'),
         rectas(5, 80, 'Recta de 80 m — la QUINTA a ritmo objetivo del test'),
         paso('rest', 'time', 180, null,
             'Sentarse 3 min. Banda de pecho colocada y senal COMPROBADA antes de arrancar.'),
     ],
     // Dia de carrera: la cuenta atras, con los tiempos del plan.
     C6: () => [
-        GATE('T-45 · Movilidad dinamica 6 min'),
+        GATE(7, 'T-45 · Movilidad dinamica 7 min, hasta T-38'),
         paso('warmup', 'time', 15 * 60, { fc: [100, techoZona('Z2')] }, 'T-38 · Trote progresivo 15 min'),
-        GATE('T-22 · Drills tecnicos 4 min'),
+        GATE(6, 'T-22 · Drills tecnicos, hasta T-16'),
         rectas(4, 80, 'T-16 · Recta de 80 m — la ultima EXACTAMENTE a ritmo de carrera'),
         paso('rest', 'time', 7 * 60, null,
             'T-9 · Caminar, respirar, ultimos sorbos, quitar ropa extra. T-3 · a la linea + 2 aceleraciones.'),
@@ -254,30 +262,29 @@ const CAL = {
 const VC = {
     VC1: () => [
         paso('cooldown', 'time', 3 * 60, null, 'Caminar 3 min (el ritmo ya venia bajando los ultimos 5)'),
-        paso('cooldown', 'lap', null, null,
-            'Estiramiento suave 30 s c/u: isquios · cuadriceps · gemelo · soleo · flexor · gluteo'),
+        CALMA(3, 'Estiramiento suave 30 s c/u: isquios · cuadriceps · gemelo · soleo · flexor · gluteo'),
     ],
     VC2: () => [
         paso('cooldown', 'time', 11 * 60, { fc: [90, techoZona('Z1')] },
             `Trote MUY suave 11 min — FC por debajo de ${techoZona('Z1')}`),
-        paso('cooldown', 'lap', null, null,
-            'Caminar 3 min · estiramiento estatico 6 min · foam roller 5 min · proteina + carbo en 45 min'),
+        CALMA(3, 'Caminar 3 min'),
+        CALMA(6, 'Estiramiento estatico 6 min, 30-45 s por musculo'),
+        CALMA(5, 'Foam roller 5 min: cuadriceps · iliotibial · gemelos · gluteos. Proteina + carbo en 45 min.'),
     ],
     VC3: () => [
         paso('cooldown', 'distance', 1000, { fc: [90, techoZona('Z1')] }, 'Ultimo km trotando suave'),
-        paso('cooldown', 'lap', null, null,
-            'Caminar 5 min + electrolitos · estiramiento 6 min · piernas en alto 5 min · comida en 30-45 min'),
+        CALMA(5, 'Caminar 5 min + electrolitos'),
+        CALMA(6, 'Estiramiento 6 min'),
+        CALMA(5, 'Piernas en alto contra la pared 5 min. Comida completa en 30-45 min.'),
     ],
     VC4: () => [
         paso('cooldown', 'time', 9 * 60, { fc: [90, techoZona('Z1')] }, 'Trote suave 9 min'),
-        paso('cooldown', 'lap', null, null,
-            'Estiramiento con enfasis en isquios y gemelos. Los maximos cargan el tendon: no te lo saltes.'),
+        CALMA(5, 'Estiramiento 5 min con enfasis en isquios y gemelos. Los maximos cargan el tendon.'),
     ],
     VC6: () => [
         paso('cooldown', 'time', 5 * 60, null, 'Caminar 5 min INMEDIATAMENTE al cruzar la meta — no te sientes'),
         paso('cooldown', 'time', 10 * 60, { fc: [90, techoZona('Z1')] }, 'Trote muy suave 10 min'),
-        paso('cooldown', 'lap', null, null,
-            'Estiramiento + electrolitos. Anotar HOY: parciales, FC media/maxima, sensacion por km.'),
+        CALMA(6, 'Estiramiento 6 min + electrolitos. Anotar HOY: parciales, FC media/maxima, sensacion por km.'),
     ],
 };
 
@@ -403,10 +410,10 @@ function construirPasos(d) {
     if ((m = /^(\d+)\s*x\s*(\d+)\s*m\s*(\w+)\s*\+\s*(\d+)\s*x\s*(\d+)\s*s\s*(.*)$/.exec(r))) {
         const g1 = repetir(+m[1], null);
         const h1 = [paso('interval', 'distance', +m[2], null, `${m[2]} m ${m[3]} (con 20 m de aceleracion previa)`),
-                    paso('recovery', 'lap', null, null, 'Recuperacion COMPLETA: 3 min')];
+                    paso('recovery', 'time', 180, null, 'Recuperacion COMPLETA: 3 min, la cierra el reloj')];
         const g2 = repetir(+m[4], null);
         const h2 = [paso('interval', 'time', +m[5], null, `${m[5]} s ${m[6] || 'cuesta'}`),
-                    paso('recovery', 'lap', null, null, 'Caminar la bajada')];
+                    paso('recovery', 'time', 120, null, 'Bajar CAMINANDO: 2 min, los cierra el reloj')];
         return [...cal, conHijos(g1, h1), conHijos(g2, h2), ...enfriar(d)];
     }
     // 4) Rodaje con final progresivo:  "4:24-4:59 + últimos 5 km en 4:01-4:21"
